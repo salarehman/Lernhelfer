@@ -1,0 +1,82 @@
+% titel: Blatt 10, A3: Sinus- und Cosinushyperbolicus
+% skript: Mathematische Methoden I, HS26, I. van Santen --- Kap. 5.4 (Taylorentwicklung)
+
+% Teil I: Werkzeuge, kein Lösungsweg.
+
+Sinus- und Cosinushyperbolicus sind die ungeraden bzw.\ geraden Anteile der
+Exponentialfunktion. Fast alles an ihnen folgt aus genau dieser einen
+Beobachtung.
+
+\begin{werkzeugkasten}[Definition und Zerlegung von $e^x$]
+Für alle $x\in\mathbb R$:
+\begin{equation}
+  \sinh x:=\frac{e^x-e^{-x}}2,\qquad
+  \cosh x:=\frac{e^x+e^{-x}}2\;.
+\end{equation}
+Es gilt $e^x=\cosh x+\sinh x$ und $e^{-x}=\cosh x-\sinh x$. $\sinh$ ist
+\emph{ungerade} ($\sinh(-x)=-\sinh x$), $\cosh$ \emph{gerade}
+($\cosh(-x)=\cosh x$), weil $e^{-x}$ beim Vorzeichenwechsel von $x$ den
+Summanden die Rollen tauschen lässt.
+
+\textit{Analogie:} So wie $\cos x$ und $\sin x$ die \emph{geraden bzw.\
+ungeraden} Anteile von $e^{\mathrm{i}x}$ sind (Euler-Formel), sind $\cosh$ und
+$\sinh$ die entsprechenden Anteile von $e^{x}$. Der Unterschied: es fällt kein
+$\mathrm{i}$ an, alle Vorzeichen bleiben reell und positiv.
+\end{werkzeugkasten}
+
+\begin{werkzeugkasten}[Ableitungen und die Hyperbel-Identität]
+Aus $\tfrac{\dd}{\dd x}e^{\pm x}=\pm e^{\pm x}$ folgt sofort
+\begin{equation}
+  \sinh'=\cosh,\qquad \cosh'=\sinh\;.
+\end{equation}
+Beides ist rein algebraisch: Ableiten tauscht in der Differenz/Summe nur das
+Vorzeichen des $e^{-x}$-Terms.
+
+Für $\cosh^2 x-\sinh^2 x$ nutzt man das dritte Binom
+$(a+b)^2-(a-b)^2=4ab$ mit $a=\tfrac{e^x}{2}$, $b=\tfrac{e^{-x}}{2}$ und
+erhält $1$. Der \emph{Grund} dieser sauberen Identität: sie ist das Gegenstück
+zu $\cos^2x+\sin^2x=1$. Der Punkt $(\cosh x,\sinh x)$ liegt auf der
+\textbf{Hyperbel} $u^2-v^2=1$ (daher der Name), so wie
+$(\cos x,\sin x)$ auf dem Einheitskreis liegt.
+\end{werkzeugkasten}
+
+\begin{werkzeugkasten}[Taylorreihen aus der Reihe von $e^x$]
+Mit $e^x=\sum_{n=0}^{\infty}\frac{x^n}{n!}$ und
+$e^{-x}=\sum_{n=0}^{\infty}\frac{(-x)^n}{n!}$ entstehen $\sinh$ und $\cosh$
+als Differenz bzw.\ Summe. Beim Bilden von
+$\tfrac{e^x\pm e^{-x}}2$ heben sich \emph{alle geraden} bzw.\ \emph{alle
+  ungeraden} Terme weg; übrig bleiben nur ungerade (bei $\sinh$) bzw.\ nur
+gerade (bei $\cosh$) Potenzen. Daher haben $\sinh$ und $\cosh$ als
+unendliche Reihen um $x_0=0$ lauter abwechselnd verschwindende Koeffizienten.
+
+\textit{Regel für den Koeffizienten:} $\sinh^{(n)}(0)$ ist für gerades $n$
+gleich $0$ und für ungerades $n$ gleich $1$; bei $\cosh$ umgekehrt. Daraus
+ergeben sich die Reihen direkt als $f(x)=\sum_{n}\frac{f^{(n)}(0)}{n!}x^n$.
+\end{werkzeugkasten}
+
+\begin{werkzeugkasten}[Hebbare Singularität: $\tfrac{\cosh t-1}{t^2}$]
+Für $t\to0$ streben Zähler und Nenner von $\tfrac{\cosh t-1}{t^2}$ beide
+gegen $0$; der Quotient hat dort eine \emph{hebbare} Singularität, denn
+$\cosh t-1=\tfrac{t^2}{2}+O(t^4)$, also strebt der Quotient gegen
+$\tfrac12$. Der Grenzwert ist endlich, die Funktion lässt sich bei $0$
+stetig fortsetzen, und das Integral $\int_0^x$ ist wohldefiniert.
+
+Methode: $\cosh t$ in seine Taylorreihe entwickeln, die $1$ subtrahieren
+(der konstante Term fällt weg), jeden Term durch $t^2$ dividieren und dann
+\emph{gliedweise integrieren} (im Konvergenzintervall erlaubt). So erhält man
+die Taylorreihe von $F(x)=\int_0^x\tfrac{\cosh t-1}{t^2}\,\dd t$ um $x_0=0$
+ohne eine geschlossene Stammfunktion zu benötigen.
+\end{werkzeugkasten}
+
+\begin{achtung}[Grenzen und Fallstricke]
+\begin{itemize}
+  \item $\sinh$ ist ungerade, $\cosh$ gerade --- die Reihen enthalten nur die
+        passende Parität, ein abweichender Term ist ein Rechenfehler.
+  \item Beim Integrieren jedes Glied $\tfrac{t^{2k}}{(2k+2)!}$ auf
+        $\tfrac{x^{2k+1}}{(2k+1)(2k+2)!}$ achten (neuer Nenner $2k+1$).
+  \item Die Reihen von $e^x,\sinh,\cosh$ konvergieren für \emph{alle}
+        $x\in\mathbb R$ (unendlicher Konvergenzradius), nicht nur nahe $0$.
+  \item Die Identität $\cosh^2-\sinh^2=1$ ist die Hyperbel-Gleichung; sie
+        unterscheidet sich vom Vorzeichen der Kreisgleichung $\cos^2+\sin^2=1$.
+\end{itemize}
+\end{achtung}

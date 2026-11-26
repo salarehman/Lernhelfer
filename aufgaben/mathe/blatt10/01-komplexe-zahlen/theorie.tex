@@ -1,0 +1,94 @@
+% titel: Blatt 10, A1: Komplexe Zahlen
+% skript: Mathematische Methoden I, HS26, I. van Santen --- Kap. 1 (Komplexe Zahlen)
+
+% Teil I: Werkzeuge, kein Lösungsweg.
+
+Komplexe Zahlen lassen sich als Punkte der Ebene deuten. Der Schlüssel, der
+alle drei Teilaufgaben verbindet, ist die Polarschreibweise
+$z = r e^{\mathrm{i}\varphi}$: Multiplikation wird zu einer Drehstreckung, und
+Wurzeln werden zu einer symmetrischen Punkteverteilung auf einem Kreis.
+
+\begin{werkzeugkasten}[Exponentialfunktion einer komplexen Zahl]
+Für $z=x+\mathrm{i}y$ definiert man
+\begin{equation}
+  e^{z} := e^{x}\cdot e^{\mathrm{i}y}
+  = e^{x}\bigl(\cos y + \mathrm{i}\sin y\bigr)\;.
+\end{equation}
+Die Euler-Formel $e^{\mathrm{i}y}=\cos y+\mathrm{i}\sin y$ folgt formal aus der
+Potenzreihe $e^{\mathrm{i}y}=\sum_{n=0}^{\infty}\frac{(\mathrm{i}y)^n}{n!}$ und
+den Reihen von $\cos$ und $\sin$: die geraden Potenzen von $\mathrm{i}$ liefern
+$\cos$, die ungeraden $\mathrm{i}\sin$.
+
+Geometrisch ist $e^{z}$ eine \textbf{Drehstreckung}: Der Betrag
+$\abs{e^z}=e^{x}$ \emph{streckt} den Vektor, das Argument
+$\arg(e^z)=y$ \emph{dreht} ihn. Der Faktor $e^{\mathrm{i}y}$ liegt auf dem
+Einheitskreis, $e^{x}$ skaliert dessen Radius.
+
+\textit{Analogie:} Für rein reelles $z$ ($y=0$) ist $e^{z}$ die bekannte reelle
+Exponentialfunktion (reines Wachstum/Schrumpfen); für rein imaginäres $z$
+($x=0$) beschreibt $e^{\mathrm{i}y}$ eine reine Drehung auf dem Einheitskreis.
+Ein allgemeines $z$ koppelt beides --- der Punkt $e^{zt}$ läuft für wachsendes
+$t$ auf einer \emph{logarithmischen Spirale}.
+\end{werkzeugkasten}
+
+\begin{werkzeugkasten}[Ableiten einer komplexen Funktion]
+Der Ausdruck $e^{ct}$ mit $c=a+\mathrm{i}b$ ist eine Funktion
+$\mathbb R\to\mathbb C$. Man differenziert sie komponentenweise (Real- und
+Imaginärteil getrennt) und nutzt $e^{ct}=e^{at}\bigl(\cos(bt)+\mathrm{i}\sin(bt)\bigr)$.
+Die Kettenregel für $e^{at}$ und die bekannten Ableitungen von $\cos$ und
+$\sin$ genügen; es steckt keine neue Regel dahinter. Die zu verifizierende
+Aussage ist gerade, dass die gewohnte Regel
+$\tfrac{\dd}{\dd t}e^{ct}=c\,e^{ct}$ auch für komplexes $c$ gültig bleibt.
+\end{werkzeugkasten}
+
+\begin{werkzeugkasten}[Produkte und Wurzeln in Polarkoordinaten]
+Mit $z=r e^{\mathrm{i}\varphi}$ und $w=s e^{\mathrm{i}\psi}$ gilt
+\begin{equation}
+  z w = (r s)\, e^{\mathrm{i}(\varphi+\psi)},
+  \qquad
+  z^n = r^n\, e^{\mathrm{i} n\varphi}\;.
+\end{equation}
+Beträge werden multipliziert, Winkel addiert. Daraus ergibt sich die
+\textbf{Drehung um einen Winkel} $\theta$ durch Multiplikation mit
+$e^{\mathrm{i}\theta}$: ein Vektor $w$ wird um $\theta$ gedreht, ohne seinen
+Betrag zu ändern.
+
+Für die $n$-ten \textbf{Wurzeln} einer Zahl $z=r e^{\mathrm{i}\varphi}$ muss man
+beachten, dass das Argument nur \emph{modulo} $2\pi$ festgelegt ist:
+$r e^{\mathrm{i}\varphi}=r e^{\mathrm{i}(\varphi+2\pi k)}$. Die Gleichung
+$w^n=z$ hat daher $n$ verschiedene Lösungen
+\begin{equation}
+  w_k = r^{1/n}\, e^{\mathrm{i}(\varphi+2\pi k)/n},\qquad k=0,1,\dots,n-1\;.
+\end{equation}
+Sie liegen gleichmässig (im Winkel $\tfrac{2\pi}{n}$) auf dem Kreis mit Radius
+$r^{1/n}$.
+\end{werkzeugkasten}
+
+\begin{werkzeugkasten}[Geometrie mit komplexen Zahlen]
+Zwei Punkte $z_1,z_2$ legen eine Strecke $\Delta=z_2-z_1$ fest. Ein
+\textbf{gleichseitiges Dreieck} über dieser Strecke erhält man, indem man die
+Strecke um $\pm 60^\circ=\pm\tfrac{\pi}{3}$ dreht:
+\begin{equation}
+  z_3 = z_1 + \Delta\, e^{\pm \mathrm{i}\pi/3}\;.
+\end{equation}
+Beide Vorzeichen sind möglich (Dreieck über oder unter der Strecke), beide sind
+gültige dritte Eckpunkte.
+
+\textit{Warum:} $e^{\pm\mathrm{i}\pi/3}$ dreht den Vektor $\Delta$ um $\pm60^\circ$.
+Seine Länge bleibt dabei erhalten (Drehung ist längentreu), also haben alle
+drei Seiten dieselbe Länge $\abs{\Delta}$.
+\end{werkzeugkasten}
+
+\begin{achtung}[Grenzen und Fallstricke]
+\begin{itemize}
+  \item $e^{z}$ ist für jedes $z\in\mathbb C$ \emph{eindeutig}. Mehrdeutig sind
+        nur die \emph{Wurzeln}, weil das Argument von $z$ nicht eindeutig ist.
+  \item Die $n$-te Wurzel hat genau $n$ \emph{verschiedene} Werte $k=0,\dots,n-1$;
+        für $k=n$ wiederholt sich $k=0$.
+  \item Für rein reelles $b=0$ muss die Regel $\tfrac{\dd}{\dd t}e^{ct}=c e^{ct}$
+        in die bekannte reelle Regel übergehen --- ein guter Selbsttest.
+  \item Beim gleichseitigen Dreieck beide Orientierungen prüfen; je nach
+        Richtung von $\Delta$ liegt der dritte Punkt auf der einen oder anderen
+        Seite der Strecke.
+\end{itemize}
+\end{achtung}

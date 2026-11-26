@@ -1,0 +1,142 @@
+% titel: Blatt 10, A2: Integrale
+% Teil II: der durchgerechnete Weg.
+
+% --------------------------------------------------------------------------
+% WICHTIG fuers Korrekturlesen: Die Blatt-OCR (Blatt10.pdf) ist bei den
+% Integralen stark beschädigt. Die unten stehenden Integranden sind aus den
+% lesbaren Fragmenten ("x^2+4", "1+e^x", "(x+1)", "arcsin(x)", "4-x^2", "3",
+% "2", "-2x") und den Hinweisen (Partialbruchzerlegung, arcsin-Stammfunktion,
+% "Bruch erweitern", "substituieren + Skizze") rekonstruiert. NICHT sicher
+% lesbar: (a) Zähler/Typ des rationalen Integrals, (b) Exponent bei "1+e^x"
+% (evtl. e^{-2x}), (c) Nenner des Partialbruch-Integrals (nur "(x+1)" lesbar),
+% (d) ob ein Faktor x vor arcsin steht und die Grenzen. Diese Stellen sollten
+% gegen das Original-PDF geprüft werden.
+% --------------------------------------------------------------------------
+
+\subsection*{Gegeben und gesucht}
+Für $b>0$ sind die folgenden bestimmten Integrale zu berechnen (Rekonstruktion
+aus dem Blatt, siehe Kommentar oben):
+\begin{align}
+  \text{a)}\ &\int_0^b\frac{x^3}{x^2+4}\,\dd x, &
+  \text{b)}\ &\int_0^b\frac{1}{1+e^{x}}\,\dd x, &
+  \text{c)}\ &\int_0^b\frac{1}{(x+1)(x+2)}\,\dd x, \\
+  \text{d)}\ &\int_0^1 \arcsin(x)\,\dd x, &
+  \text{e)}\ &\int_0^2\sqrt{4-x^2}\,\dd x.
+\end{align}
+
+\subsection*{a) Rational mit Gradüberschuss: Polynomdivision}
+Der Zählergrad ($3$) ist grösser als der Nennergrad ($2$), daher zuerst die
+Polynomdivision, damit die Partialbruch-/Substitutionstechnik greift:
+\begin{equation}
+  \frac{x^3}{x^2+4}=x-\frac{4x}{x^2+4}\;.
+\end{equation}
+Der Rest $\tfrac{4x}{x^2+4}$ hat im Zähler (bis auf den Faktor) die Ableitung
+des Nenners ($2x$), also Substitution $u=x^2+4$, $\dd u=2x\,\dd x$:
+\begin{align}
+  \int_0^b\frac{x^3}{x^2+4}\,\dd x
+  &=\int_0^b x\,\dd x -4\int_0^b\frac{x}{x^2+4}\,\dd x
+   =\frac{b^2}{2}-2\Bigl[\ln(x^2+4)\Bigr]_0^b \\
+  &=\frac{b^2}{2}-2\ln\bigl(b^2+4\bigr)+2\ln 4
+   =\frac{b^2}{2}-2\ln\frac{b^2+4}{4}\;.
+\end{align}
+
+\begin{ergebnis}
+$\displaystyle\int_0^b\frac{x^3}{x^2+4}\,\dd x=\frac{b^2}{2}-2\ln\frac{b^2+4}{4}$.
+\end{ergebnis}
+
+\subsection*{b) Bruch geschickt erweitern}
+$\tfrac{e^{-x}}{e^{-x}}=1$ einschieben macht den Nenner differenzierbar zu
+einer $\tfrac{g'}{g}$-Form; der Hinweis "Bruch erweitern" zielt genau darauf:
+\begin{align}
+  \int_0^b\frac{1}{1+e^{x}}\,\dd x
+  &=\int_0^b\frac{e^{-x}}{e^{-x}+1}\,\dd x
+   =-\int_0^b\frac{-e^{-x}}{e^{-x}+1}\,\dd x \\
+  &=-\Bigl[\ln\bigl(e^{-x}+1\bigr)\Bigr]_0^b
+   =-\ln\bigl(e^{-b}+1\bigr)+\ln 2
+   =\ln\frac{2}{1+e^{-b}}\;.
+\end{align}
+(Gleichwertig: $x-\ln(1+e^{x})$ mit denselben Grenzen, denn
+$\ln\tfrac{2}{1+e^{-b}}=b-\ln\tfrac{1+e^b}{2}$.)
+
+\begin{ergebnis}
+$\displaystyle\int_0^b\frac{1}{1+e^{x}}\,\dd x=\ln\frac{2}{1+e^{-b}}$.
+\end{ergebnis}
+
+\subsection*{c) Partialbruchzerlegung}
+Der Nenner $(x+1)(x+2)$ ist faktorisiert; Ansatz mit zwei Unbekannten:
+\begin{equation}
+  \frac{1}{(x+1)(x+2)}=\frac{A}{x+1}+\frac{B}{x+2}\;.
+\end{equation}
+Multiplikation mit $(x+1)(x+2)$ ergibt
+$1=A(x+2)+B(x+1)$. Koeffizientenvergleich:
+$x^0{:}\ 1=2A+B$, $x^1{:}\ 0=A+B$, also $B=-A$ und $1=2A-A=A$, d.\,h.\
+$A=1$, $B=-1$. Damit
+\begin{align}
+  \int_0^b\frac{1}{(x+1)(x+2)}\,\dd x
+  &=\int_0^b\Bigl(\frac1{x+1}-\frac1{x+2}\Bigr)\dd x
+   =\Bigl[\ln\abs{x+1}-\ln\abs{x+2}\Bigr]_0^b \\
+  &=\ln\frac{b+1}{b+2}-\ln\frac12
+   =\ln\frac{2(b+1)}{b+2}\;.
+\end{align}
+
+\begin{ergebnis}
+$\displaystyle\int_0^b\frac{1}{(x+1)(x+2)}\,\dd x=\ln\frac{2(b+1)}{b+2}$.
+\end{ergebnis}
+
+\subsection*{d) Partielle Integration mit $\arcsin$}
+Der Integrand ist $\arcsin(x)=1\cdot\arcsin(x)$. Partielle Integration mit
+$u=\arcsin x$ ($\dd u=\tfrac{\dd x}{\sqrt{1-x^2}}$) und $\dd v=\dd x$
+($v=x$) --- genau dafür braucht man die Ableitung von $\arcsin$:
+\begin{align}
+  \int\arcsin(x)\,\dd x
+  &=x\arcsin(x)-\int\frac{x}{\sqrt{1-x^2}}\,\dd x
+   =x\arcsin(x)+\sqrt{1-x^2}+C\;.
+\end{align}
+(Das Restintegral löst $u=1-x^2$, $\dd u=-2x\,\dd x$, also
+$\int\tfrac{x}{\sqrt{1-x^2}}\dd x=-\sqrt{1-x^2}$.) Grenzen $0$ bis $1$:
+\begin{equation}
+  \Bigl[x\arcsin(x)+\sqrt{1-x^2}\Bigr]_0^1
+  =(1\cdot\tfrac{\pi}{2}+0)-(0+1)=\frac{\pi}{2}-1\;.
+\end{equation}
+
+\begin{ergebnis}
+$\displaystyle\int_0^1\arcsin(x)\,\dd x=\frac{\pi}{2}-1$.
+\end{ergebnis}
+
+\subsection*{e) Substitution und Kreisfläche}
+Der Integrand ist die obere Hälfte des Kreises $x^2+y^2=4$. Mit
+$x=2\sin\theta$ ($\dd x=2\cos\theta\,\dd\theta$) wird
+$\sqrt{4-x^2}=\sqrt{4\cos^2\theta}=2\cos\theta$ (für $\cos\theta\ge0$). Die
+Grenzen: $x=0\to\theta=0$, $x=2\to\theta=\tfrac{\pi}{2}$. Also
+\begin{equation}
+  \int_0^2\sqrt{4-x^2}\,\dd x
+  =\int_0^{\pi/2}4\cos^2\theta\,\dd\theta
+  =4\cdot\frac{\pi}{4}=\pi\;,
+\end{equation}
+weil $\int_0^{\pi/2}\cos^2\theta\,\dd\theta=\tfrac{\pi}{4}$. Geometrisch ist
+das schlicht die Fläche des Viertelkreises mit Radius $2$:
+$\tfrac14\cdot\pi\cdot2^2=\pi$.
+
+\begin{ergebnis}
+$\displaystyle\int_0^2\sqrt{4-x^2}\,\dd x=\pi$.
+\end{ergebnis}
+
+\begin{kontrolle}
+\textbf{a):} Für kleines $b$ ist $\ln\tfrac{b^2+4}{4}\approx\tfrac{b^2}{4}$,
+also $I\approx\tfrac{b^2}{2}-\tfrac{b^2}{2}=O(b^4)$ --- der Integrand
+$\approx\tfrac{x^3}{4}$ mit Fläche $\approx\tfrac{b^4}{16}$, konsistent mit
+$\tfrac{b^2}{2}-2\ln(1+\tfrac{b^2}4)\approx\tfrac{b^2}{2}-\tfrac{b^2}2+\tfrac{b^4}{16}$.
+\textbf{b):} Für $b\to\infty$ strebt $I\to\ln2$ (endliche Gesamtfläche unter
+$\tfrac1{1+e^x}$). \textbf{c):} Für $b\to0$ ist $I\to0$ und
+$\ln\tfrac{2\cdot1}{2}=0$ --- stimmt. \textbf{d):} $0<\tfrac\pi2-1\approx0.571$,
+plausibel als Fläche unter $\arcsin$ von $0$ bis $1$ (maximal $\tfrac\pi2$).
+\textbf{e):} Viertelkreis $R=2$ $\Rightarrow$ $\pi$ --- konsistent mit der
+Skizze.
+\end{kontrolle}
+
+\begin{merksatz}
+Vor dem Integrieren die Struktur erkennen: Gradüberschuss $\to$ Polynomdivision,
+$1/(1+e^x)\to$ mit $e^{-x}$ erweitern, faktorisierter Nenner $\to$
+Partialbruchzerlegung, $\arcsin$-Faktor $\to$ partielle Integration mit
+bekannter Ableitung, $\sqrt{R^2-x^2}\to$ Substitution bzw.\ Kreisfläche.
+\end{merksatz}

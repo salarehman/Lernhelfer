@@ -1,0 +1,73 @@
+% titel: Blatt 10, A6: Fouriertransformierte
+% Teil II: der durchgerechnete Weg.
+
+\subsection*{Gegeben und gesucht}
+$h(t)=e^{-2\abs t}\sin(2\pi t)$. Zu berechnen ist (analog zu Beispiel 6.2.3)
+$\hat h(\nu)=\int_{-\infty}^{\infty}h(t)\,e^{-2\pi\mathrm{i}\nu t}\,\dd t$.
+
+\subsection*{Schritt 1: das beidseitige Exponential als Baustein}
+Mit $g(t)=e^{-2\abs t}$ (also $a=2$) verwenden wir das bekannte Resultat
+$\mathcal F[e^{-a\abs t}](\nu)=\tfrac{2a}{a^2+(2\pi\nu)^2}$:
+\begin{equation}
+  \hat g(\nu)=\frac{4}{4+(2\pi\nu)^2}=\frac{4}{4+4\pi^2\nu^2}
+  =\frac{1}{1+\pi^2\nu^2}\;.
+\end{equation}
+
+\subsection*{Schritt 2: Sinus als Differenz von Schwingungen}
+Euler-Formel für den Sinus:
+\begin{equation}
+  \sin(2\pi t)=\frac{e^{2\pi\mathrm{i}t}-e^{-2\pi\mathrm{i}t}}{2\mathrm{i}}\;,
+\end{equation}
+also (Faktor $\nu_0=1$ nach rechts bzw.\ links schiebend)
+\begin{equation}
+  h(t)=\frac{1}{2\mathrm{i}}\Bigl[\,g(t)\,e^{2\pi\mathrm{i}t}
+  -g(t)\,e^{-2\pi\mathrm{i}t}\Bigr]\;.
+\end{equation}
+
+\subsection*{Schritt 3: Linearität und Frequenzverschiebung}
+Aus $\mathcal F[g(t)e^{2\pi\mathrm{i}t}](\nu)=\hat g(\nu-1)$ und
+$\mathcal F[g(t)e^{-2\pi\mathrm{i}t}](\nu)=\hat g(\nu+1)$ folgt
+\begin{equation}
+  \hat h(\nu)=\frac{1}{2\mathrm{i}}\Bigl[\hat g(\nu-1)-\hat g(\nu+1)\Bigr]\;.
+\end{equation}
+Einsetzen von $\hat g$:
+\begin{equation}
+  \hat h(\nu)=\frac{1}{2\mathrm{i}}
+  \biggl[\frac{1}{1+\pi^2(\nu-1)^2}-\frac{1}{1+\pi^2(\nu+1)^2}\biggr]\;.
+\end{equation}
+
+\subsection*{Schritt 4: auf einen Bruch}
+Gemeinsamer Nenner; im Zähler hebt sich die $1$ und es bleibt
+$\pi^2\bigl((\nu+1)^2-(\nu-1)^2\bigr)=\pi^2\cdot4\nu$:
+\begin{equation}
+  \hat h(\nu)=\frac{1}{2\mathrm{i}}\cdot
+  \frac{4\pi^2\nu}{\bigl(1+\pi^2(\nu-1)^2\bigr)\bigl(1+\pi^2(\nu+1)^2\bigr)}
+  =\frac{-2\pi^2\nu\,\mathrm{i}}
+  {\bigl(1+\pi^2(\nu-1)^2\bigr)\bigl(1+\pi^2(\nu+1)^2\bigr)}\;,
+\end{equation}
+wobei $\tfrac1{2\mathrm{i}}=-\tfrac{\mathrm{i}}2$ benutzt wurde.
+
+\begin{ergebnis}
+$\displaystyle\hat h(\nu)=\frac{-2\pi^2\nu\,\mathrm{i}}
+{\bigl(1+\pi^2(\nu-1)^2\bigr)\bigl(1+\pi^2(\nu+1)^2\bigr)}$.
+\end{ergebnis}
+
+\begin{kontrolle}
+\textbf{Ungerade/rein imaginär:} $h$ ist ungerade
+($e^{-2\abs t}$ gerade, $\sin$ ungerade), daher muss $\hat h$ ungerade und
+rein imaginär sein --- der Zähler $-2\pi^2\nu\,\mathrm{i}$ ist genau das (der
+Nenner ist gerade in $\nu$). \textbf{Wert bei $\nu=0$:}
+$\hat h(0)=0=\int_{-\infty}^{\infty}h(t)\dd t$, da $h$ ungerade ist --- passt.
+\textbf{Spektrum:} zwei Lorentz-Zentren bei $\nu=\pm1$ (die Frequenz des
+Sinus), gedämpft wie $\sim\nu^{-3}$ für grosses $\abs\nu$; konsistent mit
+Bespiel 6.2.3 (das Spektrum eines gedämpften Sinus liegt um seine
+Trägerfrequenz).
+\end{kontrolle}
+
+\begin{merksatz}
+Die Fouriertransformierte einer Schwingung mal eines gedämpften Signals ist
+das um die Trägerfrequenz verschobene Spektrum der Dämpfung: zuerst das
+Spektrum des Exponentialbausteins ($\tfrac{2a}{a^2+(2\pi\nu)^2}$), dann den
+Sinus per Euler zerlegen und per Frequenzverschiebungssatz verschieben.
+Symmetrie (gerade/ungerade) liefert den abschliessenden Test.
+\end{merksatz}

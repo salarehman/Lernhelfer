@@ -1,0 +1,71 @@
+% titel: Blatt 10, A5: Taylorpolynome und Induktion
+% Teil II: der durchgerechnete Weg.
+
+\subsection*{Gegeben und gesucht}
+Sei $p(x)=\sum_{k=0}^n a_k x^k$ ein Polynom vom Grad $\le n$ und $x_0\in\mathbb R$.
+Zu zeigen (per vollständiger Induktion über $n$): es existieren
+$b_0,\dots,b_n\in\mathbb R$ mit
+\begin{equation}
+  p(x)=\sum_{k=0}^{n}b_k\,(x-x_0)^k\quad\text{für alle }x\in\mathbb R\;.
+\end{equation}
+
+\subsection*{Induktionsanfang ($n=0$)}
+Ein Polynom vom Grad $\le0$ ist konstant, $p(x)=a_0$. Wähle $b_0=a_0$; dann ist
+$p(x)=a_0=b_0\,(x-x_0)^0$ für alle $x$. Die Behauptung gilt für $n=0$.
+
+\subsection*{Induktionsschritt ($n\to n+1$)}
+Sei nun $p$ ein Polynom vom Grad $\le n+1$. Wir schreiben den führenden Term
+ab:
+\begin{equation}
+  p(x)=a_{n+1}x^{n+1}+q(x),\qquad \text{mit }q(x)=\sum_{k=0}^{n}a_kx^k\quad
+  \text{(Grad }\le n)\;.
+\end{equation}
+Nach \textbf{Induktionsannahme} existieren $c_0,\dots,c_n\in\mathbb R$ mit
+\begin{equation}
+  q(x)=\sum_{k=0}^{n}c_k\,(x-x_0)^k\;.
+\end{equation}
+Für den führenden Term die binomische Formel mit $x=(x-x_0)+x_0$:
+\begin{equation}
+  x^{n+1}=\bigl((x-x_0)+x_0\bigr)^{n+1}
+  =\sum_{j=0}^{n+1}\binom{n+1}{j}x_0^{\,n+1-j}\,(x-x_0)^j\;.
+\end{equation}
+Zusammengesetzt:
+\begin{align}
+  p(x)&=a_{n+1}\sum_{j=0}^{n+1}\binom{n+1}{j}x_0^{\,n+1-j}(x-x_0)^j
+       +\sum_{k=0}^{n}c_k\,(x-x_0)^k .
+\end{align}
+Beide Summen laufen über Potenzen $(x-x_0)^j$ mit $0\le j\le n+1$; sammeln
+wir die Koeffizienten gleicher Potenz, so definiert man für $0\le j\le n+1$:
+\begin{equation}
+  b_j=\underbrace{a_{n+1}\binom{n+1}{j}x_0^{\,n+1-j}}_{\text{Binomialanteil}}
+      +\underbrace{c_j}_{\mathclap{\text{Induktionsanteil (mit }c_{n+1}:=0\text{)}}}\;.
+\end{equation}
+Alle $b_j$ sind reell (Produkte/Summen reeller Zahlen). Damit ist
+\begin{equation}
+  p(x)=\sum_{j=0}^{n+1}b_j\,(x-x_0)^j\;,
+\end{equation}
+die Behauptung für $n+1$. Aus Induktionsanfang und -schritt folgt die Aussage
+für alle $n\in\mathbb N_0$.
+
+\begin{ergebnis}
+Für jedes Polynom $p(x)=\sum_{k=0}^n a_kx^k$ (Grad $\le n$) und jedes
+$x_0\in\mathbb R$ existieren eindeutig bestimmte $b_0,\dots,b_n\in\mathbb R$
+mit $p(x)=\sum_{k=0}^n b_k(x-x_0)^k$ für alle $x$.
+\end{ergebnis}
+
+\begin{kontrolle}
+\textbf{Grenzfall $x_0=0$:} dann ist $(x-x_0)^k=x^k$ und $b_k=a_k$ --- die
+Aussage wird trivial, wie erwartet. \textbf{Kleiner Fall $n=2$:} tastend
+$p=a_2x^2+a_1x+a_0$ mit $x=(x-x_0)+x_0$ gibt
+$a_2(x-x_0)^2+(2a_2x_0+a_1)(x-x_0)+(a_2x_0^2+a_1x_0+a_0)$, also reelle
+$b_j$ --- konsistent. \textbf{Grad:} der höchste Koeffizient
+$b_{n+1}=a_{n+1}\binom{n+1}{n+1}x_0^0=a_{n+1}$ bleibt erhalten.
+\end{kontrolle}
+
+\begin{merksatz}
+Den Induktionsschritt führt man, indem man die führende Potenz abspaltet, sie
+über die binomische Formel in Potenzen von $(x-x_0)$ umschreibt und den Rest
+per Induktionsannahme einsetzt; Zusammenfassen gleicher Potenzen liefert die
+neuen Koeffizienten $b_j$. Das ist ein Basiswechsel von $\{x^k\}$ zu
+$\{(x-x_0)^k\}$.
+\end{merksatz}

@@ -1,0 +1,92 @@
+% titel: Blatt 10, A1: Komplexe Zahlen
+% Teil II: der durchgerechnete Weg.
+
+\subsection*{Gegeben und gesucht}
+(a) Für $c=a+\mathrm{i}b$ soll $\tfrac{\dd}{\dd t}e^{ct}=c\,e^{ct}$ für
+$t\in\mathbb R$ aus der Definition $e^z:=e^{x}e^{\mathrm{i}y}$ verifiziert
+werden. (b) Dritter Eckpunkt eines gleichseitigen Dreiecks zu
+$z_1=-3+\mathrm{i}\sqrt3$, $z_2=3+\mathrm{i}\sqrt3$. (c) Nullstellen von
+$X^5-(1+\mathrm{i})$ in Polarkoordinaten.
+
+\subsection*{a) Ableitung von $e^{ct}$}
+Zuerst die Definition einsetzen:
+\begin{equation}
+  e^{ct}=e^{(a+\mathrm{i}b)t}=e^{at}\,e^{\mathrm{i}bt}
+  =e^{at}\bigl(\cos(bt)+\mathrm{i}\sin(bt)\bigr)\;.
+\end{equation}
+Jetzt komponentenweise ableiten (Produktregel mit $e^{at}$ und die Ableitungen
+$\tfrac{\dd}{\dd t}\cos(bt)=-b\sin(bt)$,
+$\tfrac{\dd}{\dd t}\sin(bt)=b\cos(bt)$):
+\begin{align}
+  \frac{\dd}{\dd t}e^{ct}
+  &= a e^{at}\bigl(\cos(bt)+\mathrm{i}\sin(bt)\bigr)
+   + e^{at}\bigl(-b\sin(bt)+\mathrm{i}\,b\cos(bt)\bigr) \\
+  &= e^{at}\Bigl[(a\cos(bt)-b\sin(bt))+\mathrm{i}\,(a\sin(bt)+b\cos(bt))\Bigr]\;.
+\end{align}
+Zum Vergleich die rechte Seite $c\,e^{ct}=(a+\mathrm{i}b)\,e^{at}(\cos+\mathrm{i}\sin)$
+ausmultiplizieren:
+\begin{equation}
+  c\,e^{ct}=e^{at}\Bigl[a\cos(bt)-b\sin(bt)+\mathrm{i}\,\bigl(a\sin(bt)+b\cos(bt)\bigr)\Bigr]\;.
+\end{equation}
+Beide Ausdrücke stimmen in Real- und Imaginärteil überein.
+
+\begin{ergebnis}
+$\dfrac{\dd}{\dd t}e^{ct}=c\,e^{ct}$ gilt auch für komplexes $c$; die reelle
+Ableitungsregel überträgt sich unverändert.
+\end{ergebnis}
+
+\subsection*{b) Dritter Eckpunkt des gleichseitigen Dreiecks}
+Der Vektor von $z_1$ nach $z_2$ ist
+\begin{equation}
+  \Delta=z_2-z_1=(3+\mathrm{i}\sqrt3)-(-3+\mathrm{i}\sqrt3)=6\;.
+\end{equation}
+Eine gleichseitige dritte Ecke entsteht durch Drehung dieser Strecke um
+$+60^\circ$ (Faktor $e^{\mathrm{i}\pi/3}=\tfrac12+\mathrm{i}\tfrac{\sqrt3}{2}$):
+\begin{align}
+  z_3=z_1+\Delta\,e^{\mathrm{i}\pi/3}
+  &=(-3+\mathrm{i}\sqrt3)+6\Bigl(\tfrac12+\mathrm{i}\tfrac{\sqrt3}{2}\Bigr) \\
+  &=(-3+\mathrm{i}\sqrt3)+(3+3\sqrt3\,\mathrm{i})
+  =4\sqrt3\,\mathrm{i}\;.
+\end{align}
+Die andere Orientierung ($-60^\circ$) liefert den Spiegelpunkt
+$z_4=-2\sqrt3\,\mathrm{i}$; beide bilden mit $z_1,z_2$ ein gleichseitiges
+Dreieck der Seitenlänge $6$.
+
+\begin{ergebnis}
+Ein dritter Eckpunkt ist $z_3=4\sqrt3\,\mathrm{i}$ (die Spitze über der
+waagrechten Strecke); gespiegelt wäre $z_4=-2\sqrt3\,\mathrm{i}$ ebenfalls
+gültig.
+\end{ergebnis}
+
+\subsection*{c) Nullstellen von $X^5-(1+\mathrm{i})$}
+$X^5-(1+\mathrm{i})=0$ heisst $X^5=1+\mathrm{i}$. Betrag und Argument von
+$1+\mathrm{i}$:
+\begin{equation}
+  \abs{1+\mathrm{i}}=\sqrt{1^2+1^2}=\sqrt2,\qquad
+  \arg(1+\mathrm{i})=\tfrac{\pi}{4}\quad\Rightarrow\quad
+  1+\mathrm{i}=\sqrt2\,e^{\mathrm{i}\pi/4}=2^{1/2}e^{\mathrm{i}\pi/4}\;.
+\end{equation}
+Die fünf Wurzeln sind
+\begin{equation}
+  X_k=\bigl(2^{1/2}\bigr)^{1/5}\,e^{\mathrm{i}(\pi/4+2\pi k)/5}
+  =2^{1/10}\,e^{\mathrm{i}(\pi/20+2\pi k/5)},\qquad k=0,1,2,3,4\;.
+\end{equation}
+
+\begin{ergebnis}
+$X_k=2^{1/10}\,e^{\mathrm{i}(\pi/20+2\pi k/5)}$ für $k=0,1,2,3,4$. Sie liegen
+auf dem Kreis mit Radius $2^{1/10}$, je um $2\pi/5=72^\circ$ versetzt.
+\end{ergebnis}
+
+\begin{kontrolle}
+\textbf{a):} Für $b=0$ (reell) geht alles in $\tfrac{\dd}{\dd t}e^{at}=a e^{at}$
+über --- stimmt. \textbf{b):} Die drei Seitenlängen sind $\abs{z_2-z_1}=6$,
+$\abs{z_3-z_1}=\abs{3+3\sqrt3\,\mathrm{i}}=\sqrt{9+27}=6$ und ebenso
+$\abs{z_3-z_2}=6$ --- gleichseitig. \textbf{c):} Probe $X_0^5=\bigl(2^{1/10}\bigr)^5
+e^{\mathrm{i}\cdot5\cdot\pi/20}=\sqrt2\,e^{\mathrm{i}\pi/4}=1+\mathrm{i}$ --- passt.
+\end{kontrolle}
+
+\begin{merksatz}
+Polarform $re^{\mathrm{i}\varphi}$ macht Multiplikation zur Addition der Winkel,
+Drehung zur Multiplikation mit $e^{\mathrm{i}\theta}$ und Wurzeln zur
+gleichmässigen Verteilung auf einem Kreis ($\varphi+2\pi k$ für $k=0,\dots,n-1$).
+\end{merksatz}

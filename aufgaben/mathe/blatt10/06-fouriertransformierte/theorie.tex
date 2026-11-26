@@ -1,0 +1,72 @@
+% titel: Blatt 10, A6: Fouriertransformierte
+% skript: Mathematische Methoden I, HS26, I. van Santen --- Kap. 6.2 (Fouriertransformation)
+
+% Teil I: Werkzeuge, kein Lösungsweg.
+
+Die Fouriertransformation übersetzt ein Zeitsignal $h(t)$ in sein
+Spektrum $\hat h(\nu)$: Sie zerlegt $h$ in Schwingungen
+$e^{2\pi\mathrm{i}\nu t}$ und notiert, mit welchem Gewicht jede Frequenz
+$\nu$ vorkommt.
+
+\begin{werkzeugkasten}[Definition und Konvention]
+Mit der hier (und im Skript, Beispiel 6.2.3) verwendeten Frequenz-Konvention:
+\begin{equation}
+  \hat h(\nu)=\int_{-\infty}^{\infty}h(t)\,e^{-2\pi\mathrm{i}\,\nu t}\,\dd t\;.
+\end{equation}
+Das ist das \emph{stetige Analogon} der Fourierkoeffizienten aus Aufgabe 4:
+statt einer diskreten Summe über $k$ integriert man über die kontinuierliche
+Frequenz $\nu$.
+
+\textit{Analogie:} Ein Prisma zerlegt weisses Licht in seine Farben; die
+Fouriertransformierte zerlegt ein Signal in seine Frequenzanteile. Der Wert
+$\abs{\hat h(\nu)}$ sagt, wie stark die Frequenz $\nu$ vertreten ist.
+\end{werkzeugkasten}
+
+\begin{werkzeugkasten}[Transformation eines beidseitig abfallenden Exponentials]
+Für $a>0$ ist
+\begin{equation}
+  \mathcal F\bigl[e^{-a\,\abs{t}}\bigr](\nu)
+  =\int_{-\infty}^{\infty}e^{-a\abs{t}}e^{-2\pi\mathrm{i}\nu t}\,\dd t
+  =\frac{2a}{a^2+(2\pi\nu)^2}\;.
+\end{equation}
+Herleitungsidee: das Integral in $(-\infty,0)$ und $(0,\infty)$ aufteilen; im
+ersten Teil $t\to-t$ substituieren, dann beide Teile als
+$\int_0^\infty e^{-(a\pm2\pi\mathrm{i}\nu)t}\dd t=\tfrac1{a\pm2\pi\mathrm{i}\nu}$
+auswerten und die beiden Brüche auf einen gemeinsamen Nenner bringen. Das
+Ergebnis ist eine \textbf{Lorentz-Kurve}: eine glockenförmige Funktion der
+Frequenz, damit ein scharfes, um $\nu=0$ zentriertes "Band".
+
+\textit{Intuition:} Ein stark gedämpftes Signal (grosses $a$, schneller
+Zerfall in der Zeit) ist zeitlich \emph{lokalisiert} und daher im Spektrum
+\emph{breit} (und umgekehrt) --- dies ist die Aussage der
+Unschärfe:"-Relation" der Fouriertransformation.
+\end{werkzeugkasten}
+
+\begin{werkzeugkasten}[Modulation verschiebt das Spektrum]
+Multipliziert man ein Signal mit einer Schwingung $e^{2\pi\mathrm{i}\nu_0 t}$,
+so verschiebt sich sein Spektrum um $\nu_0$ (Frequenzverschiebungssatz):
+\begin{equation}
+  \mathcal F\bigl[g(t)\,e^{2\pi\mathrm{i}\nu_0 t}\bigr](\nu)=\hat g(\nu-\nu_0)\;.
+\end{equation}
+Über die Euler-Formel
+$\sin(2\pi t)=\tfrac1{2\mathrm{i}}\bigl(e^{2\pi\mathrm{i}t}-e^{-2\pi\mathrm{i}t}\bigr)$
+bzw.\ $\cos$ erzeugt man so reine, symmetrisch um $\pm\nu_0$ verschobene
+Kopien des Spektrums. Zusammen mit der \textbf{Linearität} der Transformation
+lässt sich daher $h(t)=e^{-2\abs t}\sin(2\pi t)$ auf die Transformation von
+$e^{-2\abs t}$ zurückführen, ohne ein einziges neues Integral zu lösen.
+\end{werkzeugkasten}
+
+\begin{achtung}[Grenzen und Fallstricke]
+\begin{itemize}
+  \item Die Konvention (Faktor $2\pi$ im Exponenten, kein Vorfaktor) muss der
+        des Skripts entsprechen; eine andere Konvention verschiebt Faktoren,
+        nicht aber die qualitative Gestalt des Spektrums.
+  \item $h(t)=e^{-2\abs t}\sin(2\pi t)$ ist \textbf{ungerade} (gerade mal
+        ungerade); daher muss $\hat h$ rein imaginär und ungerade sein --- ein
+        exzellenter Plausibilitätstest.
+  \item $\int_{-\infty}^{\infty}h(t)\dd t=0$ erzwingt $\hat h(0)=0$, da
+        $\hat h(0)$ gerade das Integral über $h$ ist.
+  \item Den Betrag $\abs t$ beim Aufteilen in $t\ge0$ und $t<0$ korrekt als
+        $-t$ bzw.\ $t$ behandeln.
+\end{itemize}
+\end{achtung}

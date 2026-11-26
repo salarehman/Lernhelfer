@@ -1,0 +1,83 @@
+% titel: Blatt 10, A4: Fourierkoeffizienten
+% Teil II: der durchgerechnete Weg.
+
+\subsection*{Gegeben und gesucht}
+$f(x)=\abs{x}$ für $x\in[-\pi,\pi)$, $2\pi$-periodisch fortgesetzt. Gesucht
+sind $a_k=\tfrac1\pi\int_{-\pi}^{\pi}f(x)\cos(kx)\dd x$ und
+$b_k=\tfrac1\pi\int_{-\pi}^{\pi}f(x)\sin(kx)\dd x$.
+
+\subsection*{Symmetrie ausnutzen}
+$f(x)=\abs{x}$ ist \textbf{gerade}. Damit sind alle Produkte $f(x)\sin(kx)$
+ungerade und ihre Integrale über $[-\pi,\pi]$ verschwinden:
+\begin{equation}
+  b_k=0\quad\text{für alle }k\ge1\;.
+\end{equation}
+Für die Cosinus-Koeffizienten halbieren wir das Integral (gerade Funktion,
+Fläche über $[-\pi,0]$ gleich der über $[0,\pi]$) und ersetzen $\abs{x}=x$
+auf $[0,\pi]$:
+\begin{equation}
+  a_k=\frac2\pi\int_0^{\pi}x\cos(kx)\,\dd x\;.
+\end{equation}
+
+\subsection*{Der Fall $k=0$}
+\begin{equation}
+  a_0=\frac2\pi\int_0^{\pi}x\,\dd x=\frac2\pi\cdot\frac{\pi^2}{2}=\pi\;.
+\end{equation}
+
+\subsection*{$a_k$ für $k\ge1$: partielle Integration}
+$x$ ableiten (wird konstante $1$), $\cos(kx)$ integrieren
+(to $\tfrac{\sin(kx)}k$):
+\begin{equation}
+  \int_0^{\pi}x\cos(kx)\,\dd x
+  =\underbrace{\Bigl[\frac{x\sin(kx)}{k}\Bigr]_0^{\pi}}_{=0}
+   -\int_0^{\pi}\frac{\sin(kx)}{k}\,\dd x\;.
+\end{equation}
+Der Randterm verschwindet, weil $\sin(k\pi)=0$. Das Restintegral:
+\begin{equation}
+  \int_0^{\pi}\sin(kx)\,\dd x
+  =\Bigl[-\frac{\cos(kx)}{k}\Bigr]_0^{\pi}
+  =\frac{1-\cos(k\pi)}{k}=\frac{1-(-1)^k}{k}\;.
+\end{equation}
+Einsetzen:
+\begin{equation}
+  \int_0^{\pi}x\cos(kx)\,\dd x
+  =-\frac1k\cdot\frac{1-(-1)^k}{k}
+  =\frac{(-1)^k-1}{k^2}\;,
+\end{equation}
+und damit
+\begin{equation}
+  a_k=\frac2\pi\cdot\frac{(-1)^k-1}{k^2}\;.
+\end{equation}
+
+\subsection*{Fallunterscheidung}
+Für \textbf{gerades} $k$ ist $(-1)^k-1=0$, also $a_k=0$. Für
+\textbf{ungerades} $k=2m+1$ ist $(-1)^k-1=-2$, also
+\begin{equation}
+  a_{2m+1}=-\frac{4}{\pi(2m+1)^2}\;.
+\end{equation}
+
+\begin{ergebnis}
+$b_k=0$ für alle $k$; $a_0=\pi$; $a_k=\frac{2}{\pi}\frac{(-1)^k-1}{k^2}$ für
+$k\ge1$, d.\,h.\ $a_{2m}=0$ und $a_{2m+1}=-\frac4{\pi(2m+1)^2}$. Die
+Fourierreihe ist
+$\displaystyle f(x)=\frac{\pi}{2}-\frac4\pi\sum_{m=0}^{\infty}
+\frac{\cos((2m+1)x)}{(2m+1)^2}$.
+\end{ergebnis}
+
+\begin{kontrolle}
+\textbf{Vergleich mit Beispiel 6.1.4:} Die dortige Reihe von $\abs{x}$ hat
+genau diese Gestalt (nur ungerade, mit $\tfrac4{\pi}$ und Kehrwert der
+ungeraden Quadrate). \textbf{Wert bei $x=0$:} $f(0)=0$; die Reihe ergibt
+$\tfrac\pi2-\tfrac4\pi\bigl(1+\tfrac19+\tfrac1{25}+\cdots\bigr)
+=\tfrac\pi2-\tfrac4\pi\cdot\tfrac{\pi^2}{8}=0$, weil
+$\sum_{m\ge0}\tfrac1{(2m+1)^2}=\tfrac{\pi^2}{8}$ --- konsistent.
+\textbf{$k=0$:} $a_0=\pi$ ist der Mittelwert $\tfrac1\pi\int\abs{x}=
+\tfrac2\pi\cdot\tfrac{\pi^2}2=\pi$, passt.
+\end{kontrolle}
+
+\begin{merksatz}
+Gerade Funktion $\Rightarrow b_k=0$ und Halbierung der $a_k$-Integrale;
+Produkte $x\cos(kx)$ per partieller Integration mit Rand Null; das Ergebnis
+fällt für gerade $k$ weg und liefert nur ungerade Harmonische $\sim k^{-2}$,
+was die langsame Konvergenz an der Knickstelle widerspiegelt.
+\end{merksatz}

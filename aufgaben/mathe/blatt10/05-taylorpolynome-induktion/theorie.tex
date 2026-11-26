@@ -1,0 +1,68 @@
+% titel: Blatt 10, A5: Taylorpolynome und Induktion
+% skript: Mathematische Methoden I, HS26, I. van Santen --- Kap. 5.4 (Taylorentwicklung) und Kap. 1.2 (Induktion)
+
+% Teil I: Werkzeuge, kein Lösungsweg.
+
+Die Aufgabe ist ein \emph{Struktur}-Satz über Polynome: Jedes Polynom lässt
+sich nicht nur als Summe $\sum a_k x^k$, sondern ebenso als Summe
+$\sum b_k(x-x_0)^k$ um einen beliebigen Entwicklungspunkt $x_0$ schreiben.
+Beide Mengen $\{1,x,x^2,\dots,x^n\}$ und $\{1,(x-x_0),\dots,(x-x_0)^n\}$
+sind \emph{Basen} desselben Raums der Polynome vom Grad $\le n$.
+
+\begin{werkzeugkasten}[Warum das gilt: Basiswechsel]
+Der Kern ist die binomische Formel, angewandt auf $x=(x-x_0)+x_0$:
+\begin{equation}
+  x^k=\bigl((x-x_0)+x_0\bigr)^k
+  =\sum_{j=0}^{k}\binom{k}{j}\,x_0^{\,k-j}\,(x-x_0)^j\;.
+\end{equation}
+Jede Potenz $x^k$ ist also eine \emph{Linearkombination} der Potenzen
+$(x-x_0)^j$ (mit $0\le j\le k$) und umgekehrt (setze $X=x-x_0$, dann
+$(x-x_0)^j=\sum_i\binom ji x_0^{\,i}...$ analog über $x=(x-x_0)+x_0$
+aufgelöst). Der "Grad" wird beim Wechsel nicht grösser, nur die Koeffizienten
+mischen sich.
+
+\textit{Analogie:} So wie man einen Vektor wahlweise in einer Basis
+$\{\vektor e_1,\dots,\vektor e_n\}$ oder einer gedrehten/verschobenen Basis
+darstellt, stellt man ein Polynom wahlweise in der Basis der Potenzen um $0$
+oder um $x_0$ dar. Die Koeffizienten sind "Koordinaten" in der jeweiligen
+Basis; die Umrechnung leistet gerade das binomische Mischen.
+\end{werkzeugkasten}
+
+\begin{werkzeugkasten}[Vollständige Induktion über den Grad $n$]
+Man beweist die Aussage "für jedes Polynom vom Grad $\le n$ existieren
+$b_0,\dots,b_n\in\mathbb R$ mit $p(x)=\sum_{k=0}^n b_k(x-x_0)^k$" per
+Induktion über $n$:
+\begin{enumerate}
+  \item \textbf{Induktionsanfang} ($n=0$): ein konstantes Polynom
+        $p(x)=a_0$ ist bereits in der Form (mit $b_0=a_0$).
+  \item \textbf{Induktionsschritt} ($n\to n+1$): ein Polynom vom Grad
+        $\le n+1$ schreibt man als $p(x)=a_{n+1}x^{n+1}+q(x)$ mit $q$ vom
+        Grad $\le n$. Auf $q$ wendet man die Induktionsannahme an, und den
+        führenden Term zerlegt man mit der binomischen Formel über
+        $x=(x-x_0)+x_0$ in Potenzen $(x-x_0)^j$ mit $j\le n+1$.
+\end{enumerate}
+Die Idee ist also: führende Potenz "umschreiben" + Rest per Induktionsvoraussetzung,
+dann alle Koeffizienten derselben Potenz $(x-x_0)^j$ zusammenfassen.
+\end{werkzeugkasten}
+
+\begin{werkzeugkasten}[Grad und Koeffizienten]
+Der \textbf{Grad} eines Polynoms ist die höchste vorkommende Potenz mit
+Koeffizient $\neq0$. Beim Umschreiben von $x^k$ in Potenzen von $(x-x_0)$
+treten nur Potenzen $j\le k$ auf, also wächst der Grad nicht. Der führende
+Koeffizient bleibt beim Basiswechsel erhalten, weil der Term
+$(x-x_0)^k$ aus $x^k$ mit Koeffizient $\binom kk=1$ hervorgeht --- der
+höchste Term $x_0^{\,0}(x-x_0)^k$ hat immer Vorfaktor $1$.
+\end{werkzeugkasten}
+
+\begin{achtung}[Grenzen und Fallstricke]
+\begin{itemize}
+  \item Der Satz gilt für \emph{beliebiges} $x_0\in\mathbb R$ und
+        \emph{exakt}, nicht nur approximativ (da kein Restglied auftritt:
+        endliche Summe).
+  \item Die Zerlegung ist hier \emph{exakt polynomial}, nicht die
+        Taylorreihe einer allgemeinen Funktion (die ein Restglied braucht).
+  \item Beim Zusammenfassen auf gemeinsame Potenzen $(x-x_0)^j$ achten, dass
+        $b_j$ eine Summe aus Induktionsbeitrag und Binomialbeitrag sein kann.
+  \item Induktion läuft über $n$ (Grad), nicht über $x$; $x$ bleibt formal.
+\end{itemize}
+\end{achtung}

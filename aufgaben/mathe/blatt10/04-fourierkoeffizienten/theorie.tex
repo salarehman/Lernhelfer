@@ -1,0 +1,75 @@
+% titel: Blatt 10, A4: Fourierkoeffizienten
+% skript: Mathematische Methoden I, HS26, I. van Santen --- Kap. 6.1 (Fourierreihen)
+
+% Teil I: Werkzeuge, kein Lösungsweg.
+
+Eine $2\pi$-periodische Funktion wird in eine Überlagerung von Sinus- und
+Cosinusschwingungen zerlegt. Die Fourierkoeffizienten messen, "wie viel" von
+jeder Frequenz in $f$ steckt.
+
+\begin{werkzeugkasten}[Definition der Koeffizienten]
+Für $f$ $2\pi$-periodisch (hier auf $[-\pi,\pi)$ betrachtet):
+\begin{equation}
+  a_k=\frac1\pi\int_{-\pi}^{\pi}f(x)\cos(kx)\,\dd x,\qquad
+  b_k=\frac1\pi\int_{-\pi}^{\pi}f(x)\sin(kx)\,\dd x\;.
+\end{equation}
+Der Vorfaktor $\tfrac1\pi$ normiert: für $f\equiv1$ ist $a_0=2$ und für
+$f=\cos(kx)$ ist $a_k=1$.
+
+\textit{Warum gerade diese Formeln:} Die Funktionen
+$\{\cos(kx),\sin(kx)\}$ verhalten sich auf $[-\pi,\pi]$ wie eine
+\emph{Orthonormalbasis} eines unendlich-dimensionalen Raums. So wie man die
+Koordinate eines Vektors $\vektor v$ bzgl.\ eines Basisvektors $\vektor e$ als
+Skalarprodukt $\vektor v\cdot\vektor e$ erhält, bekommt man $a_k$ als
+"Skalarprodukt" $\int f\cos(kx)$. Die Orthogonalitätsrelationen
+$\int_{-\pi}^{\pi}\cos(mx)\cos(nx)\dd x=\pi\delta_{mn}$ usw.\ sorgen dafür,
+dass jede Frequenz einzeln "herausprojeziert" wird.
+\end{werkzeugkasten}
+
+\begin{werkzeugkasten}[Symmetrie: gerade und ungerade Anteile]
+$\cos(kx)$ ist gerade, $\sin(kx)$ ungerade. Daher:
+\begin{itemize}
+  \item Ist $f$ \textbf{gerade} ($f(-x)=f(x)$), so ist $f(x)\sin(kx)$
+        \emph{ungerade} und $\int_{-\pi}^{\pi}f\sin(kx)=0$, also $b_k=0$.
+  \item Ist $f$ \textbf{ungerade}, so ist $a_k=0$ für alle $k$.
+\end{itemize}
+Für \emph{gerade} $f$ kann man das Integral zusätzlich halbieren
+(Flächen über $[-\pi,0]$ und $[0,\pi]$ sind gleich):
+\begin{equation}
+  a_k=\frac2\pi\int_0^{\pi}f(x)\cos(kx)\,\dd x,\qquad b_k=0\;.
+\end{equation}
+Das erspart die Hälfte der Rechnung und ist der Schlüssel, sobald $f$ eine
+symmetrische Funktion ist.
+\end{werkzeugkasten}
+
+\begin{werkzeugkasten}[Ein stückweise glattes $f$ integrieren]
+Bei $f(x)=\abs{x}$ auf $[0,\pi]$ ist $f(x)=x$, also gilt es
+$\int_0^{\pi}x\cos(kx)\,\dd x$ zu bestimmen. Das Produkt "Polynom mal
+$\cos$" verlangt \textbf{partielle Integration}, wobei man das Polynom
+ableitet (es wird dadurch schlanker) und $\cos$ integriert:
+\begin{equation}
+  \int x\cos(kx)\,\dd x=\frac{x\sin(kx)}{k}+\frac{\cos(kx)}{k^2}\;.
+\end{equation}
+Die Randterme verschwinden, weil $\sin(k\pi)=0$; übrig bleibt ein Ausdruck in
+$\cos(k\pi)=(-1)^k$, der für gerade und ungerade $k$ verschieden ist.
+
+\textit{Analogie:} Die Fourierzerlegung ist wie das Zerlegen eines Klangs in
+reine Töne: die geraden Funktionen tragen nur Cosinus-("reine" über die
+Mitte symmetrische) Anteile bei.
+\end{werkzeugkasten}
+
+\begin{achtung}[Grenzen und Fallstricke]
+\begin{itemize}
+  \item Der Koeffizient $a_0$ hat definitionsgemäss den Vorfaktor
+        $\tfrac1\pi$ (nicht $\tfrac1{2\pi}$); die Fourierreihe wird dann als
+        $\tfrac{a_0}{2}+\sum_{k\ge1}a_k\cos(kx)+b_k\sin(kx)$ geschrieben.
+  \item $f$ wird als $2\pi$-periodische \emph{Fortsetzung} verstanden; die
+        Werte an den Sprüngen/-Knickstellen (hier bei $0$) spielen fürs
+        Integral keine Rolle.
+  \item An Nichtdifferenzierbarkeits-Stellen (die "Ecke" von $\abs{x}$ bei
+        $0$) konvergiert die Fourierreihe nur langsam ($\sim\tfrac1{k^2}$);
+        das ist der Ursprung der langsamen Konvergenz der Reihe.
+  \item Der Hinweis auf Blatt 9, A5 (gerade/ungerade) ist der Weg, um $b_k$
+        sofort loszuwerden, statt sie einzeln zu rechnen.
+\end{itemize}
+\end{achtung}

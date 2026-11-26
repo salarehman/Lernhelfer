@@ -1,0 +1,73 @@
+% titel: Blatt 10, A2: Integrale
+% skript: Mathematische Methoden I, HS26, I. van Santen --- Kap. 5.3 (Integrationstechniken)
+
+% Teil I: Werkzeuge, kein Lösungsweg.
+
+Fünf bestimmte Integrale lassen sich mit dem Standard-"Werkzeugkasten" der
+Integration lösen. Entscheidend ist, \emph{vor der Rechnung} zu erkennen,
+welche Technik zum Integranden passt --- jede Technik beseitigt genau eine
+bestimmte "Behinderung".
+
+\begin{werkzeugkasten}[Die vier Werkzeuge und wann sie passen]
+\begin{itemize}
+  \item \textbf{Substitution} $\int f(g(x))\,g'(x)\,\dd x=\int f(u)\,\dd u$:
+        wenn im Integranden eine innere Funktion und (bis auf eine Konstante)
+        deren Ableitung steht. Setzt $\dd u=g'(x)\,\dd x$ um.
+  \item \textbf{Partielle Integration} $\int u\,\dd v = uv-\int v\,\dd u$:
+        wenn ein Faktor beim Ableiten einfacher wird (z.\,B.\ $\ln$,
+        $\arcsin$, Polynome mal $\sin$/$\cos$).
+  \item \textbf{Partialbruchzerlegung}: eine echte rationale Funktion
+        $\tfrac{P(x)}{Q(x)}$ mit faktorisierbarem $Q$ zerlegt man in Summen
+        einfacherer Brüche $\tfrac{A}{x-r}$ bzw.\ $\tfrac{Ax+B}{x^2+px+q}$,
+        die sich einzeln (über $\ln$ bzw.\ $\arctan$) integrieren lassen.
+  \item \textbf{Bruch geschickt erweitern}: Bei $\tfrac{1}{1+e^{x}}$ macht die
+        Erweiterung mit $e^{-x}$ aus einem "unangenehmen" Bruch etwas
+        Integrierbares, weil $\tfrac{e^{-x}}{1+e^{-x}}$ die Form
+        $-\tfrac{g'}{g}$ hat.
+\end{itemize}
+
+\textit{Analogie:} Die Substitution ist eine "Koordinatenänderung"
+($u=g(x)$), die partielle Integration die Umkehrung der Produktregel, die
+Partialbruchzerlegung die Zerlegung eines Bruchs in "Bausteine".
+\end{werkzeugkasten}
+
+\begin{werkzeugkasten}[Bekannte Stammfunktionen ohne Rechnung]
+\begin{equation}
+  \int\frac{\dd x}{\sqrt{1-x^2}}=\arcsin x,\qquad
+  \frac{\dd}{\dd x}\arcsin x=\frac1{\sqrt{1-x^2}}\quad (\abs{x}<1)\;.
+\end{equation}
+Diese Formel liest man in \emph{beide} Richtungen: sie integriert den Bruch
+und liefert gleichzeitig die Ableitung von $\arcsin$, die man bei partieller
+Integration einer Funktion $\arcsin$ braucht. Ebenso nützlich:
+\begin{equation}
+  \int\frac{\dd x}{1+x^2}=\arctan x,\qquad
+  \int\frac{g'(x)}{g(x)}\,\dd x=\ln\abs{g(x)}\;.
+\end{equation}
+\end{werkzeugkasten}
+
+\begin{werkzeugkasten}[Das Integral als Fläche]
+$\int_0^{R}\sqrt{R^2-x^2}\,\dd x$ ist die Fläche zwischen der oberen Hälfte
+des Kreises $x^2+y^2=R^2$ und der $x$-Achse. Statt das Integral mühsam zu
+rechnen, erkennt man geometrisch einen \textbf{Viertelkreis} mit Fläche
+$\tfrac{\pi R^2}{4}$. Rechnerisch führt die Substitution $x=R\sin\theta$
+(die den Kreis "parametrisiert") auf dasselbe: $\dd x=R\cos\theta\,\dd\theta$
+und $\sqrt{R^2-x^2}=R\cos\theta$.
+
+\textit{Warum eine Skizze hilft:} Sie zeigt den Gültigkeitsbereich
+($0\le x\le R$, dort ist $\sqrt{R^2-x^2}$ reell) und vermeidet
+Vorzeichenfehler beim Ziehen der Wurzel.
+\end{werkzeugkasten}
+
+\begin{achtung}[Grenzen und Fallstricke]
+\begin{itemize}
+  \item Bei der Substitution die \textbf{Grenzen mitnehmen}
+        ($u=g(x)$ an unterer und oberer Grenze) oder nach der Substitution
+        zurücksubstituieren --- nie beides durcheinander.
+  \item $\arcsin x$ existiert nur für $-1\le x\le 1$; der Integrand
+        $\tfrac1{\sqrt{1-x^2}}$ entsprechend nur für $\abs{x}<1$.
+  \item Bei der Partialbruchzerlegung zuerst auf \textbf{echt gebrochen}
+        kürzen (Grad Zähler $<$ Grad Nenner, sonst Polynomdivision).
+  \item Bei $\sqrt{R^2-x^2}$ ist $\sqrt{R^2-x^2}=R\,\abs{\cos\theta}$
+        --- im skizzierten Bereich ($\cos\theta\ge0$) entfällt der Betrag.
+\end{itemize}
+\end{achtung}

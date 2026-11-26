@@ -1,0 +1,85 @@
+% titel: Blatt 10, A3: Sinus- und Cosinushyperbolicus
+% Teil II: der durchgerechnete Weg.
+
+\subsection*{Gegeben und gesucht}
+$\sinh x:=\tfrac{e^x-e^{-x}}2$, $\cosh x:=\tfrac{e^x+e^{-x}}2$ für
+$x\in\mathbb R$. (a) Nachrechnen: $\sinh'=\cosh$, $\cosh'=\sinh$,
+$\cosh^2-\sinh^2=1$. (b) Taylorreihen von $\sinh$ und $\cosh$ um $x_0=0$.
+(c) Taylorreihe um $x_0=0$ von $F(x)=\int_0^x\tfrac{\cosh t-1}{t^2}\,\dd t$.
+
+\subsection*{a) Ableitungen und Identität}
+Ableitungen direkt aus $\tfrac{\dd}{\dd x}e^{\pm x}=\pm e^{\pm x}$:
+\begin{align}
+  \sinh'(x)&=\frac{e^x-(-e^{-x})}{2}=\frac{e^x+e^{-x}}{2}=\cosh x, \\
+  \cosh'(x)&=\frac{e^x+(-e^{-x})}{2}=\frac{e^x-e^{-x}}{2}=\sinh x.
+\end{align}
+Für die Identität drittes Binom ausnutzen ($a^2-b^2=(a-b)(a+b)$):
+\begin{equation}
+  \cosh^2x-\sinh^2x
+  =\Bigl(\frac{e^x+e^{-x}}2\Bigr)^2-\Bigl(\frac{e^x-e^{-x}}2\Bigr)^2
+  =\frac{e^{2x}+2+e^{-2x}}{4}-\frac{e^{2x}-2+e^{-2x}}{4}
+  =\frac{4}{4}=1\;.
+\end{equation}
+
+\begin{ergebnis}
+$\sinh'=\cosh$, $\cosh'=\sinh$ und $\cosh^2x-\sinh^2x=1$ für alle
+$x\in\mathbb R$.
+\end{ergebnis}
+
+\subsection*{b) Taylorreihen um $x_0=0$}
+Aus $e^x=\sum_{n\ge0}\tfrac{x^n}{n!}$ und $e^{-x}=\sum_{n\ge0}\tfrac{(-1)^nx^n}{n!}$
+folgt mit $e^x-e^{-x}=\sum_n\tfrac{1-(-1)^n}{n!}x^n$ (nur ungerade $n$ tragen
+bei, dann $1-(-1)^n=2$):
+\begin{align}
+  \sinh x&=\frac{e^x-e^{-x}}2
+   =\sum_{k=0}^{\infty}\frac{x^{2k+1}}{(2k+1)!}
+   =x+\frac{x^3}{3!}+\frac{x^5}{5!}+\cdots \\
+  \cosh x&=\frac{e^x+e^{-x}}2
+   =\sum_{k=0}^{\infty}\frac{x^{2k}}{(2k)!}
+   =1+\frac{x^2}{2!}+\frac{x^4}{4!}+\cdots
+\end{align}
+
+\begin{ergebnis}
+$\displaystyle\sinh x=\sum_{k=0}^{\infty}\frac{x^{2k+1}}{(2k+1)!}$ und
+$\displaystyle\cosh x=\sum_{k=0}^{\infty}\frac{x^{2k}}{(2k)!}$, beide für alle
+$x\in\mathbb R$.
+\end{ergebnis}
+
+\subsection*{c) Taylorreihe von $F(x)$}
+Zuerst den Integranden um $t=0$ entwickeln, dort ist die Singularität hebbar:
+\begin{equation}
+  \cosh t-1=\frac{t^2}{2!}+\frac{t^4}{4!}+\frac{t^6}{6!}+\cdots
+  =\sum_{k=1}^{\infty}\frac{t^{2k}}{(2k)!}\;.
+\end{equation}
+Durch $t^2$ dividieren und gliedweise von $0$ bis $x$ integrieren:
+\begin{align}
+  F(x)=\int_0^x\frac{\cosh t-1}{t^2}\,\dd t
+  &=\int_0^x\sum_{k=1}^{\infty}\frac{t^{2k-2}}{(2k)!}\,\dd t
+   =\sum_{k=1}^{\infty}\frac{x^{2k-1}}{(2k-1)\,(2k)!} \\
+  &=\frac{x}{1\cdot2!}+\frac{x^3}{3\cdot4!}+\frac{x^5}{5\cdot6!}+\cdots
+   =\frac{x}{2}+\frac{x^3}{72}+\frac{x^5}{4320}+\cdots
+\end{align}
+
+\begin{ergebnis}
+$\displaystyle F(x)=\sum_{k=1}^{\infty}\frac{x^{2k-1}}{(2k-1)\,(2k)!}
+=\frac{x}{2}+\frac{x^3}{72}+\frac{x^5}{4320}+\cdots$
+(Konvergenz für alle $x\in\mathbb R$).
+\end{ergebnis}
+
+\begin{kontrolle}
+\textbf{a):} Die Kette $\sinh\to\cosh\to\sinh$ beim zweifachen Ableiten
+und $\cosh^2-\sinh^2=1$ an $x=0$: $\cosh(0)=1$, $\sinh(0)=0$, also
+$1^2-0^2=1$ --- stimmt. \textbf{b):} $\sinh$ ungerade $\Rightarrow$ nur
+ungerade Potenzen, $\cosh$ gerade $\Rightarrow$ nur gerade Potenzen --- in
+den Reihen sichtbar. \textbf{c):} Grenze $F(x)/x\to\tfrac12$ für $x\to0$
+wegen des führenden Terms $\tfrac{x}{2}$; direkt ist
+$\tfrac{\cosh t-1}{t^2}\to\tfrac12$, das Integral über eine fast konstante
+Funktion ist $\approx\tfrac{x}{2}$ --- konsistent.
+\end{kontrolle}
+
+\begin{merksatz}
+$\sinh$/$\cosh$ sind die ungeraden/geraden Teile von $e^x$; daraus folgen
+Ableitungen, Hyperbel-Identität und Taylorreihen rein algebraisch. Eine
+hebbare Singularität wie $\tfrac{\cosh t-1}{t^2}$ lässt sich durch
+Taylor-Entwicklung des Zählers plus gliedweise Integration auflösen.
+\end{merksatz}
