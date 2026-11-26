@@ -1,0 +1,61 @@
+% titel: Blatt 11, A5: Interpolation im Komplexen
+% skript: Mathematische Methoden I, HS26, Immanuel van Santen
+
+% Teil I: Werkzeuge, kein Lösungsweg.
+
+Ein komplexes Polynom zweiten Grades durch drei vorgegebene (komplexe)
+Werte bestimmen.
+
+\begin{werkzeugkasten}[Komplexe Koeffizienten als Unbekannte]
+Gesucht ist $p(z)=az^2+bz+c$ mit $a,b,c\in\mathbb C$. Drei Bedingungen
+$p(z_k)=w_k$ liefern drei \emph{komplexe} Gleichungen für drei komplexe
+Unbekannte --- genau so viele wie Unbekannte, also generisch eine eindeutige
+Lösung. Man setzt einfach die drei Stützstellen ein:
+\begin{equation}
+  p(1)=a+b+c,\qquad p(-1)=a-b+c,\qquad p(\mathrm i)=-a+\mathrm i\,b+c .
+\end{equation}
+Bei $z=\mathrm i$ wirkt $\mathrm i^2=-1$ auf den quadratischen Term.
+
+Warum es ``leicht'' wird: dieselbe Struktur wie reelle Interpolation, nur
+über $\mathbb C$ gerechnet. Besonders bequem hier: $z=1$ und $z=-1$ koppeln
+symmetrisch (Summe und Differenz trennen $a+c$ und $b$), und $z=\mathrm i$
+liefert eine dritte, gut lesbare Gleichung.
+\end{werkzeugkasten}
+
+\begin{werkzeugkasten}[Symmetrien ausnutzen]
+Bei den symmetrisch liegenden Stellen $1$ und $-1$ gilt
+\begin{equation}
+  p(1)+p(-1)=2(a+c),\qquad p(1)-p(-1)=2b .
+\end{equation}
+Daher liest man $b$ sofort aus der Differenz ab, und die Summe koppelt nur
+noch $a+c$. Die komplexe Stützstelle $z=\mathrm i$ liefert danach eine
+Gleichung, in der $a,c$ mit verschiedenen Vorzeichen erscheinen
+($-a+c$), sodass $a$ und $c$ gemeinsam sauber getrennt werden.
+\end{werkzeugkasten}
+
+\begin{werkzeugkasten}[Warum die Stützstellen bestimmen]
+Ein Polynom vom Grad $\le2$ hat drei komplexe Koeffizienten, also drei
+Freiheitsgrade. Drei voneinander unabhängige Funktionswerte an paarweise
+verschiedenen Stellen legen diese eindeutig fest (Lagrange-Idee). Bräuchte
+man drei reelle und drei imaginäre Bedingungen getrennt, hätte man sechs
+Gleichungen; hier genügen die drei \emph{komplexen} Werte, weil jede
+komplexe Gleichung Real- und Imaginärteil gleichzeitig kodiert.
+\end{werkzeugkasten}
+
+\begin{achtung}[Darauf achten]
+\begin{itemize}
+  \item $\mathrm i^2=-1$, nicht $+1$ --- der Term $az^2$ bei $z=\mathrm i$
+        wird zu $-a$.
+  \item Komplexe Gleichungen nicht ``blind'' in Real-/Imaginärteil
+        zerlegen, solange die Reinform der Koeffizienten rechnet; die
+        Variablen $a,b,c$ bleiben komplex.
+  \item Die Zielwerte enthalten alle denselben Imaginärteil $2\mathrm i$;
+        das ist eine Struktur, die man sehen, aber nicht überstrapazieren
+        sollte --- das Vorgehen funktioniert allgemein.
+\end{itemize}
+\end{achtung}
+
+Analogie: Wie Punkte durch eine Parabel zu legen, nur in der komplexen
+Ebene statt in $\mathbb R^2$. Grenze: ``Grad $\le2$'' erlaubt auch eine
+Gerade oder Konstante als Entartung; die drei (echt verschiedenen)
+Stützstellen erzwingen hier aber einen echten quadratischen Term.

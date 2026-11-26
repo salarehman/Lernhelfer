@@ -1,0 +1,78 @@
+% titel: Blatt 11, A1: Geraden im Raum
+% skript: Mathematische Methoden I, HS26, Immanuel van Santen
+
+% Teil I: Werkzeuge, kein Lösungsweg.
+
+Zwei Geraden im Raum auf Schnitt prüfen und einen freien Parameter so
+bestimmen, dass sie sich schneiden.
+
+\begin{werkzeugkasten}[Parametergleichung einer Geraden]
+Eine Gerade $g\subset\mathbb R^3$ durch den Stützvektor $\vec p$ mit
+Richtungsvektor $\vec v\neq\vec 0$ schreibt man als Punktmenge
+\begin{equation}
+  g=\{\,\vec p+\lambda\,\vec v : \lambda\in\mathbb R\,\}.
+\end{equation}
+Jedes reelle $\lambda$ liefert genau einen Punkt von $g$; man darf sich
+$\lambda$ als ``Zeit'' vorstellen, zu der der Punkt $\vec p+\lambda\vec v$
+durchlaufen wird, und $\vec v$ als Geschwindigkeit. Derselbe geometrische
+Ort hat viele Parametrisierungen (anderer Startpunkt, Skalierung von
+$\vec v$), deshalb liest man Stütz- und Richtungsvektor immer direkt an der
+gegebenen Darstellung ab.
+
+\textit{Skript:} lineare Algebra, Geraden in $\mathbb R^3$.
+\end{werkzeugkasten}
+
+\begin{werkzeugkasten}[Schnitt zweier Geraden]
+Zwei Geraden $g=\vec p+\lambda\vec v$ und $h=\vec q+\mu\vec w$ schneiden sich
+genau dann, wenn es ein Wertepaar $(\lambda,\mu)\in\mathbb R^2$ gibt mit
+\begin{equation}
+  \vec p+\lambda\vec v=\vec q+\mu\vec w .
+\end{equation}
+Koordinatenweise ist das ein lineares System aus \emph{drei} Gleichungen in
+den \emph{zwei} Unbekannten $\lambda,\mu$ --- ein überbestimmtes System. Die
+ersten beiden Gleichungen legen $\lambda$ und $\mu$ (falls lösbar) fest;
+die dritte Gleichung ist dann eine \emph{Bedingung}, die erfüllt sein muss.
+Enthält sie noch einen freien Parameter (hier $a$), so wählt man $a$ so,
+dass diese Verträglichkeitsbedingung erfüllt ist.
+
+\textit{Skript:} Schnittbedingungen, lineare Gleichungssysteme.
+\end{werkzeugkasten}
+
+\begin{werkzeugkasten}[Lage zweier Geraden im Raum]
+Wegen der überbestimmten Struktur verhalten sich zwei Geraden in
+$\mathbb R^3$ nicht wie in der Ebene. Es gibt vier Fälle:
+\begin{itemize}
+  \item \textbf{parallel}: Richtungsvektoren linear abhängig (Vielfache),
+        aber kein gemeinsamer Punkt;
+  \item \textbf{identisch}: Richtungsvektoren linear abhängig und ein
+        gemeinsamer Punkt;
+  \item \textbf{schneidend}: linear unabhängige Richtungsvektoren und das
+        System ist lösbar (genau ein Schnittpunkt);
+  \item \textbf{windschief}: linear unabhängige Richtungsvektoren, aber das
+        System ist unlösbar (kein Schnittpunkt).
+\end{itemize}
+Als Erstes prüft man daher, ob $\vec v,\vec w$ linear abhängig sind; sind
+sie unabhängig, entscheidet allein die Lösbarkeit des $3\times2$-Systems,
+ob ein Schnittpunkt existiert.
+
+\textit{Skript:} Lagebeziehungen von Geraden.
+\end{werkzeugkasten}
+
+\begin{achtung}[Darauf achten]
+\begin{itemize}
+  \item Für die Geraden \emph{verschiedene} Parameter verwenden
+        ($\lambda$ und $\mu$): am Schnittpunkt dürfen die ``Zeiten''
+        verschieden sein.
+  \item Die dritte Koordinatengleichung ist kein Selbstläufer --- sie ist
+        genau die Verträglichkeitsbedingung, aus der $a$ folgt.
+  \item ``Nicht lösbar'' heisst noch nicht ``parallel'': ohne die
+        Prüfung der Richtungsvektoren verwechselt man windschief mit
+        parallel.
+\end{itemize}
+\end{achtung}
+
+Analogie: zwei Flugbahnen, die man als ``Ort zur Zeit $t$'' beschreibt. Ein
+Schnittpunkt heisst: Beide Flugzeuge sind \emph{irgendwann} am selben Ort,
+nicht unbedingt gleichzeitig. Die Grenze der Analogie: In der Physik wäre
+Gleichzeitigkeit gefragt; hier ist die Zeit nur ein Buchhalter für den
+Ortsparameter und darf verschieden sein.

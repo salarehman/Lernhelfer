@@ -1,0 +1,96 @@
+% titel: Blatt 11, A3: Lösungsmengen linearer Systeme
+% Teil II: der durchgerechnete Weg.
+
+\subsection*{Gegeben und gesucht}
+\begin{equation}
+  A=\begin{pmatrix}1&2&\alpha\\-2&-3&0\\4&1&2\end{pmatrix},\qquad
+  \vec b=\begin{pmatrix}1\\0\\\beta\end{pmatrix},\qquad \alpha,\beta\in\mathbb R .
+\end{equation}
+Gesucht sind $\alpha,\beta$, sodass $A\vec x=\vec b$ (a) leer, (b)
+einelementig, (c) unendlich viele Lösungen hat.
+
+\subsection*{Schritt 1: die Determinante als Schalter}
+\textbf{Warum zuerst $\det A$:} $A$ ist $3\times3$; voller Rang
+($\det A\neq0$) macht die Lösung automatisch eindeutig, egal welches
+$\beta$. Entwicklung nach der dritten Spalte:
+\begin{align}
+  \det A
+  &=\alpha\begin{vmatrix}-2&-3\\4&1\end{vmatrix}
+    -0\begin{vmatrix}1&2\\4&1\end{vmatrix}
+    +2\begin{vmatrix}1&2\\-2&-3\end{vmatrix}\\
+  &=\alpha\bigl((-2)\cdot1-(-3)\cdot4\bigr)
+    +2\bigl(1\cdot(-3)-2\cdot(-2)\bigr)\\
+  &=\alpha(-2+12)+2(-3+4)=10\alpha+2 .
+\end{align}
+Also $\det A=10\alpha+2=0\iff \alpha=-\tfrac15$.
+
+\begin{ergebnis}
+Für $\alpha\neq-\tfrac15$ ist $\det A\neq0$, also $\operatorname{rang}A=3$,
+und $A\vec x=\vec b$ hat für \emph{jedes} $\beta$ genau eine Lösung ---
+das ist Fall (b). Konkret etwa $\alpha=0$ (beliebiges $\beta$, z.\,B.\
+$\beta=0$).
+\end{ergebnis}
+
+\subsection*{Schritt 2: den Rang-1-Fall $\alpha=-1/5$ auflösen}
+\textbf{Warum weitermachen:} bei $\alpha=-\tfrac15$ ist $\det A=0$, also
+$\operatorname{rang}A\le2$; jetzt entscheidet $\beta$ über leer/unendlich.
+Erweiterte Matrix und Zeilenumformung:
+\begin{equation}
+  \begin{pmatrix}[rrr|r]
+    1&2&-\tfrac15&1\\
+    -2&-3&0&0\\
+    4&1&2&\beta
+  \end{pmatrix}
+  \xrightarrow{\substack{Z_2\leftarrow Z_2+2Z_1\\Z_3\leftarrow Z_3-4Z_1}}
+  \begin{pmatrix}[rrr|r]
+    1&2&-\tfrac15&1\\
+    0&1&-\tfrac25&2\\
+    0&-7&\tfrac{14}{5}&\beta-4
+  \end{pmatrix}
+  \xrightarrow{Z_3\leftarrow Z_3+7Z_2}
+  \begin{pmatrix}[rrr|r]
+    1&2&-\tfrac15&1\\
+    0&1&-\tfrac25&2\\
+    0&0&0&\beta+10
+  \end{pmatrix}.
+\end{equation}
+
+\textbf{Schlüsselgedanke:} die dritte Zeile ist $0=\beta+10$, eine
+Verträglichkeitsbedingung. Die Koeffizientenmatrix hat Rang $2$ (zwei
+Nichtnullzeilen). Also:
+\begin{itemize}
+  \item $\beta\neq-10$: Widerspruchszeile $\Rightarrow$ Lösungsmenge
+        \textbf{leer} (Fall a), konkret etwa $\beta=0$;
+  \item $\beta=-10$: konsistent mit Rang $2<3$, also $3-2=1$ freie
+        Variable $\Rightarrow$ \textbf{unendlich} viele Lösungen (Fall c).
+\end{itemize}
+
+\begin{ergebnis}
+\begin{itemize}
+  \item[(a)] leer: $\alpha=-\tfrac15$ und $\beta\neq-10$ (z.\,B.\
+        $\alpha=-\tfrac15,\ \beta=0$).
+  \item[(b)] genau ein Element: $\alpha\neq-\tfrac15$ (z.\,B.\ $\alpha=0$),
+        $\beta$ beliebig.
+  \item[(c)] unendlich: $\alpha=-\tfrac15$ und $\beta=-10$.
+\end{itemize}
+\end{ergebnis}
+
+\begin{kontrolle}
+\textbf{Plausibilität:} Die drei Fälle schöpfen alle Möglichkeiten aus und
+werden genau durch die beiden kritischen Werte $\alpha=-\tfrac15$ und
+$\beta=-10$ getrennt. \textbf{Grenzfall c):} Für $\beta=-10$ lautet die
+reduzierte letzte Gleichung $0=0$; der freie Parameter liefert die einparametrige
+Schar $x_3=s$, $x_2=2+\tfrac25s$, $x_1=-3-\tfrac15s$ (durch
+Rückwärtseinsetzen). Setzt man einen solchen Punkt in die drei
+Originalgleichungen für $\alpha=-\tfrac15,\ \beta=-10$ ein, stimmen alle ---
+unendlich viele Lösungen, wie behauptet. \textbf{Grenzfall a):} dieselbe
+Rechnung für $\beta=0$ liefert die Widerspruchszeile $0=10$, also keine
+Lösung.
+\end{kontrolle}
+
+\begin{merksatz}
+Drei-Fälle-Logik: $\det A\neq0$ $\Rightarrow$ eindeutig; $\det A=0$ vorgibt
+den Rang, und die rechte Seite (hier $\beta$) entscheidet über leer
+(Widerspruchszeile) oder unendlich (freie Variable). Parameter in $A$ und
+$\vec b$ trennen: einer für den Rang, einer für die Verträglichkeit.
+\end{merksatz}

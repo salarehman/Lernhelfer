@@ -1,0 +1,55 @@
+% titel: Blatt 11, A4: Polynom mit Bedingungen
+% Teil II: der durchgerechnete Weg.
+
+\subsection*{Gegeben und gesucht}
+$p(x)=ax^3+bx^2+cx+d$ mit $p(0)=1$, $p(-1)=2$, $p'(1)=0$, $p''(1)=0$.
+
+\subsection*{Schritt 1: die billigste Bedingung ausschöpfen}
+\textbf{Warum $p(0)$ zuerst:} $x=0$ lässt alle Terme ausser $d$ wegfallen.
+\begin{equation}
+  p(0)=a\cdot0+b\cdot0+c\cdot0+d=d=1\quad\Longrightarrow\quad d=1 .
+\end{equation}
+
+\subsection*{Schritt 2: Ableitungen bilden und auswerten}
+\textbf{Warum:} die beiden letzten Bedingungen sprechen über $p'$ und
+$p''$, also erst allgemein ableiten:
+\begin{equation}
+  p'(x)=3ax^2+2bx+c,\qquad p''(x)=6ax+2b .
+\end{equation}
+Auswerten an den geforderten Stellen:
+\begin{align}
+  p(-1)&=-a+b-c+d=-a+b-c+1=2,\\
+  p'(1)&=3a+2b+c=0,\\
+  p''(1)&=6a+2b=0 .
+\end{align}
+
+\subsection*{Schritt 3: das kleine System lösen}
+\textbf{Schlüsselgedanke:} $p''(1)=0$ enthält nur $a,b$ und liefert sofort
+$6a+2b=0\Rightarrow 3a+b=0\Rightarrow b=-3a$. Damit wird $p'(1)=0$ zu
+$3a+2(-3a)+c=0$, also $c=3a$. Beides in die $p(-1)$-Gleichung:
+\begin{equation}
+  -a+b-c=1\quad\Longrightarrow\quad -a+(-3a)-(3a)=-7a=1
+  \quad\Longrightarrow\quad a=-\frac17 .
+\end{equation}
+Damit $b=-3a=\tfrac37$, $c=3a=-\tfrac37$, $d=1$.
+
+\begin{ergebnis}
+$p(x)=-\tfrac17x^3+\tfrac37x^2-\tfrac37x+1=\tfrac17\bigl(-x^3+3x^2-3x+1\bigr)$.
+\end{ergebnis}
+
+\begin{kontrolle}
+\textbf{Probe:} $p(0)=1$; $p(-1)=-\tfrac17(-1)+\tfrac37(1)-\tfrac37(-1)+1
+=\tfrac17+\tfrac37+\tfrac37+1=2$, stimmt. $p'(x)=-\tfrac37x^2+\tfrac67x-\tfrac37$,
+also $p'(1)=-\tfrac37+\tfrac67-\tfrac37=0$; $p''(x)=-\tfrac67x+\tfrac67$,
+also $p''(1)=0$. Alle vier Bedingungen erfüllt.
+\textbf{Grenzfall/Plausibilität:} die vier Bedingungen sind offensichtlich
+unabhängig (jede liefert eine neue Information), daher war genau eine
+Lösung zu erwarten; vier Freiheitsgrade, vier Bedingungen.
+\end{kontrolle}
+
+\begin{merksatz}
+Steckbrief-Aufgabe: allgemeines Polynom mit unbestimmten Koeffizienten
+ansetzen, Ableitungen erst allgemein bilden, ``billige'' Bedingungen
+($x=0$, Ableitungswert) zuerst nutzen, dann das kleine lineare System
+lösen und am Ende jede Bedingung einzeln nachprüfen.
+\end{merksatz}

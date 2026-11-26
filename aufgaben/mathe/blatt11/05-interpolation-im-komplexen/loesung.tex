@@ -1,0 +1,59 @@
+% titel: Blatt 11, A5: Interpolation im Komplexen
+% Teil II: der durchgerechnete Weg.
+
+\subsection*{Gegeben und gesucht}
+$p(z)=az^2+bz+c$ mit $a,b,c\in\mathbb C$ und
+$p(1)=2\mathrm i+7$, $p(-1)=2\mathrm i+3$, $p(\mathrm i)=2\mathrm i+5$.
+
+\subsection*{Schritt 1: einsetzen}
+\textbf{Warum einsetzen statt raten:} jede Bedingung ist linear in
+$a,b,c$, wird also eine Gleichung. Bei $z=\mathrm i$ nutzen wir
+$\mathrm i^2=-1$:
+\begin{align}
+  p(1)&=a+b+c=7+2\mathrm i, \tag{I}\\
+  p(-1)&=a-b+c=3+2\mathrm i, \tag{II}\\
+  p(\mathrm i)&=-a+\mathrm i\,b+c=5+2\mathrm i. \tag{III}
+\end{align}
+
+\subsection*{Schritt 2: Symmetrie bei $1$ und $-1$ ausnutzen}
+\textbf{Schlüsselgedanke:} (I) und (II) unterscheiden sich nur im Vorzeichen
+von $b$. Differenz und Summe trennen die Unbekannten:
+\begin{align}
+  \text{(I)}-\text{(II)}:\quad & 2b=(7+2\mathrm i)-(3+2\mathrm i)=4
+    \quad\Longrightarrow\quad b=2,\\
+  \text{(I)}+\text{(II)}:\quad & 2a+2c=10+4\mathrm i
+    \quad\Longrightarrow\quad a+c=5+2\mathrm i. \tag{IV}
+\end{align}
+
+\subsection*{Schritt 3: die komplexe Stützstelle verwendet}
+Mit $b=2$ wird (III) zu
+\begin{equation}
+  -a+c+2\mathrm i=5+2\mathrm i\quad\Longrightarrow\quad -a+c=5 . \tag{V}
+\end{equation}
+\textbf{Warum das jetzt klappt:} (IV) und (V) sind zwei lineare Gleichungen
+für $a,c$; addieren und subtrahieren:
+\begin{equation}
+  (IV)+(V):\ 2c=10+2\mathrm i\Rightarrow c=5+\mathrm i,\qquad
+  (IV)-(V):\ 2a=2\mathrm i\Rightarrow a=\mathrm i .
+\end{equation}
+
+\begin{ergebnis}
+$a=\mathrm i$, $b=2$, $c=5+\mathrm i$, also
+$p(z)=\mathrm i\,z^2+2z+(5+\mathrm i)$.
+\end{ergebnis}
+
+\begin{kontrolle}
+\textbf{Probe:} $p(1)=\mathrm i+2+5+\mathrm i=7+2\mathrm i$;
+$p(-1)=\mathrm i-2+5+\mathrm i=3+2\mathrm i$;
+$p(\mathrm i)=\mathrm i\cdot(-1)+2\mathrm i+5+\mathrm i
+=-\mathrm i+3\mathrm i+5=5+2\mathrm i$. Alle drei Werte stimmen.
+\textbf{Grenzfall/Plausibilität:} drei unabhängige Bedingungen, drei
+Koeffizienten --- eindeutige Lösung; der quadratische Term $az^2=\mathrm
+i z^2$ ist nichttrivial, also Grad genau $2$.
+\end{kontrolle}
+
+\begin{merksatz}
+Komplexe Interpolation rechnet genauso wie reelle: einsetzen, lineare
+Gleichungen gewinnen, Symmetrien ($z=1$ vs. $z=-1$) für die Trennung der
+Koeffizienten nutzen und $\mathrm i^2=-1$ sauber anwenden.
+\end{merksatz}

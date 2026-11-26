@@ -1,0 +1,91 @@
+% titel: Blatt 11, A6: Rationale Funktionen
+% skript: Mathematische Methoden I, HS26, Immanuel van Santen
+
+% Teil I: Werkzeuge, kein Lösungsweg.
+
+Für $q(x)=x^2+d$ mit $d>0$ rationale Funktionen mit Nenner $q(x)^2$
+zerlegen und integrieren.
+
+\begin{werkzeugkasten}[Ein nützlicher Stammfunktions-Baustein]
+Für $q(x)=x^2+d$ (mit $d>0$) gilt $q'(x)=2x$ und $q''(x)=2$. Nach der
+Quotientenregel ist
+\begin{equation}
+  \frac{\mathrm{d}}{\mathrm{d}x}\Bigl(\frac{q'(x)}{q(x)}\Bigr)
+  =\frac{q''(x)\,q(x)-q'(x)^2}{q(x)^2}
+  =\frac{2q(x)-q'(x)^2}{q(x)^2},
+\end{equation}
+denn $q''=2$. Also ist $\frac{q'}{q}$ eine Stammfunktion von
+$\frac{2q-q'^2}{q^2}$. Das ist der Grund für den eigentümlich
+aussehenden Zähler $2q-q'^2$: er ist so gebaut, dass sein Bruch eine
+\emph{erkennbare} Stammfunktion hat.
+
+Warum man das braucht: für irreduzibles quadratisches $q$ (keine reellen
+Nullstellen) greift die übliche Partialbruchzerlegung über $\mathbb R$
+nicht in Linearfaktoren; man arbeitet stattdessen mit Bausteinen, deren
+Zähler ``wie eine Ableitung'' aussehen.
+\end{werkzeugkasten}
+
+\begin{werkzeugkasten}[Die drei Integrations-Bausteine]
+Für den Nenner $q(x)^2$ setzt man drei Grundtypen an, die sich alle leicht
+integrieren lassen:
+\begin{equation}
+  \frac{A}{q(x)},\qquad \frac{B\,q'(x)}{q(x)^2},\qquad
+  \frac{C\,(2q(x)-q'(x)^2)}{q(x)^2}.
+\end{equation}
+Ihre Stammfunktionen:
+\begin{equation}
+  \int\frac{1}{q(x)}\,\mathrm{d} x=\frac{1}{\sqrt d}\arctan\frac{x}{\sqrt d},
+  \qquad
+  \int\frac{q'(x)}{q(x)^2}\,\mathrm{d} x=-\frac{1}{q(x)},
+  \qquad
+  \int\frac{2q(x)-q'(x)^2}{q(x)^2}\,\mathrm{d} x=\frac{q'(x)}{q(x)}.
+\end{equation}
+Das erste ist ein Standard-Arctan-Integral, das zweite folgt aus
+$\frac{\mathrm{d}}{\mathrm{d}x}(-1/q)=q'/q^2$, das dritte ist genau der Baustein oben.
+
+\textit{Skript:} Partialbruchzerlegung, Stammfunktionen rationaler
+Funktionen.
+\end{werkzeugkasten}
+
+\begin{werkzeugkasten}[Warum der Ansatz diese Gestalt hat]
+Multipliziert man die Zerlegung mit $q(x)^2$, so liest man die Bedingung
+\begin{equation}
+  p(x)=A\,q(x)+B\,q'(x)+C\,\bigl(2q(x)-q'(x)^2\bigr).
+\end{equation}
+Gesucht ist also eine Darstellung des Zählerpolynoms $p$ (Grad $\le2$) in
+den drei Polynomen $q$, $q'$ und $2q-q'^2$. Diese drei spannen den
+Vektorraum aller Polynome vom Grad $\le2$ auf --- und genau deshalb (und
+nur deshalb) existieren $A,B,C$ für jedes $p$:
+\begin{itemize}
+  \item $q=x^2+d$ liefert den $x^2$- und den konstanten Anteil,
+  \item $q'=2x$ liefert den linearen Anteil,
+  \item $2q-q'^2=-2x^2+2d$ liefert einen zweiten, von $q$ unabhängigen
+        $x^2$-/Konstanten-Beitrag.
+\end{itemize}
+Linear unabhängig sind sie, weil $d>0$ dafür sorgt, dass die konstanten
+Terme ($d$ bzw. $2d$) die beiden Quadratischen wirklich unterscheiden; für
+$d=0$ würde diese Unterscheidung zusammenbrechen. Die Zerlegung existiert
+also für jedes $p$ und ist eindeutig: die Zuordnung $(A,B,C)\mapsto p$ ist
+ein Isomorphismus.
+
+Jeder Baustein, durch $q^2$ geteilt, wird zu einer bereits integrierbaren
+Form; darin liegt der Sinn des Ansatzes.
+\end{werkzeugkasten}
+
+\begin{achtung}[Darauf achten]
+\begin{itemize}
+  \item $q''=2$ nur deshalb $q''$ durch $2$ ersetzen, weil $q$ speziell die
+        Gestalt $x^2+d$ hat; bei anderem $q$ bliebe $q''(x)$ stehen.
+  \item Die Koeffizienten $A,B,C$ sind \emph{reell} und eindeutig; sie
+        werden durch Koeffizientenvergleich der Potenzen von $x$ bestimmt.
+  \item Beim Integrieren von $\frac{A}{q}$ den Faktor
+        $\frac{1}{\sqrt d}$ aus der Substitution $u=x/\sqrt d$ nicht
+        vergessen.
+\end{itemize}
+\end{achtung}
+
+Analogie: wie bei der linearen Partialbruchzerlegung zerlegt man den Bruch
+in ``Atome'', die man einzeln integrieren kann; nur sind die Atome hier
+nicht $\frac{1}{(x-a)^k}$, sondern auf das irreduzible $q$ zugeschnittene
+Steine. Grenze: die schöne Basis $\{q,q',2q-q'^2\}$ funktioniert spezifisch
+für quadratisches $q$; bei höherem Grad ändert sich die nötige Bausteinliste.

@@ -1,0 +1,108 @@
+% titel: Blatt 11, A6: Rationale Funktionen
+% Teil II: der durchgerechnete Weg.
+
+Es sei $q(x)=x^2+d$ mit $d>0$, also $q'(x)=2x$ und $q''(x)=2$.
+
+\subsection*{a) Ein Baustein als Stammfunktion}
+Zu zeigen: $\frac{q'(x)}{q(x)}$ ist Stammfunktion von
+$\frac{2q(x)-q'(x)^2}{q(x)^2}$.
+\textbf{Warum ableiten:} ``ist Stammfunktion'' beweist man am direktesten,
+indem man die angebliche Stammfunktion differenziert. Quotientenregel:
+\begin{equation}
+  \frac{\mathrm{d}}{\mathrm{d}x}\Bigl(\frac{q'}{q}\Bigr)
+  =\frac{q''\,q-q'^2}{q^2}
+  =\frac{2\,q-q'^2}{q^2},
+\end{equation}
+weil $q''=2$. Das ist genau der behauptete Integrand.
+
+\begin{ergebnis}
+$\frac{\mathrm{d}}{\mathrm{d}x}\Bigl(\frac{q'(x)}{q(x)}\Bigr)=\dfrac{2q(x)-q'(x)^2}{q(x)^2}$.
+\end{ergebnis}
+
+\subsection*{b) Zerlegung für jedes Polynom $p$ vom Grad $\le2$}
+Gesucht $A,B,C\in\mathbb R$ mit
+\begin{equation}
+  \frac{p(x)}{q(x)^2}
+  =\frac{A}{q(x)}+\frac{B\,q'(x)}{q(x)^2}
+   +\frac{C\,(2q(x)-q'(x)^2)}{q(x)^2}.
+\end{equation}
+\textbf{Schlüsselgedanke:} mit $q^2$ multiplizieren verwandelt die
+Bruchgleichung in eine Polynomgleichung
+\begin{equation}
+  p(x)=A\,q(x)+B\,q'(x)+C\,(2q(x)-q'(x)^2).
+\end{equation}
+Setzt man $q=x^2+d$, $q'=2x$, $2q-q'^2=-2x^2+2d$ ein und sortiert nach
+Potenzen von $x$:
+\begin{equation}
+  p(x)=(A-2C)\,x^2+2B\,x+d\,(A+2C).
+\end{equation}
+Schreibt man $p(x)=\alpha x^2+\beta x+\gamma$, so folgt durch
+Koeffizientenvergleich
+\begin{equation}
+  A-2C=\alpha,\qquad 2B=\beta,\qquad d\,(A+2C)=\gamma .
+\end{equation}
+Dieses $3\times3$-System ist für $d>0$ eindeutig lösbar (übrigens
+$A=\frac12\bigl(\alpha+\frac{\gamma}{d}\bigr)$,
+$B=\frac{\beta}{2}$, $C=\frac14\bigl(\frac{\gamma}{d}-\alpha\bigr)$);
+also existieren $A,B,C$ wie behauptet, und zwar eindeutig.
+
+\begin{ergebnis}
+Für jedes $p$ mit $\deg p\le2$ gibt es eindeutige $A,B,C\in\mathbb R$ mit
+$p=Aq+Bq'+C\,(2q-q'^2)$, also der angegebenen Zerlegung.
+\end{ergebnis}
+
+\subsection*{c) Stammfunktion von $f(x)=\frac{1+x}{(x^2+4)^2}$}
+Hier ist $d=4$, also $q(x)=x^2+4$, $q'=2x$, $2q-q'^2=8-2x^2$, und
+$p(x)=1+x$ mit $\alpha=0,\ \beta=1,\ \gamma=1$.
+\textbf{Warum die Formeln aus (b):} sie liefern $A,B,C$ direkt:
+\begin{equation}
+  A=\frac12\Bigl(0+\frac14\Bigr)=\frac18,\qquad
+  B=\frac12,\qquad
+  C=\frac14\Bigl(\frac14-0\Bigr)=\frac1{16}.
+\end{equation}
+Also
+\begin{equation}
+  \frac{1+x}{(x^2+4)^2}
+  =\frac{1/8}{x^2+4}+\frac{\tfrac12\cdot2x}{(x^2+4)^2}
+   +\frac{\tfrac1{16}(8-2x^2)}{(x^2+4)^2}.
+\end{equation}
+Nun gliedweise integrieren. Die drei Bausteine aus (a)/(b):
+\begin{align}
+  \int\frac{1/8}{x^2+4}\,\mathrm{d} x
+    &=\frac18\cdot\frac12\arctan\frac{x}{2}
+     =\frac1{16}\arctan\frac{x}{2},\\
+  \int\frac{\tfrac12\cdot2x}{(x^2+4)^2}\,\mathrm{d} x
+    &=\frac12\int\frac{q'}{q^2}\,\mathrm{d} x
+     =-\frac1{2(x^2+4)},\\
+  \int\frac{\tfrac1{16}(8-2x^2)}{(x^2+4)^2}\,\mathrm{d} x
+    &=\frac1{16}\int\frac{2q-q'^2}{q^2}\,\mathrm{d} x
+     =\frac1{16}\cdot\frac{2x}{x^2+4}
+     =\frac{x}{8(x^2+4)}.
+\end{align}
+Zusammen (Konstante $C_0$ genannt, um sie von $C$ zu unterscheiden):
+
+\begin{ergebnis}
+$\displaystyle\int\frac{1+x}{(x^2+4)^2}\,\mathrm{d} x
+=\frac1{16}\arctan\frac{x}{2}-\frac1{2(x^2+4)}+\frac{x}{8(x^2+4)}+C_0
+=\frac1{16}\arctan\frac{x}{2}+\frac{x-4}{8(x^2+4)}+C_0$.
+\end{ergebnis}
+
+\begin{kontrolle}
+\textbf{Zerlegungsprobe:} bringt man die rechte Seite von (c) auf den
+gemeinsamen Nenner $(x^2+4)^2$, lautet der Zähler
+$\tfrac18(x^2+4)+x+\tfrac1{16}(8-2x^2)=x+1$ --- der ursprüngliche Zähler.
+\textbf{Ableitungsprobe:} Differenzieren der Stammfunktion liefert
+$\frac1{8(x^2+4)}+\frac{-x^2+8x+4}{8(x^2+4)^2}=\frac{x+1}{(x^2+4)^2}$,
+also wieder $f$. \textbf{Grenzfall:} für $d\to0$ würde in (b) die
+Konstanten-Unterscheidung kollabieren ($\gamma/d\to\infty$), das
+Verfahren ist also echt an der Voraussetzung $d>0$ hängen geblieben ---
+hier mit $d=4$ unproblematisch.
+\end{kontrolle}
+
+\begin{merksatz}
+Irreduzibel-quadratischer Nenner $q=x^2+d$: mit $q^2$ durchmultiplizieren,
+Zähler $p$ in der Basis $\{q,q',2q-q'^2\}$ entwickeln
+(Koeffizientenvergleich), dann gliedweise über die drei Standard-Bausteine
+$\tfrac{A}{q}$, $\tfrac{Bq'}{q^2}$, $\tfrac{C(2q-q'^2)}{q^2}$
+integrieren.
+\end{merksatz}

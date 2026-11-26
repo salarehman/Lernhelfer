@@ -1,0 +1,75 @@
+% titel: Blatt 11, A2: Gauss-Eliminationsverfahren
+% skript: Mathematische Methoden I, HS26, Immanuel van Santen
+
+% Teil I: Werkzeuge, kein Lösungsweg.
+
+Lineare Gleichungssysteme über die erweiterte Matrix und elementare
+Zeilenumformungen auf Zeilenstufenform bringen, dann Lösungsmenge und Rang
+ablesen.
+
+\begin{werkzeugkasten}[Erweiterte Matrix und elementare Zeilenumformungen]
+Ein lineares System $A\vec x=\vec b$ fasst man in der \emph{erweiterten}
+Matrix $(A\,|\,\vec b)$ zusammen, in der jede Zeile eine Gleichung und jede
+Spalte eine Unbekannte (die letzte die rechte Seite) ist. Erlaubt sind drei
+elementare Zeilenumformungen, die die Lösungsmenge \emph{nicht} ändern:
+\begin{enumerate}
+  \item zwei Zeilen vertauschen,
+  \item eine Zeile mit $\lambda\neq0$ multiplizieren,
+  \item ein Vielfaches einer Zeile zu einer anderen addieren.
+\end{enumerate}
+Warum sie die Lösung nicht ändern: jede Umformung entspricht einer gültigen
+Gleichungsumformung (Gleichungen umsortieren, eine Gleichung skalieren, eine
+Gleichung durch eine äquivalente ``alte plus Vielfaches der anderen''
+ersetzen).
+\end{werkzeugkasten}
+
+\begin{werkzeugkasten}[Zeilenstufenform und Rang]
+Ziel ist die \emph{Zeilenstufenform} (REF): das führende Element (Pivot)
+jeder Zeile steht weiter rechts als das der Zeile darüber, unter jedem
+Pivot stehen Nullen. Die Anzahl der Nichtnullzeilen --- gleich der Anzahl
+der Pivotelemente --- ist der \textbf{Rang der Koeffizientenmatrix} $A$.
+
+Warum die Stufenform den Rang sichtbar macht: elementare Zeilenumformungen
+ändern den Zeilenraum nicht, und linear unabhängige Zeilen werden in der
+Stufenform zu Zeilen mit führenden Einsen in verschiedenen Spalten, also
+offensichtlich unabhängig. Die ``Stufenkanten'' markieren genau diese
+unabhängigen Zeilen. Jede Spalte mit Pivot heisst \emph{Pivotspalte}, jede
+Spalte ohne Pivot \emph{freie Spalte}: die zugehörige Unbekannte ist
+\emph{freie Variable} und parametrisiert später die Lösungsmenge; es gibt
+genau $n-\operatorname{rang}A$ freie Variablen.
+\end{werkzeugkasten}
+
+\begin{werkzeugkasten}[Rückwärtseinsetzen und Struktur der Lösung]
+Aus der Stufenform liest man von unten nach oben ab (Rückwärtseinsetzen):
+die letzte Gleichung enthält die letzte Pivotvariable, und so weiter. Freie
+Variablen setzt man als Parameter (z.\,B.\ $t$) an. Dadurch
+entscheidet der Rang über die Gestalt der Lösungsmenge:
+\begin{itemize}
+  \item ist das System konsistent und $\operatorname{rang}A=$ Anzahl der
+        Unbekannten, so gibt es genau eine Lösung;
+  \item gibt es freie Variablen, so ist die Lösung eine (affine) Schar mit
+        so vielen Parametern wie freie Variablen;
+  \item tritt eine Widerspruchszeile $(0\ \cdots\ 0\,|\neq0)$ auf, so ist
+        sie leer.
+\end{itemize}
+\end{werkzeugkasten}
+
+\begin{achtung}[Darauf achten]
+\begin{itemize}
+  \item Die erweiterte Matrix $(A\,|\,\vec b)$ mitrechnen --- der Rang von
+        $A$ allein sagt nichts über die Lösbarkeit bei
+        inkonsistenten Systemen.
+  \item Pivotwahl sauber durchführen und jede Umformung als ganze Zeile
+        notieren, sonst schleichen sich Vorzeichenfehler ein.
+  \item ``Rang'' meint die Koeffizientenmatrix $A$, nicht die erweiterte;
+        in der Aufgabe ist nach dem Rang von $A$ gefragt.
+  \item Anzahl freier Variablen $= n-\operatorname{rang}A$; bei mehr
+        Unbekannten als Gleichungen gibt es automatisch freie Variablen.
+\end{itemize}
+\end{achtung}
+
+Analogie: Gauss-Verfahren ist wie Aufräumen --- erst Ordnung schaffen
+(Stufenform), dann sieht man sofort, was festliegt (Pivots) und wo noch
+Spielraum ist (freie Variablen). Grenze: Die Zahl der Rechenoperationen
+wächst bei grossen Systemen schneller als linear; hier ist das Verfahren
+aber genau richtig dimensioniert.

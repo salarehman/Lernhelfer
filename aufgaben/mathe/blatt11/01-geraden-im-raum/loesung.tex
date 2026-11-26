@@ -1,0 +1,85 @@
+% titel: Blatt 11, A1: Geraden im Raum
+% Teil II: der durchgerechnete Weg.
+
+\subsection*{Gegeben und gesucht}
+\begin{equation}
+  g=\begin{pmatrix}1\\-1\\0\end{pmatrix}
+     +\lambda\begin{pmatrix}3\\-1\\1\end{pmatrix},\qquad
+  h=\begin{pmatrix}3\\1\\a\end{pmatrix}
+     +\mu\begin{pmatrix}-1\\1\\2\end{pmatrix},\qquad a\in\mathbb R .
+\end{equation}
+Gesucht: $a$ so, dass $g$ und $h$ einen Schnittpunkt haben, und das
+Verhalten für die übrigen $a$.
+
+\subsection*{Ansatz: Schnittbedingung aufstellen}
+\textbf{Warum so:} Ein gemeinsamer Punkt heisst, es gibt $\lambda,\mu$ mit
+$g(\lambda)=h(\mu)$. Wir setzen an und erhalten koordinatenweise:
+\begin{equation}
+  \begin{pmatrix}1\\-1\\0\end{pmatrix}
+  +\lambda\begin{pmatrix}3\\-1\\1\end{pmatrix}
+  =\begin{pmatrix}3\\1\\a\end{pmatrix}
+   +\mu\begin{pmatrix}-1\\1\\2\end{pmatrix}
+  \quad\Longleftrightarrow\quad
+  \begin{cases}
+    1+3\lambda=3-\mu,\\
+    -1-\lambda=1+\mu,\\
+    \lambda=a+2\mu.
+  \end{cases}
+\end{equation}
+
+\subsection*{Die ersten beiden Gleichungen lösen}
+\textbf{Warum diese beiden:} Sie enthalten nur die Unbekannten
+$\lambda,\mu$, nicht den Parameter $a$. Aus ihnen gewinnt man die
+Schnitt-``Zeiten''.
+\begin{align}
+  3\lambda+\mu&=2, \tag{I}\\
+  \lambda+\mu&=-2. \tag{II}
+\end{align}
+(II) von (I) abziehen: $2\lambda=4$, also $\lambda=2$; dann
+$\mu=-2-\lambda=-4$.
+
+\subsection*{Die dritte Gleichung als Bedingung für $a$}
+\textbf{Schlüsselgedanke:} Wir haben $\lambda=2,\ \mu=-4$ eindeutig
+bestimmt. Die dritte Koordinatengleichung ist dann keine weitere
+Bestimmungsgleichung mehr, sondern eine \emph{Forderung an $a$}: nur wenn
+sie mit genau diesen Werten erfüllt ist, treffen sich die Geraden.
+\begin{equation}
+  \lambda=a+2\mu\quad\Longrightarrow\quad 2=a+2\cdot(-4)=a-8
+  \quad\Longrightarrow\quad a=10 .
+\end{equation}
+
+\begin{ergebnis}
+Für $a=10$ schneiden sich $g$ und $h$ im Punkt
+$\vec p= (1,-1,0)+2\,(3,-1,1)=(7,-3,2)$.
+\end{ergebnis}
+
+\subsection*{Was passiert für die anderen $a$?}
+Für $a\neq10$ ist das $3\times2$-System unlösbar, die Geraden haben also
+keinen gemeinsamen Punkt. Bleibt zu klären, ob sie parallel sind.
+Prüfe, ob die Richtungsvektoren $\vec v=(3,-1,1)$ und
+$\vec w=(-1,1,2)$ linear abhängig sind: gäbe es $k$ mit
+$\vec v=k\vec w$, folgte aus der ersten Koordinate $3=-k$, also $k=-3$,
+aus der zweiten aber $-1=k$, ein Widerspruch. Also sind sie linear
+unabhängig und nicht parallel.
+
+\begin{ergebnis}
+Für $a\neq10$ sind $g$ und $h$ \textbf{windschief}: kein Schnittpunkt und
+nicht parallel.
+\end{ergebnis}
+
+\begin{kontrolle}
+\textbf{Probe:} $h$ mit $\mu=-4$ und $a=10$:
+$(3,1,10)-4\cdot(-1,1,2)=(7,-3,2)$, derselbe Punkt wie $g$ mit
+$\lambda=2$. \textbf{Grenzfall:} bei $a=10$ ist der Schnittpunkt eindeutig,
+weil die Richtungsvektoren linear unabhängig sind --- die Geraden können
+sich höchstens einmal treffen. Für $a\to10$ nähern sich die windschiefen
+Geraden einander an, bis sie genau bei $a=10$ kollabieren und sich
+schneiden.
+\end{kontrolle}
+
+\begin{merksatz}
+Schnitt zweier Geraden: ansetzen $g(\lambda)=h(\mu)$, die zwei
+$\lambda,\mu$-Gleichungen lösen, die dritte als Verträglichkeitsbedingung
+für den Parameter lesen. Parallelität separat über lineare Abhängigkeit der
+Richtungsvektoren prüfen, sonst verwechselt man windschief mit parallel.
+\end{merksatz}

@@ -1,0 +1,64 @@
+% titel: Blatt 11, A4: Polynom mit Bedingungen
+% skript: Mathematische Methoden I, HS26, Immanuel van Santen
+
+% Teil I: Werkzeuge, kein Lösungsweg.
+
+Ein Polynom dritten Grades so bestimmen, dass vier vorgegebene Bedingungen
+(Funktions- und Ableitungswerte) erfüllt sind.
+
+\begin{werkzeugkasten}[Koeffizienten als Unbekannte]
+Man schreibt das allgemeine Polynom mit unbestimmten Koeffizienten
+\begin{equation}
+  p(x)=ax^3+bx^2+cx+d,\qquad p'(x)=3ax^2+2bx+c,\qquad p''(x)=6ax+2b
+\end{equation}
+und wertet jede Bedingung aus. Jede Bedingung wird so zu einer
+\emph{linearen} Gleichung in den vier Unbekannten $a,b,c,d$: ``Polynom
+bestimmen'' ist hier ein verkleidetes lineares Vier-Gleichungs-System.
+
+Warum das zulässig ist: die Bedingungen sind \emph{linear} in den
+Koeffizienten --- Einsetzen an einer festen Stelle $x=x_0$ ist eine lineare
+Operation. Ein Grad-3-Polynom hat vier Freiheitsgrade, vier
+(unabhängige) Bedingungen legen es daher im Normalfall eindeutig fest.
+\end{werkzeugkasten}
+
+\begin{werkzeugkasten}[Reihenfolge der Bedingungen]
+Praktisch schichtet man von ``billig'' zu ``teuer'':
+\begin{itemize}
+  \item Funktionswerte an ``schönen'' Stellen wie $x=0$ isolieren oft eine
+        einzige Unbekannte (hier $d=p(0)$);
+  \item Ableitungsbedingungen bei $p'(1)=0,\ p''(1)=0$ koppeln nur
+        $a,b,c$ untereinander;
+  \item am Ende bleibt ein kleines System, das man durch Einsetzen oder
+        per Gauss löst.
+\end{itemize}
+Manche Bedingungen (etwa $p''(1)=0$) enthalten nur wenige Unbekannte und
+liefern sofort eine einfache Relation; man nutzt sie zuerst.
+\end{werkzeugkasten}
+
+\begin{werkzeugkasten}[Warum ``generisch eindeutig'']
+Vier Bedingungen an ein kubisches Polynom entsprechen einem
+$4\times4$-System. Es ist eindeutig lösbar, wenn seine Koeffizientenmatrix
+invertierbar ist. Analog zur Interpolation: durch $n+1$ (paarweise
+verschiedene) Stützstellen geht genau ein Polynom vom Grad $\le n$. Hier
+sind die ``Stützstellen'' teils Ableitungen, aber dieselbe Idee: die
+Bedingungen spannen einen Raum der richtigen Dimension auf.
+\end{werkzeugkasten}
+
+\begin{achtung}[Darauf achten]
+\begin{itemize}
+  \item $p(-1)$ wirklich mit $x=-1$ auswerten --- Vorzeichen bei
+        $(-1)^3=-1$ und $(-1)^2=1$ sauber halten.
+  \item Ableitungen zunächst allgemein bilden ($p',p''$) und erst dann
+        $x=1$ einsetzen.
+  \item Sind Bedingungen redundant oder widersprüchlich, kann das Problem
+        unter- bzw.\ überbestimmt sein --- hier sind sie aber unabhängig
+        genug für eine eindeutige Lösung.
+\end{itemize}
+\end{achtung}
+
+Analogie: Das Vorgehen ist wie ein Steckbrief --- ``Wert an Stelle 0'',
+``Wert an Stelle $-1$'', ``Steigung bei $1$'', ``Krümmung bei $1$''. Vier
+Aussagen grenzen die gesuchte Kurve nach und nach ein. Grenze: Die
+Steckbrief-Idee klappt nur, solange die Aussagen linear in den
+Koeffizienten sind; nichtlineare Bedingungen (z.\,B.\ ein fester
+Funktionswert an unbekannter Stelle) bräuchten andere Verfahren.

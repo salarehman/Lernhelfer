@@ -1,0 +1,71 @@
+% titel: Blatt 11, A3: Lösungsmengen linearer Systeme
+% skript: Mathematische Methoden I, HS26, Immanuel van Santen
+
+% Teil I: Werkzeuge, kein Lösungsweg.
+
+Für ein quadratisches System mit Parametern in Matrix und rechter Seite
+unterscheiden, wann die Lösungsmenge leer, einelementig oder unendlich ist.
+
+\begin{werkzeugkasten}[Die drei möglichen Fälle]
+Für ein lineares System $A\vec x=\vec b$ mit quadratischem $A\in
+\mathbb R^{n\times n}$ entscheidet das Verhältnis von
+$\operatorname{rang}A$ zum Rang der erweiterten Matrix
+$(A\,|\,\vec b)$:
+\begin{itemize}
+  \item \textbf{einelementig}: $\operatorname{rang}A=\operatorname{rang}(A\,|\,\vec b)=n$,
+        also $A$ invertierbar ($\det A\neq0$);
+  \item \textbf{leer}: $\operatorname{rang}A<\operatorname{rang}(A\,|\,\vec b)$
+        --- es tritt eine Widerspruchszeile auf;
+  \item \textbf{unendlich}: $\operatorname{rang}A=\operatorname{rang}(A\,|\,\vec b)<n$
+        --- konsistent, aber mit freien Variablen.
+\end{itemize}
+Konsistenz allein ($\operatorname{rang}A=\operatorname{rang}(A\,|\,\vec b)$)
+trennt nicht ``eine'' von ``unendlich''; dazu braucht man zusätzlich, ob der
+gemeinsame Rang voll ($=n$) ist.
+\end{werkzeugkasten}
+
+\begin{werkzeugkasten}[Determinante als Schalter]
+Bei quadratischem $A$ gilt: $\det A\neq0\iff \operatorname{rang}A=n\iff A$
+invertierbar. Für jedes $\vec b$ gibt es dann genau eine Lösung
+$\vec x=A^{-1}\vec b$. Verschwindet dagegen $\det A$, so ist
+$\operatorname{rang}A<n$: dann liegt der interessante Parameterbereich, in
+dem die Lösung leer \emph{oder} unendlich sein kann --- was man durch
+Einsetzen des Parameterwertes und Zeilenumformung entscheidet.
+
+Warum das funktioniert: die Determinante ist der ``Wachstumsfaktor des
+$n$-dimensionalen Volumens'' unter $A$; ist sie null, kollabiert das Bild
+von $A$ in einen echten Unterraum, und nur $\vec b$ innerhalb dieses Bildes
+liefern eine Lösung (dann unendlich viele über den Kern).
+\end{werkzeugkasten}
+
+\begin{werkzeugkasten}[Parameter gezielt steuern]
+Hier steckt ein Parameter ($\alpha$) in $A$ und einer ($\beta$) in
+$\vec b$. Das ist kein Zufall, sondern bequem:
+\begin{itemize}
+  \item $\alpha$ verändert die Matrix, also Rang und $\det A$;
+  \item $\beta$ verändert nur die rechte Seite, also die Verträglichkeit.
+\end{itemize}
+Deshalb legt man mit $\alpha$ zuerst fest, ob der Rang voll ist
+($\det A\neq0$) oder abfällt ($\det A=0$), und nutzt $\beta$, um innerhalb
+des Rang-1-Falles konsistent (unendlich) oder inkonsistent (leer) zu
+wählen.
+\end{werkzeugkasten}
+
+\begin{achtung}[Darauf achten]
+\begin{itemize}
+  \item Die drei Fälle sind \emph{erschöpfend}: mehr als diese drei
+        Möglichkeiten gibt es für lineare Systeme nicht (insbesondere nie
+        ``genau zwei'' Lösungen).
+  \item Für ``leer'' genügt nicht $\det A=0$; zusätzlich muss die rechte
+        Seite ausserhalb des Bildes liegen --- das ist die Rolle von
+        $\beta$.
+  \item Die Reihenfolge: erst den Rang-1-Wert von $\alpha$ finden, dann
+        $\beta$ anpassen.
+\end{itemize}
+\end{achtung}
+
+Analogie: $\det A$ ist wie die ``Übersetzung'' des Systems --- null heisst
+``quetscht auf einen flachen Raum''. $\vec b$ ist das Ziel; liegt es im
+gequetschten Bild, gibt es unendlich viele Urbilder, sonst keines. Grenze:
+Für grosse Matrizen rechnet man nicht mit $\det$ weiter, sondern liest die
+Fälle direkt aus Zeilenumformungen.
