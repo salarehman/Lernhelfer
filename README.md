@@ -16,6 +16,14 @@ Lösung die Arbeit abnimmt.
 > `Lernhelfer-Material`. Aus demselben Grund ist die Git-Historie frei von
 > diesen Dateien.
 
+## Blätter direkt ansehen (ohne Git / ohne Login)
+
+**→ https://salarehman.github.io/Lernhelfer/**
+
+Dort alle gebauten Lernhelfer als grosse Buttons; antippen öffnet die PDF im
+Browser. Die Seite wird bei jedem Push auf `main` automatisch neu gebaut
+(GitHub-Pages-Action) — kein manueller Update-Schritt nötig.
+
 ## Zweck & Projekt-Überblick
 
 Zwei Repos arbeiten zusammen; der Build selbst braucht kein Material.
