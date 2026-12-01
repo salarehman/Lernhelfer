@@ -1,0 +1,98 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{siunitx}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{xcolor}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.45em}
+\setlist[enumerate]{leftmargin=*,itemsep=0.35em}
+\newcommand{\Punkte}[1]{\hfill\textcolor{gray}{(#1 Punkte)}} 
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+
+\begin{document}
+\begin{center}
+{\Large\bfseries Probeprüfung 1 -- Mathematische Methoden I}\\
+Universität Basel, Mathematik \,\textbullet\, Arbeitszeit: \qty{90}{\minute} \,\textbullet\, Total: 20 Punkte
+\end{center}
+
+\textbf{Name:} \rule{7cm}{0.4pt}\hfill\textbf{Matrikelnummer:} \rule{3cm}{0.4pt}
+
+\begin{center}
+\begin{tabular}{c*{6}{c}c}\toprule
+Aufgabe & 1 & 2 & 3 & 4 & 5 & 6 & $\Sigma$\\\midrule
+Punkte & 3 & 3 & 3 & 4 & 4 & 3 & 20\\
+Erreicht & & & & & & & \\\bottomrule
+\end{tabular}
+\end{center}
+
+Begründen Sie Ihre Antworten. Bei Kurzfragen genügt eine präzise Begründung; numerische Resultate müssen nicht weiter ausgerechnet werden. Alle Logarithmen sind natürliche Logarithmen.
+
+\section*{Aufgabe 1: Kurzfragen, Induktion und Kombinatorik \normalfont(3 Punkte)}
+\begin{enumerate}[label=\alph*)]
+\item Beweisen Sie durch vollständige Induktion, dass $\sum_{k=1}^{n}k=\frac{n(n+1)}2$ für alle $n\in\mathbb{N}$ gilt. \Punkte{1}
+\item Bestimmen Sie im Polynom $(2-x)^5$ den Koeffizienten von $x^2$. Verwenden Sie den binomischen Lehrsatz. \Punkte{1}
+\item Fünf unabhängige Messungen sind jeweils mit Wahrscheinlichkeit $1/3$ fehlerhaft. Wie gross ist die Wahrscheinlichkeit, dass genau eine Messung fehlerhaft ist? \Punkte{1}
+\end{enumerate}
+
+\section*{Aufgabe 2: Folgen und Funktionen \normalfont(3 Punkte)}
+\begin{enumerate}[label=\alph*)]
+\item Berechnen Sie die Grenzwerte
+\[
+\lim_{n\to\infty}\frac{3n^2-1}{n^2+2n},\qquad
+\lim_{n\to\infty}\bigl(\sqrt{n^2+4n}-n\bigr).
+\]
+\Punkte{1}
+\item Die Folge ist rekursiv durch $u_0=0$ und $u_{n+1}=\frac{u_n+2}{2}$ gegeben. Zeigen Sie mittels Induktion, dass $u_n=2(1-2^{-n})$, und bestimmen Sie ihren Grenzwert. \Punkte{1}
+\item Für $f:\R\to(0,\infty)$, $f(x)=e^{2x-1}$, bestimmen Sie Bild und Umkehrfunktion. Nennen Sie eine Eigenschaft, die hier Stetigkeit sichert. \Punkte{1}
+\end{enumerate}
+
+\section*{Aufgabe 3: Komplexe Zahlen und Polynome \normalfont(3 Punkte)}
+\begin{enumerate}[label=\alph*)]
+\item Bestimmen Sie alle Lösungen von $z^4=-16$ in Polarform und geben Sie die vier Lösungen an. \Punkte{1.5}
+\item Bestimmen Sie die Nullstellen von $p(z)=z^2-2z+5$ in $\C$. \Punkte{1}
+\item Beschreiben Sie die Menge $\{z\in\C:|z-(1+i)|<2\}$ geometrisch. \Punkte{0.5}
+\end{enumerate}
+
+\section*{Aufgabe 4: Differentialrechnung \normalfont(4 Punkte)}
+\begin{enumerate}[label=\alph*)]
+\item Für $f(x)=x^3-3x$ bestimmen Sie kritische Stellen, lokale Extrema und Wendepunkt. Begründen Sie die Klassifikation mit Ableitungen. \Punkte{2}
+\item Führen Sie einen Newton-Schritt zur Approximation von $\sqrt{2}$ aus, indem Sie $g(x)=x^2-2$ mit Startwert $x_0=\frac32$ verwenden. \Punkte{1}
+\item Geben Sie das Taylorpolynom dritten Grades von $e^x$ um $x_0=0$ an. Formulieren Sie zudem den Mittelwertsatz der Differentialrechnung. \Punkte{1}
+\end{enumerate}
+
+\section*{Aufgabe 5: Integration und Fourier \normalfont(4 Punkte)}
+\begin{enumerate}[label=\alph*)]
+\item Berechnen Sie $\int_0^2(3x^2-2x)\,\mathrm{d}x$ und das uneigentliche Integral $\int_1^\infty x^{-2}\,\mathrm{d}x$. \Punkte{1.5}
+\item Die Funktion $f(x)=x$ auf $[-\pi,\pi)$ wird $2\pi$-periodisch fortgesetzt. Bestimmen Sie für $k\geq1$ die Fourierkoeffizienten $a_k=\frac1\pi\int_{-\pi}^{\pi}f(x)\cos(kx)\,\mathrm{d}x$ und $b_k=\frac1\pi\int_{-\pi}^{\pi}f(x)\sin(kx)\,\mathrm{d}x$. \Punkte{1.5}
+\item Mit der Konvention $\widehat h(\nu)=\int_{-\infty}^{\infty}h(t)e^{-2\pi i\nu t}\,\mathrm{d}t$, berechnen Sie die Fouriertransformierte von $h(t)=e^{-|t|}$. \Punkte{1}
+\end{enumerate}
+
+\section*{Aufgabe 6: Lineare Algebra \normalfont(3 Punkte)}
+\begin{enumerate}[label=\alph*)]
+\item Lösen Sie das lineare Gleichungssystem $x+y=3$, $2x-y=0$. \Punkte{1}
+\item Die Spaltenvektoren der Matrix $A=\begin{pmatrix}1&1\\2&-1\end{pmatrix}$ bilden welche Art von Flächeninhalt ab? Berechnen Sie den Flächenfaktor und begründen Sie, weshalb diese Spalten eine Basis von $\R^2$ bilden. \Punkte{1}
+\item Die spaltenstochastische Matrix $P=\begin{pmatrix}3/4&1/4\\1/4&3/4\end{pmatrix}$ beschreibt den Wechsel zwischen zwei Zuständen. Finden Sie einen normierten stationären Vektor $v$ mit $Pv=v$. \Punkte{1}
+\end{enumerate}
+
+\newpage
+\begin{center}{\Large\bfseries Lösungsanhang -- Probeprüfung 1}\end{center}
+Die Lösungswege sind knapp gehalten; gleichwertige Begründungen sind möglich.
+
+\textbf{Aufgabe 1.} a) Für $n=1$ stimmt die Formel. Gilt sie für $n$, so ist $\sum_{k=1}^{n+1}k=\frac{n(n+1)}2+(n+1)=\frac{(n+1)(n+2)}2$; damit gilt sie für alle $n$. b) Der Term mit $x^2$ ist $\binom52 2^3(-x)^2$, also ist der Koeffizient $80$. c) Die Wahrscheinlichkeit ist $\binom51\frac13(\frac23)^4=\frac{80}{243}$.
+
+\textbf{Aufgabe 2.} a) Der erste Grenzwert ist $3$. Beim zweiten rationalisieren wir: $\sqrt{n^2+4n}-n=\frac{4n}{\sqrt{n^2+4n}+n}\to2$. b) Induktionsanfang $u_0=0$. Aus $u_n=2(1-2^{-n})$ folgt $u_{n+1}=\frac{2(1-2^{-n})+2}{2}=2(1-2^{-(n+1)})$. Daher $u_n\to2$. c) Die Exponentialfunktion bildet $\R$ bijektiv auf $(0,\infty)$ ab; $f^{-1}(y)=\frac{1+\ln y}{2}$. Die Exponentialfunktion ist stetig (und Komposition mit einer affinen Funktion erhält Stetigkeit).
+
+\textbf{Aufgabe 3.} a) Betrag $2$, Argumente $\frac{\pi}{4}+j\frac{\pi}{2}$ für $j=0,1,2,3$. Also $z=2e^{i(\pi/4+j\pi/2)}$. b) $z=1\pm2i$, denn $z^2-2z+5=0$ hat Diskriminante $-16$. c) Offene Kreisscheibe mit Mittelpunkt $1+i$ und Radius $2$ in der komplexen Ebene.
+
+\textbf{Aufgabe 4.} a) $f'(x)=3x^2-3$ liefert $x=\pm1$. Da $f''(x)=6x$, ist bei $x=-1$ ein lokales Maximum $f(-1)=2$, bei $x=1$ ein lokales Minimum $f(1)=-2$. Die zweite Ableitung wechselt bei $0$ das Vorzeichen; der Wendepunkt ist $(0,0)$. b) $x_1=x_0-\frac{g(x_0)}{g'(x_0)}=\frac32-\frac{1/4}{3}=\frac{17}{12}$. c) $T_3(x)=1+x+\frac{x^2}{2}+\frac{x^3}{6}$. Der Mittelwertsatz: Ist $f$ auf $[a,b]$ stetig und auf $(a,b)$ differenzierbar, so gibt es $c\in(a,b)$ mit $f'(c)=\frac{f(b)-f(a)}{b-a}$.
+
+\textbf{Aufgabe 5.} a) Eine Stammfunktion des ersten Integranden ist $x^3-x^2$, somit ist das Integral $4$. Für das uneigentliche Integral gilt $\lim_{R\to\infty}[-1/x]_1^R=1$. b) $f$ ist ungerade, also $a_k=0$. Partielle Integration ergibt $b_k=\frac{2(-1)^{k+1}}{k}$. c) Zerlegung bei null liefert $\widehat h(\nu)=\frac1{1+2\pi i\nu}+\frac1{1-2\pi i\nu}=\frac2{1+4\pi^2\nu^2}$.
+
+\textbf{Aufgabe 6.} a) Addition der Gleichungen ergibt $3x=3$, daher $(x,y)=(1,2)$. b) $\det A=-3$. Der Flächeninhalt des von den Spalten aufgespannten Parallelogramms ist $|\det A|=3$; da die Determinante ungleich null ist, sind die Spalten linear unabhängig und bilden eine Basis von $\R^2$. c) $v=(1/2,1/2)^T$ erfüllt $Pv=v$ und hat Komponentensumme $1$.
+
+\end{document}

@@ -1,0 +1,101 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{siunitx}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{xcolor}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.45em}
+\setlist[enumerate]{leftmargin=*,itemsep=0.35em}
+\newcommand{\Punkte}[1]{\hfill\textcolor{gray}{(#1 Punkte)}} 
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+
+\begin{document}
+\begin{center}
+{\Large\bfseries Probeprüfung 2 -- Mathematische Methoden I}\\
+Universität Basel, Mathematik \,\textbullet\, Arbeitszeit: \qty{90}{\minute} \,\textbullet\, Total: 20 Punkte
+\end{center}
+
+\textbf{Name:} \rule{7cm}{0.4pt}\hfill\textbf{Matrikelnummer:} \rule{3cm}{0.4pt}
+
+\begin{center}
+\begin{tabular}{c*{6}{c}c}\toprule
+Aufgabe & 1 & 2 & 3 & 4 & 5 & 6 & $\Sigma$\\\midrule
+Punkte & 3 & 3 & 3 & 4 & 4 & 3 & 20\\
+Erreicht & & & & & & & \\\bottomrule
+\end{tabular}
+\end{center}
+
+Begründen Sie Ihre Antworten. Bei Kurzfragen genügt eine präzise Begründung; numerische Resultate müssen nicht weiter ausgerechnet werden. Alle Logarithmen sind natürliche Logarithmen.
+
+\section*{Aufgabe 1: Induktion und Kombinatorik \normalfont(3 Punkte)}
+\begin{enumerate}[label=\alph*)]
+\item Beweisen Sie mit vollständiger Induktion, dass $\sum_{k=0}^{n}2^k=2^{n+1}-1$ für alle $n\in\mathbb{N}_0$ gilt. \Punkte{1}
+\item Bestimmen Sie den Koeffizienten von $x^3$ in $(1+2x)^5$. \Punkte{1}
+\item Vier voneinander unabhängige Ereignisse treten jeweils mit Wahrscheinlichkeit $1/4$ ein. Wie gross ist die Wahrscheinlichkeit, dass mindestens eines eintritt? \Punkte{1}
+\end{enumerate}
+
+\section*{Aufgabe 2: Folgen, Exponential- und Umkehrfunktionen \normalfont(3 Punkte)}
+\begin{enumerate}[label=\alph*)]
+\item Berechnen Sie $\lim_{n\to\infty}\frac{2n^3+1}{n^3-4n}$ und $\lim_{n\to\infty}(\sqrt{n^2+3n}-n)$. \Punkte{1}
+\item Sei $a_0=1$ und $a_{n+1}=\sqrt{2+a_n}$. Zeigen Sie, dass $(a_n)$ monoton wächst und nach oben durch $2$ beschränkt ist. Folgern Sie, dass die Folge konvergiert, und bestimmen Sie den Grenzwert. \Punkte{1}
+\item Für $f(x)=3e^{-x}+1$ bestimmen Sie Definitionsbereich, Bild und Umkehrfunktion. Was folgt aus der Stetigkeit von $f$ für Zwischenwerte? \Punkte{1}
+\end{enumerate}
+
+\section*{Aufgabe 3: Komplexe Zahlen und Polynomnullstellen \normalfont(3 Punkte)}
+\begin{enumerate}[label=\alph*)]
+\item Lösen Sie $z^3=8i$ in Polarform und geben Sie sämtliche Lösungen an. \Punkte{1.5}
+\item Bestimmen Sie alle Nullstellen von $p(z)=z^2-2z+5$ und schreiben Sie $p$ als Produkt über $\C$. \Punkte{1}
+\item Wie lässt sich $|z-2i|=3$ in der komplexen Ebene geometrisch beschreiben? \Punkte{0.5}
+\end{enumerate}
+
+\section*{Aufgabe 4: Ableitungen, Taylor und Newton \normalfont(4 Punkte)}
+\begin{enumerate}[label=\alph*)]
+\item Für $f(x)=\ln x-\frac{x}{2}$ auf $(0,\infty)$ bestimmen Sie alle kritischen Stellen und das globale Maximum. Begründen Sie, dass es ein globales Maximum ist. \Punkte{2}
+\item Führen Sie einen Newton-Schritt für die Gleichung $x^3=2$ mit Startwert $x_0=\frac32$ durch. \Punkte{1}
+\item Geben Sie das Taylorpolynom zweiten Grades von $e^x$ um $0$ an. Nennen Sie eine Voraussetzung des Satzes von Taylor mit Restglied. \Punkte{1}
+\end{enumerate}
+
+\section*{Aufgabe 5: Integration und Fourier \normalfont(4 Punkte)}
+\begin{enumerate}[label=\alph*)]
+\item Berechnen Sie $\int_0^1 2x e^{x^2}\,\mathrm{d}x$ sowie $\int_0^\infty e^{-2x}\,\mathrm{d}x$. \Punkte{1.5}
+\item Die Funktion $f(x)=|x|$ auf $[-\pi,\pi)$ wird $2\pi$-periodisch fortgesetzt. Verwenden Sie die Konvention
+\[
+f\sim\frac{a_0}{2}+\sum_{k\geq1}\bigl(a_k\cos(kx)+b_k\sin(kx)\bigr)
+\]
+und bestimmen Sie $a_0$, $a_k$ und $b_k$. \Punkte{1.5}
+\item Fouriertransformierte von $h(t)=e^{-2|t|}$ bei der Konvention
+\[
+\widehat h(\nu)=\int_{-\infty}^{\infty}h(t)e^{-2\pi i\nu t}\,\mathrm{d}t.
+\]
+\Punkte{1}
+\end{enumerate}
+
+\section*{Aufgabe 6: Matrizen, Vektorräume und stochastische Matrizen \normalfont(3 Punkte)}
+\begin{enumerate}[label=\alph*)]
+\item Lösen Sie $\begin{pmatrix}1&1&1\\2&1&0\\1&-1&1\end{pmatrix}\begin{pmatrix}x\\y\\z\end{pmatrix}=\begin{pmatrix}4\\3\\1\end{pmatrix}$. \Punkte{1.5}
+\item Berechnen Sie die Determinante der Koeffizientenmatrix aus a). Was folgt daraus für Rang, Lösbarkeit und die Spalten als Basis von $\R^3$? \Punkte{0.75}
+\item Für die spaltenstochastische Matrix $P=\begin{pmatrix}1/2&1/3&1/4\\1/2&1/3&1/4\\0&1/3&1/2\end{pmatrix}$ bestimmen Sie einen stationären Vektor $v$ mit nichtnegativen Komponenten, Komponentensumme $1$ und $Pv=v$. \Punkte{0.75}
+\end{enumerate}
+
+\newpage
+\begin{center}{\Large\bfseries Lösungsanhang -- Probeprüfung 2}\end{center}
+Die Lösungswege sind knapp gehalten; gleichwertige Begründungen sind möglich.
+
+\textbf{Aufgabe 1.} a) Für $n=0$ gilt $1=2-1$. Unter der Induktionsannahme folgt $\sum_{k=0}^{n+1}2^k=(2^{n+1}-1)+2^{n+1}=2^{n+2}-1$. b) Der gesuchte Koeffizient ist $\binom53 2^3=80$. c) Gegenereignis: keines tritt ein. Somit ist die gesuchte Wahrscheinlichkeit $1-(3/4)^4=175/256$.
+
+\textbf{Aufgabe 2.} a) Die Grenzwerte sind $2$ und $3/2$, wobei Rationalisieren im zweiten Ausdruck den Grenzwert zeigt. b) Die Abbildung $g(x)=\sqrt{2+x}$ ist auf $[1,2]$ streng wachsend und $g(2)=2$. Daher liefert Induktion $1\leq a_n<2$ sowie $a_{n+1}>a_n$ (denn $a_n<2$ impliziert $2+a_n>a_n^2$). Die monotone beschränkte Folge konvergiert; ihr Grenzwert $L$ erfüllt $L=\sqrt{2+L}$, also $L=2$ (der andere algebraische Wert $-1$ liegt nicht im Intervall). c) Definitionsbereich $\R$, Bild $(1,\infty)$; $y=3e^{-x}+1$ ergibt $f^{-1}(y)=-\ln((y-1)/3)$. Eine stetige Funktion nimmt auf einem Intervall alle Zwischenwerte zwischen den Funktionswerten an (Zwischenwertsatz).
+
+\textbf{Aufgabe 3.} a) $8i=8e^{i(\pi/2+2\pi m)}$. Die drei Lösungen sind $z=2e^{i(\pi/6+2\pi j/3)}$, $j=0,1,2$. b) $p(z)=(z-1)^2+4$, also $z=1\pm2i$ und $p(z)=(z-1-2i)(z-1+2i)$. c) Kreislinie mit Mittelpunkt $2i$ und Radius $3$.
+
+\textbf{Aufgabe 4.} a) $f'(x)=1/x-1/2$ verschwindet nur bei $x=2$. $f''(x)=-1/x^2<0$ auf dem ganzen Definitionsbereich, also ist $f$ streng konkav und die kritische Stelle das globale Maximum; der Maximalwert ist $\ln2-1$. Zudem geht $f(x)\to-\infty$ sowohl für $x\to0^+$ als auch für $x\to\infty$. b) Für $g(x)=x^3-2$ ist $x_1=x_0-\frac{g(x_0)}{g'(x_0)}=\frac32-\frac{11/8}{27/4}=\frac{35}{27}$. c) $T_2(x)=1+x+\frac{x^2}{2}$. Taylor mit Restglied verlangt insbesondere, dass $f$ im betrachteten Intervall hinreichend oft differenzierbar ist (für ein Restglied der Ordnung $n$ etwa $n+1$-mal differenzierbar).
+
+\textbf{Aufgabe 5.} a) Substitution $u=x^2$ ergibt $e-1$. Das uneigentliche Integral ist $\lim_{R\to\infty}[-\frac12e^{-2x}]_0^R=1/2$. b) $f$ ist gerade, somit $b_k=0$. $a_0=\frac1\pi\int_{-\pi}^{\pi}|x|\,\mathrm{d}x=\pi$. Für $k\geq1$ gilt $a_k=\frac2\pi\int_0^{\pi}x\cos(kx)\,\mathrm{d}x=\frac{2}{\pi}\frac{(-1)^k-1}{k^2}$. c) Zerlegung bei null liefert $\widehat h(\nu)=\frac1{2+2\pi i\nu}+\frac1{2-2\pi i\nu}=\frac4{4+4\pi^2\nu^2}=\frac1{1+\pi^2\nu^2}$.
+
+\textbf{Aufgabe 6.} a) Aus der zweiten Gleichung $y=3-2x$, aus der dritten $z=1-x+y=4-3x$. Die erste ergibt $x+(3-2x)+(4-3x)=4$, also $x=3/4$, $y=3/2$, $z=7/4$. b) Für $A=\begin{pmatrix}1&1&1\\2&1&0\\1&-1&1\end{pmatrix}$ gilt $\det A=-4$. Daher ist $\operatorname{rang}(A)=3$, die Lösung eindeutig und die drei Spalten bilden eine Basis von $\R^3$. c) Ein stationärer normierter Vektor ist $v=(3/8,3/8,1/4)^T$; direktes Einsetzen ergibt $Pv=v$.
+
+\end{document}
