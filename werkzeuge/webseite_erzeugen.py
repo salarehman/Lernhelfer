@@ -28,6 +28,59 @@ FACH_BESCHR = {
     "physik": "Physik I",
     "chemie": "Chemie",
 }
+PRUF = {
+    "mathe": ("Mathematik", "Übungsklausuren (ganzer Stoff, mit Lösungsanhang)"),
+    "chemie": ("Chemie", "Übungsklausuren (ganzer Stoff, mit Lösungsanhang)"),
+    "physik": ("Physik", "Übungsklausuren (ganzer Stoff, mit Lösungsanhang)"),
+    "programmierung": ("Programmierung (GdP)", "Probeprüfungen als Jupyter-Notebooks (Java-Stoff in Python)"),
+}
+
+
+def pruefung_pfade() -> dict[str, list[str]]:
+    """pruefungen/<fach> -> relativ angeordnete PDF-/Notebook-Pfade."""
+    erg = {}
+    pdir = WURZEL / "pruefungen"
+    if not pdir.is_dir():
+        return erg
+    for sub in sorted(pdir.iterdir()):
+        if not sub.is_dir():
+            continue
+        files = sorted(sub.glob("*.pdf")) + sorted(sub.glob("*.ipynb"))
+        if files:
+            erg[sub.name] = [p.relative_to(WURZEL).as_posix() for p in files]
+    return erg
+
+
+def _pruefungen_html(pruefungen: dict[str, list[str]]) -> str:
+    if not pruefungen:
+        return ""
+    secs = []
+    for sub in sorted(pruefungen):
+        name, beschr = PRUF.get(sub, (sub.capitalize(), ""))
+        eintr = ""
+        for path in pruefungen[sub]:
+            if path.endswith(".pdf"):
+                eintr += (
+                    f'<a class="blatt" href="{html.escape(path)}" target="_blank" rel="noopener">'
+                    f'Prüfung öffnen<small>{html.escape(Path(path).name)}</small></a>\n'
+                )
+            else:
+                blob = f"https://github.com/salarehman/Lernhelfer/blob/main/{path}"
+                eintr += (
+                    f'<a class="blatt" href="{blob}" target="_blank" rel="noopener">'
+                    f'Notebook ansehen<small>in GitHub rendern</small></a>\n'
+                    f'<a class="blatt" href="{html.escape(path)}" download>'
+                    f'Notebook laden<small>{html.escape(Path(path).name)}</small></a>\n'
+                )
+        title = f'<h2><span class="badge">{html.escape(name)}</span></h2>'
+        beschr_html = f'<p class="beschr">{html.escape(beschr)}</p>' if beschr else ""
+        secs.append(
+            f'<section class="fach pruefung">{title}{beschr_html}'
+            f'<div class="blatt-list">{eintr}</div></section>'
+        )
+    return ('<section id="pruefungen">'
+            '<h2 class="meta-title">Prüfungen &amp; Probeprüfungen</h2>'
+            + "".join(secs) + "</section>")
 
 
 def blatt_sammlung() -> dict[str, dict[int, str]]:
@@ -48,7 +101,7 @@ def blatt_sammlung() -> dict[str, dict[int, str]]:
     return erg
 
 
-def baue(blätter: dict[str, dict[int, str]]) -> str:
+def baue(blätter, pruefungen) -> str:
     fach_html = []
     for fach, subs in blätter.items():
         name = FACH_NAME.get(fach, fach)
@@ -68,6 +121,7 @@ def baue(blätter: dict[str, dict[int, str]]) -> str:
             f"</section>"
         )
     faecher = "\n".join(fach_html)
+    pruefungen_html = _pruefungen_html(pruefungen)
     return f"""<!DOCTYPE html>
 <html lang="de-CH">
 <head>
@@ -92,6 +146,8 @@ def baue(blätter: dict[str, dict[int, str]]) -> str:
              box-shadow:0 1px 2px rgb(0 0 0/4%); transition:transform .06s,box-shadow .15s,border-color .15s; }}
   a.blatt:hover, a.blatt:focus {{ transform:translateY(-2px); box-shadow:0 4px 12px rgb(18 52 120/12%); border-color:var(--akzent); }}
   a.blatt small {{ display:block; font-weight:400; color:#62708a; font-size:.82rem; margin-top:.15rem; }}
+  .meta-title {{ margin:2.2rem 0 .2rem; font-size:1.2rem; color:#23304d; }}
+  .pruefung {{ margin-top:1rem; }}
   footer {{ text-align:center; color:#71809a; font-size:.84rem; padding:1.8rem 1rem 2.6rem; }}
 </style>
 </head>
@@ -102,6 +158,7 @@ def baue(blätter: dict[str, dict[int, str]]) -> str:
 </header>
 <main>
 {faecher}
+{pruefungen_html}
 </main>
 <footer>Neu aufgetauchte Blätter landen automatisch hier.</footer>
 </body>
@@ -111,12 +168,14 @@ def baue(blätter: dict[str, dict[int, str]]) -> str:
 
 def main() -> int:
     blätter = blatt_sammlung()
-    if not blätter:
-        print("Warnung: keine PDFs gefunden in out/ — Seite wird leer.", file=__import__("sys").stderr)
+    pruefungen = pruefung_pfade()
+    if not blätter and not pruefungen:
+        print("Warnung: keine PDFs/Prüfungen gefunden — Seite wird leer.", file=__import__("sys").stderr)
     out = WURZEL / "index.html"
-    out.write_text(baue(blätter), encoding="utf-8")
+    out.write_text(baue(blätter, pruefungen), encoding="utf-8")
     print(f"index.html geschrieben: {len(blätter)} Fächer, "
-          f"{sum(len(v) for v in blätter.values())} Blätter.")
+          f"{sum(len(v) for v in blätter.values())} Blätter, "
+          f"{sum(len(v) for v in pruefungen.values())} Prüfungen/Notebooks.")
     return 0
 
 
