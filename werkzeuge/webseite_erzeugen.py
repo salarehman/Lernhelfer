@@ -37,7 +37,7 @@ PRUF = {
 
 
 def pruefung_pfade() -> dict[str, list[str]]:
-    """pruefungen/<fach> -> relativ angeordnete PDF-/Notebook-Pfade."""
+    """pruefungen/<fach> -> relativ angeordnete Pfade: Prüfungen zuerst, dann Lösungen, dann Notebooks."""
     erg = {}
     pdir = WURZEL / "pruefungen"
     if not pdir.is_dir():
@@ -45,7 +45,11 @@ def pruefung_pfade() -> dict[str, list[str]]:
     for sub in sorted(pdir.iterdir()):
         if not sub.is_dir():
             continue
-        files = sorted(sub.glob("*.pdf")) + sorted(sub.glob("*.ipynb"))
+        pdfs = sorted(sub.glob("*.pdf"))
+        exams = [p for p in pdfs if "pruefung" in p.name]
+        loesungen = [p for p in pdfs if "loesung" in p.name]
+        nbs = sorted(sub.glob("*.ipynb"))
+        files = exams + loesungen + nbs
         if files:
             erg[sub.name] = [p.relative_to(WURZEL).as_posix() for p in files]
     return erg
@@ -60,9 +64,11 @@ def _pruefungen_html(pruefungen: dict[str, list[str]]) -> str:
         eintr = ""
         for path in pruefungen[sub]:
             if path.endswith(".pdf"):
+                ist_loesung = "loesung" in path.lower()
+                label = "Lösungen" if ist_loesung else "Prüfung"
                 eintr += (
                     f'<a class="blatt" href="{html.escape(path)}" target="_blank" rel="noopener">'
-                    f'Prüfung öffnen<small>{html.escape(Path(path).name)}</small></a>\n'
+                    f'{label} öffnen<small>{html.escape(Path(path).name)}</small></a>\n'
                 )
             else:
                 blob = f"https://github.com/salarehman/Lernhelfer/blob/main/{path}"

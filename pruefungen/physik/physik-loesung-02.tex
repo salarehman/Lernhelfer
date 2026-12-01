@@ -1,0 +1,69 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{siunitx}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\sisetup{locale=DE,per-mode=symbol,exponent-product=\cdot}
+\setlist[enumerate]{itemsep=0.3em,topsep=0.3em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.45em}
+\newcommand{\punkte}[1]{\hfill\textbf{(#1 Punkte)}}
+\begin{document}
+\title{\normalsize Lösungen -- Physik-Pruefung-02}
+\date{}
+\maketitle
+\section*{Lösungsanhang}
+Die Lösungswege zeigen jeweils einen möglichen Ansatz. Gleichwertige, korrekt begründete Wege verdienen dieselbe Punktzahl.
+
+\subsection*{Aufgabe 1}
+\begin{enumerate}[label=\alph*)]
+\item Nein. Der Körper und der Aufzug fallen gemeinsam; die Gravitationskraft wirkt weiterhin. Die scheinbare Gewichtslosigkeit entsteht, weil keine stützende Normalkraft wirkt.
+\item Bei verschwindendem äusserem Drehmoment bleibt der Drehimpuls konstant: $\mathrm{d}\vec L/\mathrm{d}t=\vec\tau_{\mathrm{ext}}=\vec 0$.
+\item Wärme fliesst spontan vom warmen zum kalten Objekt. Für das isolierte Gesamtsystem nimmt die Entropie zu, bis thermisches Gleichgewicht erreicht ist.
+\item Die Frequenz bleibt beim Übergang gleich, weil sie durch die Quelle vorgegeben ist. Aus $c=f\lambda$ folgt, dass die Wellenlänge bei grösserem $c$ zunimmt.
+\end{enumerate}
+
+\subsection*{Aufgabe 2}
+\begin{enumerate}[label=\alph*)]
+\item $F_{\mathrm{net}}=F-f=\qty{16}{\newton}$; somit $a=F_{\mathrm{net}}/m=\qty{4.0}{\meter\per\second\squared}$.
+\item $v=at=\qty{12}{\meter\per\second}$ und $x=\tfrac12at^2=\qty{18}{\meter}$.
+\item $J=F_{\mathrm{net}}t=\qty{48}{\newton\second}$. Gleichzeitig $\Delta p=mv-0=(\qty{4.0}{\kilogram})(\qty{12}{\meter\per\second})=\qty{48}{\kilogram\meter\per\second}$, in Übereinstimmung mit dem Impulssatz.
+\item $W_{\mathrm{net}}=F_{\mathrm{net}}x=(\qty{16}{\newton})(\qty{18}{\meter})=\qty{288}{\joule}$. Die Änderung der kinetischen Energie beträgt $\tfrac12mv^2=\qty{288}{\joule}$.
+\item Die Reibung wirkt entgegen der Bewegung und bremst den Klotz mit Betrag $a=f/m=\qty{1.0}{\meter\per\second\squared}$. Er kommt nach $v/a=\qty{12}{\second}$ zum Stillstand.
+\end{enumerate}
+
+\subsection*{Aufgabe 3}
+\begin{enumerate}[label=\alph*)]
+\item Energieerhaltung mit Translations- und Rotationsenergie ergibt $mgh=\tfrac12mv^2+\tfrac12I\omega^2=\tfrac12mv^2+\tfrac15mv^2=\tfrac7{10}mv^2$. Also $v=\sqrt{\tfrac{10}{7}gh}$.
+\item $v=\sqrt{(10/7)(\qty{9.81}{\meter\per\second\squared})(\qty{1.4}{\meter})}=\qty{4.43}{\meter\per\second}$.
+\item $g=GM/R_P^2=\qty{9.77}{\meter\per\second\squared}$.
+\item Energie zum Entkommen: $\tfrac12mv_{\mathrm{esc}}^2=GMm/R_P$. Daher $v_{\mathrm{esc}}=\sqrt{2GM/R_P}=\qty{1.12e4}{\meter\per\second}$.
+\item Die Masse des gestarteten Körpers kürzt sich auf beiden Seiten der Energiegleichung; die Geschwindigkeit hängt nur vom Planeten und dessen Radius ab.
+\end{enumerate}
+
+\subsection*{Aufgabe 4}
+\begin{enumerate}[label=\alph*)]
+\item $\omega_0=\sqrt{k/m}=\qty{20}{\radian\per\second}$; $T=2\pi/\omega_0=\qty{0.314}{\second}$.
+\item Für $x(0)=A$ und $v(0)=0$ gilt $x(t)=A\cos(\omega_0t)=\qty{0.030}{\meter}\cos(\qty{20}{\radian\per\second}t)$. Die maximale Geschwindigkeit ist $v_{\max}=\omega_0A=\qty{0.60}{\meter\per\second}$.
+\item $\lambda=2\pi/k=\qty{0.50}{\meter}$, $f=\omega/(2\pi)=\qty{10}{\hertz}$ und $c=\omega/k=\qty{5.0}{\meter\per\second}$.
+\item Bei der ungedämpften freien Schwingung bleibt die Amplitude konstant. Bei einer gedämpften Schwingung wird durch dissipative Kräfte Energie abgeführt und die Amplitude nimmt mit der Zeit ab.
+\end{enumerate}
+
+\subsection*{Aufgabe 5}
+\begin{enumerate}[label=\alph*)]
+\item Wärmeverlust des Kupfers entspricht dem Wärmegewinn des Wassers: $m_Cc_C(100-T_f)=m_Wc_W(T_f-20)$. Damit $T_f=(m_Cc_C\cdot100+m_Wc_W\cdot20)/(m_Cc_C+m_Wc_W)=\qty{23.5}{\degreeCelsius}$.
+\item Bei konstantem Volumen gilt $p/T=\mathrm{konstant}$. Somit $T_2=T_1p_2/p_1=\qty{450}{\kelvin}$.
+\item $\dot Q=\lambda A\Delta T/L=\qty{6.0}{\watt}$.
+\item Gasteilchen bewegen sich aufgrund ihrer thermischen Bewegung zufällig und tragen Teilchen über eine gedachte Trennfläche. Der Nettostrom verläuft von hoher zu tiefer Teilchendichte, entgegen dem Dichtegradienten.
+\end{enumerate}
+
+\subsection*{Aufgabe 6}
+\begin{enumerate}[label=\alph*)]
+\item $\eta=1-T_C/T_H=1-300/500=0.40$.
+\item $W=\eta Q_H=\qty{0.80}{\kilo\joule}$. Aus dem Energieerhaltungssatz im Zyklus $Q_C=Q_H-W=\qty{1.20}{\kilo\joule}$, abgegeben an das kalte Reservoir.
+\item Für das heisse Reservoir $\Delta S_H=-Q_H/T_H=-\qty{4.0}{\joule\per\kelvin}$. Für das kalte Reservoir $\Delta S_C=Q_C/T_C=\qty{4.0}{\joule\per\kelvin}$. Die Summe ist null, wie für einen reversiblen Carnot-Zyklus.
+\item Nein. Ein zyklischer Prozess, der Wärme aus nur einem Reservoir vollständig in Arbeit umwandelt, verletzt den zweiten Hauptsatz. Ein Teil der Wärme muss an ein kälteres Reservoir abgegeben werden.
+\end{enumerate}
+\end{document}
