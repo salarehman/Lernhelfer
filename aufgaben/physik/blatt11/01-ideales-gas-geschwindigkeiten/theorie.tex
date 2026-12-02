@@ -1,0 +1,53 @@
+% titel: Ideales Gas: Geschwindigkeiten und freie Weglänge
+% skript: Skript Physik I: kinetische Gastheorie
+
+Im ruhenden Gas zeigen die Geschwindigkeiten in alle Richtungen. Ihr
+Vektormittel verschwindet, obwohl die Moleküle schnell unterwegs sind. Für
+die thermische Bewegung zählt deshalb der Betrag $v=|\vec v|$.
+
+\begin{werkzeugkasten}[Zwei Mittelwerte zwei Aussagen]
+Im klassischen idealen Gas im thermischen Gleichgewicht gilt für Teilchen
+der Masse $m$ bei absoluter Temperatur $T$:
+\[
+  \langle v\rangle=\sqrt{\frac{8kT}{\pi m}},\qquad
+  v_{\mathrm{rms}}=\sqrt{\langle v^2\rangle}=\sqrt{\frac{3kT}{m}}.
+\]
+Der erste Ausdruck ist der Mittelwert des Betrags aus der
+Maxwell-Boltzmann-Verteilung. Der zweite ist die Geschwindigkeit, bei der
+ein einzelnes Teilchen genau die mittlere translatorische Energie
+$\tfrac32 kT$ hätte: Jede der drei Raumrichtungen trägt im Mittel
+$\tfrac12 kT$ bei. Schnellere Teilchen fallen beim Quadrieren stärker ins
+Gewicht. Die Energieskala $kT$ steht in Joule; $m$ ist die Masse eines
+Teilchens in Kilogramm.
+\end{werkzeugkasten}
+
+\begin{werkzeugkasten}[Wie weit kommt ein Teilchen zwischen Stössen?]
+Auf einer Strecke $\ell$ überstreicht der Stossquerschnitt $\sigma$ ein
+Volumen $\sigma\ell$. Bei der Teilchenzahldichte $n=N/V=p/(kT)$ liegen darin
+im Mittel $n\sigma\ell$ mögliche Stosspartner. Weil sich im Gas auch die
+Stosspartner bewegen, berücksichtigt das Modell identischer harter Kugeln
+die Relativbewegung durch den Faktor $\sqrt{2}$:
+\[
+  \lambda=\frac{1}{\sqrt{2}\,n\sigma}.
+\]
+Die Formel setzt ein verdünntes Gas mit festem Stossquerschnitt voraus.
+$n$ steht in $\mathrm{m^{-3}}$, $\sigma$ in $\mathrm{m^2}$.
+\end{werkzeugkasten}
+
+\begin{werkzeugkasten}[Entkommen aus einem Gravitationsfeld]
+Für einen kugelsymmetrischen Himmelskörper der Masse $M$ und des Radius
+$R_{\mathrm{H}}$ ist die gravitative Bindungsenergie an der Oberfläche
+$GMm/R_{\mathrm{H}}$. Ohne weitere Kräfte reicht gerade so viel kinetische
+Energie zum Entkommen, dass im Unendlichen keine Restgeschwindigkeit bleibt:
+\[
+  \tfrac12 m v_{\mathrm{esc}}^2=\frac{GMm}{R_{\mathrm{H}}},\qquad
+  g=\frac{GM}{R_{\mathrm{H}}^2}.
+\]
+\end{werkzeugkasten}
+
+\begin{achtung}[Modellgrenzen]
+Temperaturen in Kelvin einsetzen. Die Fluchtgeschwindigkeit ist ein
+Kriterium für ein einzelnes stossfrei fliegendes Teilchen, nicht für ein
+ganzes Gas. Auch unterhalb eines bestimmten Mittelwerts kann der schnelle
+Teil der Verteilung die Fluchtgeschwindigkeit überschreiten.
+\end{achtung}

@@ -1,0 +1,58 @@
+\subsection*{Gegeben und gesucht}
+Helium und Stickstoff sind bei $\qty{100}{\degreeCelsius}$, also bei
+$T=\qty{373.15}{K}$, im thermischen Gleichgewicht. Die Teilchenmassen sind
+$m_{\mathrm{He}}=4{,}0026\cdot\qty{1.66e-27}{kg}$ und
+$m_{\mathrm{N_2}}=\qty{4.67e-26}{kg}$;
+$k=\qty{1.380649e-23}{J/K}$. Gesucht sind (a) die wahrscheinlichsten
+Geschwindigkeitsbeträge und (b) für Stickstoff die Wahrscheinlichkeit
+$P(|\vec v|\leq v_{\max}/10)$.
+
+\subsection*{Ansatz}
+Für (a) ist nicht der Energiemittelwert gefragt, sondern der Gipfel des
+Histogramms der Beträge. Für (b) zählen alle Beträge bis zur vorgegebenen
+Grenze. Daher braucht es die Fläche unter der Dichte, nicht den Wert der
+Dichte an der Grenze.
+
+\subsection*{Rechnung}
+\textbf{a) Maximum.} Für $v=|\vec v|>0$ lässt sich das Maximum von $f$ auch
+über $\ln(f(v)/f_*)$ finden, wobei $f_*$ eine positive Referenzdichte ist.
+Der Logarithmus macht aus Kugelschalenfaktor und Boltzmann-Gewicht zwei
+Summanden. Ihre Steigungen müssen sich am Maximum aufheben:
+\[
+  \frac{\mathrm{d}}{\mathrm{d}v}\ln\!\frac{f(v)}{f_*}
+    =\frac{2}{v}-\frac{mv}{kT}=0
+    \qquad\Rightarrow\qquad v_{\max}=\sqrt{\frac{2kT}{m}}.
+\]
+Die Ableitung wechselt von positiv zu negativ. Einsetzen der jeweiligen
+Teilchenmasse liefert $v_{\max,\mathrm{He}}\approx\qty{1245}{m/s}$ und
+$v_{\max,\mathrm{N_2}}\approx\qty{470}{m/s}$.
+
+\textbf{b) Kleine Beträge.} Mit $x=v/v_{\max}$ wird der Exponent zu $-x^2$.
+Damit fällt die Geschwindigkeitsskala aus dem Integral heraus:
+\[
+  P=\int_0^{v_{\max}/10} f(v)\,\mathrm{d}v
+   =\frac{4}{\sqrt{\pi}}\int_0^{0{,}1}x^2\mathrm{e}^{-x^2}\,\mathrm{d}x
+   \approx 7{,}48\cdot 10^{-4}.
+\]
+Zur Abschätzung: Für $0\leq x\leq 0{,}1$ ist das exponentielle Gewicht
+nahe bei eins. Mit $\mathrm{e}^{-x^2}\approx 1$ liefert dasselbe Integral
+$4(0{,}1)^3/(3\sqrt{\pi})\approx 7{,}52\cdot 10^{-4}$.
+
+\begin{ergebnis}
+(a) Helium: $\qty{1245}{m/s}$; Stickstoff: $\qty{470}{m/s}$.
+(b) $P\approx 7{,}5\cdot10^{-4}$, also rund $0{,}075\,\%$.
+\end{ergebnis}
+
+\begin{kontrolle}
+Bei gleichem $T$ liegt der Gipfel für das leichtere Helium höher auf der
+Geschwindigkeitsachse, denn $v_{\max}\propto m^{-1/2}$. Die Wahrscheinlichkeit
+in (b) ist etwas kleiner als die Abschätzung mit Gewicht eins, wie es sein
+muss. Für sehr kleine relative Grenzen wächst die Fläche kubisch mit der
+Grenze: Sie misst im Geschwindigkeitsraum näherungsweise ein Kugelvolumen.
+\end{kontrolle}
+
+\begin{merksatz}
+Ein Dichtegipfel gibt den wahrscheinlichsten Betrag an; erst die Fläche
+unter der Dichte gibt die Wahrscheinlichkeit für ein Intervall. Auf der
+Skala $v/v_{\max}$ haben klassische Maxwell-Verteilungen dieselbe Form.
+\end{merksatz}

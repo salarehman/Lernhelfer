@@ -1,0 +1,69 @@
+\subsection*{Gegeben und gesucht}
+Für Stickstoff gilt $m=\qty{4.67e-26}{kg}$ pro Molekül. Gegeben sind
+$T=\qty{300}{K}$, $k=\qty{1.380649e-23}{J/K}$, $p=\qty{1}{bar}$,
+$\sigma=\qty{45e-20}{m^2}$ sowie für die Erde $g=\qty{9.81}{m/s^2}$ und
+$R_{\mathrm{E}}=\qty{6.37e6}{m}$. Gesucht sind (a) $\langle v\rangle$ und
+$v_{\mathrm{rms}}$, (b) die freie Weglänge $\lambda$ und (c) die Temperatur,
+bei der $\langle v\rangle$ gleich der Fluchtgeschwindigkeit ist. Da die
+Masse pro Molekül gegeben ist, verwenden wir $k$ statt der molaren
+Gaskonstante $R$.
+
+\subsection*{Ansatz}
+Die thermische Energie pro Molekül bestimmt die Geschwindigkeitsskala.
+Für die freie Weglänge ist dagegen entscheidend, wie viele Stosspartner ein
+Molekül pro zurückgelegter Strecke trifft. Beim Entkommen entscheidet die
+Energiebilanz zwischen Erdoberfläche und Unendlichem; konstantes $g$ über
+die ganze Strecke wäre dafür kein geeignetes Modell.
+
+\subsection*{Rechnung}
+\textbf{a) Geschwindigkeiten.} Bei $\qty{300}{K}$ ergeben die zwei
+unterschiedlichen Mittelungen
+\[
+  \langle v\rangle=\sqrt{\frac{8kT}{\pi m}}\approx\qty{475}{m/s},\qquad
+  v_{\mathrm{rms}}=\sqrt{\frac{3kT}{m}}\approx\qty{516}{m/s}.
+\]
+
+\textbf{b) Freie Weglänge.} Die ideale Gasgleichung liefert die Zahl der
+möglichen Stosspartner pro Volumen. Mit $\qty{1}{bar}=\qty{1e5}{Pa}$ folgt
+\[
+  n=\frac{p}{kT}\approx\qty{2.414e25}{\per\cubic\metre},\qquad
+  \lambda=\frac{1}{\sqrt{2}\,n\sigma}\approx\qty{6.5e-8}{m}
+  \approx\qty{0.065}{\micro\metre}.
+\]
+
+\textbf{c) Fluchtgeschwindigkeit.} Mit $GM=gR_{\mathrm{E}}^2$ wird die
+Energiebilanz an der Erdoberfläche zu
+\[
+  \tfrac12 m v_{\mathrm{esc}}^2=mgR_{\mathrm{E}},\qquad
+  v_{\mathrm{esc}}=\sqrt{2gR_{\mathrm{E}}}\approx\qty{11179}{m/s}.
+\]
+Gefragt ist der \emph{mittlere Betrag}, nicht die Geschwindigkeit zur
+mittleren Energie. Aus $8kT/(\pi m)=v_{\mathrm{esc}}^2$ folgt mit dem
+ungerundeten Wert für $v_{\mathrm{esc}}$:
+\[
+  T=\frac{\pi m v_{\mathrm{esc}}^2}{8k}
+   =\frac{\pi m g R_{\mathrm{E}}}{4k}\approx\qty{166009}{K}.
+\]
+
+\begin{ergebnis}
+(a) $\langle v\rangle\approx\qty{475}{m/s}$ und
+$v_{\mathrm{rms}}\approx\qty{516}{m/s}$. (b) $\lambda\approx\qty{6.5e-8}{m}$.
+(c) $v_{\mathrm{esc}}\approx\qty{11179}{m/s}$;
+$T\approx\qty{1.7e5}{K}$ als formales Modellergebnis für intakte Moleküle.
+\end{ergebnis}
+
+\begin{kontrolle}
+$v_{\mathrm{rms}}>\langle v\rangle$ wie erwartet: Die Streuung erhöht das
+quadratische Mittel. $n\sigma$ hat die Einheit $\mathrm{m^{-1}}$; bei
+höherem Druck und gleichem $T$ sinkt $\lambda$. Für die Flucht muss die
+mittlere Geschwindigkeit gegenüber (a) um mehr als einen Faktor zwanzig
+steigen; wegen $\langle v\rangle\propto\sqrt T$ braucht das mehrere hundert
+Mal so viel absolute Temperatur. Bei dieser Temperatur ist intakter
+molekularer Stickstoff keine realistische Annahme.
+\end{kontrolle}
+
+\begin{merksatz}
+Die Temperatur bestimmt, wie schnell die Moleküle typischerweise sind;
+Teilchenzahldichte und Stossquerschnitt bestimmen, wie weit sie im Mittel
+zwischen zwei Stössen kommen.
+\end{merksatz}

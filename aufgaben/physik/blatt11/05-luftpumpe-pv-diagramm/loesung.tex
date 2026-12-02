@@ -1,0 +1,99 @@
+\subsection*{Gegeben und gesucht}
+Eine feste Menge ideales Stickstoffgas startet bei $(V_0,p_0,T_0)$.
+Es wird isotherm auf $V_1=V_0/5$ komprimiert und expandiert dann reversibel
+adiabatisch auf $V_2=V_0$ zurück. Es gilt $\gamma=7/5$. Gesucht sind (a) und
+(b) die Zustände nach den beiden Änderungen sowie (c) die Kurven im
+$p$-$V$-Diagramm und der Vergleich der Arbeitsbeträge.
+
+\subsection*{Ansatz}
+Beim Zusammendrücken bleibt die Temperatur durch Wärmeabgabe konstant;
+der Druck steigt daher allein durch die höhere Teilchenzahldichte. Bei
+der anschliessenden Expansion gibt das Gas Arbeit ab, ohne dafür Wärme
+aufzunehmen. Es kühlt ab. Beim selben Volumen hat es auf dem Rückweg
+folglich einen niedrigeren Druck als auf dem Hinweg.
+
+\subsection*{Rechnung}
+\textbf{a) Isotherme Kompression.} Aus $p_0V_0=p_1V_1$ folgt
+\[
+  p_1=5p_0,\qquad T_1=T_0.
+\]
+
+\textbf{b) Adiabatische Expansion.} Der gemeinsame Startpunkt der
+Adiabate und der Isotherme ist Zustand $1$, nicht Zustand $0$. Daher
+\begin{align*}
+  p_2&=p_1\left(\frac{V_1}{V_2}\right)^\gamma
+      =p_0\,5^{1-\gamma}=p_0\,5^{-0{,}4}\approx 0{,}5253\,p_0,\\
+  T_2&=T_1\left(\frac{V_1}{V_2}\right)^{\gamma-1}
+      =T_0\,5^{-0{,}4}\approx 0{,}5253\,T_0.
+\end{align*}
+
+\textbf{c) Diagramm und Arbeit.} Die Skizze zeigt die Isotherme oben
+($0\to1$) und die Adiabate unten ($1\to2$). Die Kurven treffen sich bei
+Zustand $1$. Für jedes grössere Volumen im betrachteten Intervall gilt
+\[
+  \frac{p_{\mathrm{ad}}(V)}{p_{\mathrm{iso}}(V)}
+  =\left(\frac{V_1}{V}\right)^{\gamma-1}<1.
+\]
+\begin{center}
+\setlength{\unitlength}{0.9mm}
+\begin{picture}(122,86)(-9,-10)
+  \put(0,0){\vector(1,0){112}}
+  \put(0,0){\vector(0,1){74}}
+  \put(104,-5){\makebox(0,0)[l]{$V/V_0$}}
+  \put(0,76){\makebox(0,0)[l]{$p/p_0$}}
+  \put(20,0){\line(0,1){2}}
+  \put(100,0){\line(0,1){2}}
+  \put(20,-5){\makebox(0,0){$1/5$}}
+  \put(100,-5){\makebox(0,0){$1$}}
+  \put(0,70){\line(1,0){2}}
+  \put(0,14){\line(1,0){2}}
+  \put(-2,70){\makebox(0,0)[r]{$5$}}
+  \put(-2,14){\makebox(0,0)[r]{$1$}}
+  \qbezier(20.00,70.00)(22.98,59.57)(27.00,51.85)
+  \qbezier(27.00,51.85)(31.91,42.42)(39.00,35.90)
+  \qbezier(39.00,35.90)(47.58,28.00)(61.00,22.95)
+  \qbezier(61.00,22.95)(75.78,17.39)(100.00,14.00)
+  \qbezier(20.00,70.00)(22.91,55.74)(27.00,45.99)
+  \qbezier(27.00,45.99)(31.77,34.62)(39.00,27.48)
+  \qbezier(39.00,27.48)(47.27,19.32)(61.00,14.69)
+  \qbezier(61.00,14.69)(75.18,9.91)(100.00,7.35)
+  \put(61,23){\vector(-2,1){5}}
+  \put(57,16){\vector(2,-1){5}}
+  \put(20,70){\circle*{1.6}}
+  \put(100,14){\circle*{1.6}}
+  \put(100,7.35){\circle*{1.6}}
+  \put(23,72){\makebox(0,0)[l]{$1$}}
+  \put(103,14){\makebox(0,0)[l]{$0$}}
+  \put(103,7.35){\makebox(0,0)[l]{$2$}}
+  \put(65,26){\makebox(0,0)[l]{\small isotherm}}
+  \put(67,7){\makebox(0,0)[l]{\small adiabatisch}}
+\end{picture}
+\end{center}
+Bei gleichen Volumengrenzen ist die Fläche unter der Isotherme grösser.
+Die Vorzeichen der Arbeit \emph{des Gases} sind wegen der Laufrichtungen
+entgegengesetzt:
+\begin{align*}
+  W_{0\to1}&=\int_{V_0}^{V_1}\frac{p_0V_0}{V}\,\mathrm{d}V
+  =-p_0V_0\ln 5\approx-1{,}6094\,p_0V_0,\\
+  W_{1\to2}&=\int_{V_1}^{V_0}p_1\left(\frac{V_1}{V}\right)^\gamma\,\mathrm{d}V
+  =p_0V_0\frac{1-5^{1-\gamma}}{\gamma-1}\approx 1{,}1867\,p_0V_0.
+\end{align*}
+
+\begin{ergebnis}
+(a) $p_1=5p_0$, $T_1=T_0$. (b) $p_2\approx0{,}5253\,p_0$,
+$T_2\approx0{,}5253\,T_0$. (c) Die isotherme Kompression erfordert mehr
+Arbeit, als das Gas bei der adiabatischen Expansion abgibt.
+\end{ergebnis}
+
+\begin{kontrolle}
+Bei gleichem Anfangs- und Endvolumen verlangt die ideale Gasgleichung
+$p_2/p_0=T_2/T_0$; beide Quotienten stimmen überein. Das kühlere Gas
+erreicht zwar wieder $V_0$, aber nicht den Anfangszustand. Die beiden
+Schritte allein bilden also keinen Kreisprozess.
+\end{kontrolle}
+
+\begin{merksatz}
+Für die Volumenarbeit zählt der ganze Weg im $p$-$V$-Diagramm. Bei
+identischen Volumengrenzen liefert die höhere Druckkurve den grösseren
+Arbeitsbetrag; die Laufrichtung bestimmt das Vorzeichen.
+\end{merksatz}

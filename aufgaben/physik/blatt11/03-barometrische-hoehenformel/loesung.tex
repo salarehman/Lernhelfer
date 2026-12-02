@@ -1,0 +1,51 @@
+\subsection*{Gegeben und gesucht}
+Ein ruhendes ideales Gas aus Molekülen der Masse $m$ (molare Masse $M$)
+befindet sich in einem Schwerefeld mit konstantem $g$ bei einheitlicher
+Temperatur $T$. Bei $h=0$ seien Massendichte und Druck $\rho_0$ und $p_0$.
+Gesucht sind $\rho(h)$ und $p(h)$.
+
+\subsection*{Ansatz}
+Wir vergleichen zwei gleich grosse, so kleine Volumina, dass innerhalb
+jedes Volumens die Höhe praktisch konstant ist. Die Moleküle haben in
+beiden dieselben möglichen kinetischen Energien; nur die potenzielle
+Energie ist im oberen Volumen grösser. Beim Verhältnis der Besetzungen
+kürzen sich deswegen sowohl der gemeinsame Beitrag der kinetischen
+Energien als auch die Normierung der Boltzmann-Gewichte heraus.
+
+\subsection*{Rechnung}
+Für die mittleren Teilchenzahlen $N_0$ und $N_1$ in den Volumina bei $h_0$
+und $h_1$ gilt mit $E_{\mathrm{pot},1}-E_{\mathrm{pot},0}=mg(h_1-h_0)$
+\[
+  \frac{N_1}{N_0}=
+  \exp\!\left(-\frac{mg(h_1-h_0)}{kT}\right).
+\]
+Gleiches Volumen und gleiche Molekülmasse bedeuten
+$N_1/N_0=\rho(h_1)/\rho(h_0)$. Bei einheitlicher Temperatur gilt wegen
+$p=\rho RT/M$ auch $p(h_1)/p(h_0)=\rho(h_1)/\rho(h_0)$. Damit kann man
+$h_0=0$ als Bezugshöhe wählen und $h_1=h$ setzen. Mit der Avogadro-Konstante
+$N_{\mathrm{A}}$ gilt $M=mN_{\mathrm{A}}$ und $R=kN_{\mathrm{A}}$, also
+$m/k=M/R$.
+
+\begin{ergebnis}
+\[
+  \rho(h)=\rho_0\exp\!\left(-\frac{mgh}{kT}\right),\qquad
+  p(h)=p_0\exp\!\left(-\frac{Mgh}{RT}\right).
+\]
+Bei einer beliebigen Bezugshöhe steht statt $h$ die Höhendifferenz
+$h-h_0$ im Exponenten.
+\end{ergebnis}
+
+\begin{kontrolle}
+Der Exponent ist Energie durch Energie und damit dimensionslos. Bei
+$h=0$ erhält man die Bezugswerte. Für $h>0$ nehmen Druck und Dichte ab.
+Mechanische Querprobe: Die Ableitung ist
+$\frac{\mathrm{d}p}{\mathrm{d}h}=-\frac{Mg}{RT}p=-\rho g$.
+Der Druckunterschied trägt also gerade das Gewicht der Gasschicht.
+Bei grösserem $T$ sinkt der Druck langsamer mit der Höhe.
+\end{kontrolle}
+
+\begin{merksatz}
+Gleich grosse Volumina erlauben den direkten Vergleich ihrer Dichten über
+Boltzmann-Gewichte. Bei gleicher Temperatur folgt der Druck demselben
+relativen Verlauf wie die Dichte.
+\end{merksatz}

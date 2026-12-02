@@ -1,0 +1,41 @@
+% titel: Maxwell-Boltzmann-Verteilung
+% skript: Skript Physik I: Maxwell-Boltzmann-Verteilung
+
+Warum liegt der häufigste Geschwindigkeitsbetrag nicht bei null, obwohl
+kleine kinetische Energien das grösste Boltzmann-Gewicht haben? Ein bestimmter
+Betrag erlaubt viele Richtungen. Die Volumenelemente für ähnliche Beträge
+liegen wie dünne Kugelschalen im dreidimensionalen Geschwindigkeitsraum.
+
+\begin{werkzeugkasten}[Kugelschale und Boltzmann-Gewicht]
+Für ein klassisches Gas ohne makroskopische Strömung im thermischen
+Gleichgewicht lautet die normierte Dichte der Geschwindigkeitsbeträge:
+\[
+  f(v)=4\pi\left(\frac{m}{2\pi kT}\right)^{3/2}
+          v^2\exp\!\left(-\frac{mv^2}{2kT}\right),\qquad v\geq 0.
+\]
+Der Faktor $v^2$ kommt von der Kugeloberfläche: Bei gleichem Intervall
+$\mathrm{d}v$ passen bei grösserem Radius mehr Geschwindigkeitsvektoren in
+die Schale. Das exponentielle Gewicht unterdrückt dagegen grosse
+kinetische Energien. Der wahrscheinlichste Betrag $v_{\max}$ liegt am
+Maximum der Dichte; bei einem inneren Maximum ist
+$\frac{\mathrm{d}f}{\mathrm{d}v}=0$.
+\end{werkzeugkasten}
+
+\begin{werkzeugkasten}[Dichte und Wahrscheinlichkeit]
+Die Wahrscheinlichkeit für ein Intervall ist die Fläche darunter:
+\[
+  P(a\leq v\leq b)=\int_a^b f(v)\,\mathrm{d}v,
+  \qquad \int_0^\infty f(v)\,\mathrm{d}v=1.
+\]
+$f$ hat die Einheit $\mathrm{s/m}$, die Fläche ist dimensionslos. $m$ ist
+die Masse pro Teilchen, und $kT$ ist eine Energie; dadurch ist auch das
+Argument der Exponentialfunktion dimensionslos.
+\end{werkzeugkasten}
+
+\begin{achtung}[Betrag Komponente und Temperatur]
+Eine einzelne vorzeichenbehaftete Geschwindigkeitskomponente hat eine
+andere Verteilung: Der Kugelschalenfaktor fehlt, und ihre Dichte hat das
+Maximum bei null. Der wahrscheinlichste Betrag ist weder der Mittelwert
+noch der grösste mögliche Betrag. In den Formeln gilt die absolute
+Temperatur in Kelvin.
+\end{achtung}

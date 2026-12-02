@@ -1,0 +1,37 @@
+% titel: Wirkungsgrad und Carnot-Grenze
+% skript: Skript Physik I: Carnot-Prozess und zweiter Hauptsatz
+
+Eine Wärmekraftmaschine entnimmt einem warmen Reservoir Wärme und liefert
+Arbeit. Dass sie nicht alle aufgenommene Wärme in Arbeit umwandeln kann,
+folgt nicht aus der Energiebilanz allein. Entscheidend ist, dass die
+Maschine nach jeder Runde auch ihre ursprüngliche Entropie wieder hat.
+
+\begin{werkzeugkasten}[Was mit Energie und Entropie passiert]
+$Q_{\mathrm{W}}$ ist der positive Betrag der aufgenommenen Wärme,
+$Q_{\mathrm{K}}$ der positive Betrag der abgegebenen Wärme. Nach einem
+Zyklus ist die innere Energie der Maschine unverändert. Damit gilt
+\[
+  W_{\mathrm{netto}}=Q_{\mathrm{W}}-Q_{\mathrm{K}},\qquad
+  \eta=\frac{W_{\mathrm{netto}}}{Q_{\mathrm{W}}}.
+\]
+Die Maschine kehrt in denselben Zustand zurück, also ändert sich ihre
+Entropie insgesamt nicht. Das warme Reservoir verliert Entropie, das
+kalte gewinnt welche. Für zwei Reservoirs mit konstanten Temperaturen
+$T_{\mathrm{W}}>T_{\mathrm{K}}>0$ gilt nach dem zweiten Hauptsatz
+\[
+  \Delta S_{\mathrm{ges}}
+   =\frac{Q_{\mathrm{K}}}{T_{\mathrm{K}}}
+    -\frac{Q_{\mathrm{W}}}{T_{\mathrm{W}}}\geq 0.
+\]
+Im reversiblen Fall ist das eine Gleichheit. Dann ist der Anteil der
+abgegebenen Wärme minimal, und die Carnot-Grenze lautet
+$\eta_{\mathrm{C}}=1-T_{\mathrm{K}}/T_{\mathrm{W}}$.
+\end{werkzeugkasten}
+
+\begin{achtung}[Gültigkeit und Einheiten]
+Temperaturquotienten verwenden ausschliesslich Kelvin; der Wirkungsgrad
+ist dimensionslos. Die Carnot-Grenze gilt für zyklische Maschinen zwischen
+den angegebenen Reservoirs und ist keine Vorhersage des tatsächlichen
+Wirkungsgrads. Reibung oder Wärmeübertragung bei endlichen
+Temperaturunterschieden erzeugen Entropie.
+\end{achtung}

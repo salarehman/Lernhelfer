@@ -1,0 +1,44 @@
+% titel: Luftpumpe im Druck-Volumen-Diagramm
+% skript: Skript Physik I: thermodynamische Zustandsänderungen
+
+Bei einer Volumenänderung bestimmt nicht allein die Dichte den Druck.
+Auch die Temperatur zählt: Mehr Teilchen pro Volumen erhöhen den Druck,
+und bei höherer Temperatur übertragen ihre Stösse im Mittel mehr Impuls.
+Für eine feste Stoffmenge $\nu$ verbindet $pV=\nu RT$ diese Grössen.
+
+\begin{werkzeugkasten}[Isotherm oder adiabatisch?]
+Für ein ideales Gas hängt die innere Energie nur von $T$ ab. Bei einer
+\emph{isothermen} Änderung bleibt $T$ konstant, also auch $pV$. Bei
+Kompression muss dann die dem Gas zugeführte Arbeit als Wärme abgeführt
+werden, damit seine innere Energie nicht zunimmt.
+
+Bei einer \emph{adiabatischen} Änderung fliesst keine Wärme. Leitet eine
+Expansion Arbeit nach aussen, nimmt dafür die innere Energie ab und das
+Gas kühlt ab. Für ein ideales Gas bei reversibler adiabatischer Änderung
+und konstanten Wärmekapazitäten gilt mit $\gamma=C_p/C_V$:
+\[
+  pV^\gamma=\text{konstant},\qquad TV^{\gamma-1}=\text{konstant}.
+\]
+Dahinter steht der erste Hauptsatz: Ohne Wärmezufuhr muss die
+Volumenarbeit aus der temperaturabhängigen inneren Energie kommen.
+\end{werkzeugkasten}
+
+\begin{werkzeugkasten}[Arbeit ist eine gerichtete Fläche]
+In einem quasistatischen Kolbenprozess gilt für die Arbeit \emph{des}
+Gases
+\[
+  W_{\mathrm{Gas}}=\int_{V_{\mathrm{i}}}^{V_{\mathrm{f}}}p(V)\,\mathrm{d}V.
+\]
+Der Druck ist Kraft pro Fläche; multipliziert mit der kleinen
+Volumenänderung ergibt er Kraft mal Kolbenweg. Somit gilt
+$\mathrm{Pa\,m^3}=\mathrm{J}$. Die Arbeit des Gases ist bei Expansion
+positiv, bei Kompression negativ. Die Arbeit am Gas hat das umgekehrte
+Vorzeichen.
+\end{werkzeugkasten}
+
+\begin{achtung}[Adiabatisch ist nicht automatisch reversibel]
+Kein Wärmeaustausch allein genügt nicht für die Potenzgesetze. Eine freie
+Expansion ins Vakuum leistet zum Beispiel keine Volumenarbeit und folgt
+nicht dieser Adiabate. Für die Gleichungen sind ausserdem absolute
+Temperaturen und absolute Drücke erforderlich.
+\end{achtung}

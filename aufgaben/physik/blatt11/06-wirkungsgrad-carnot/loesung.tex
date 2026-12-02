@@ -1,0 +1,49 @@
+\subsection*{Gegeben und gesucht}
+Die Wärmekraftmaschine arbeitet zwischen einem warmen Reservoir bei
+$T_{\mathrm{W}}=\qty{600}{K}$ und einem kalten bei
+$T_{\mathrm{K}}=\qty{290}{K}$. Ihr tatsächlicher Wirkungsgrad beträgt
+$\eta_{\mathrm{real}}=35\,\%$. Gesucht ist der maximal mögliche Wirkungsgrad
+zwischen diesen Reservoirs und die Erklärung für den Unterschied.
+
+\subsection*{Ansatz}
+Der grösste Arbeitsanteil bleibt übrig, wenn möglichst wenig Wärme ans
+kalte Reservoir geht. Im reversiblen Grenzfall muss das kalte Reservoir
+genau so viel Entropie aufnehmen, wie das warme verliert. Im realen Fall
+muss es zusätzlich die im Prozess erzeugte Entropie aufnehmen, wenn der
+Wärmeaustausch auf diese beiden Reservoirs beschränkt ist.
+
+\subsection*{Rechnung}
+Aus der reversiblen Entropiebilanz folgt
+$Q_{\mathrm{K}}/Q_{\mathrm{W}}=T_{\mathrm{K}}/T_{\mathrm{W}}$.
+Da die Nettoarbeit $Q_{\mathrm{W}}-Q_{\mathrm{K}}$ beträgt, ergibt sich
+\[
+  \eta_{\mathrm{C}}=1-\frac{T_{\mathrm{K}}}{T_{\mathrm{W}}}
+    =1-\frac{290\,\mathrm{K}}{600\,\mathrm{K}}
+    \approx 0{,}517=51{,}7\,\%.
+\]
+Der reale Wirkungsgrad liegt rund $16{,}7$ Prozentpunkte tiefer. Reibung
+wandelt einen Teil der mechanischen Energie wieder in innere Energie um;
+Wärmeübertragung über endliche Temperaturunterschiede erzeugt ebenfalls
+Entropie. Beides verringert die nutzbare Arbeit pro zugeführter Wärme.
+Der reversible Grenzfall verlangt unter anderem reibungsfreie Prozesse
+und Wärmeübertragung bei verschwindend kleinen Temperaturunterschieden.
+Das ist eine Idealisierung und beschreibt keine reale Maschine mit
+endlicher Leistung und endlichen Wärmeübertragungsflächen.
+
+\begin{ergebnis}
+Die Carnot-Grenze beträgt $51{,}7\,\%$. Die realen $35\,\%$ liegen darunter,
+wie es bei irreversiblen Prozessen zu erwarten ist.
+\end{ergebnis}
+
+\begin{kontrolle}
+Schon ideal muss die Maschine etwa $48{,}3\,\%$ der aufgenommenen Wärme
+abgeben. Bei $35\,\%$ Wirkungsgrad gehen in der Bilanz mit zwei Reservoirs
+$65\,\%$ ans kalte Reservoir. Wären beide Reservoirs gleich warm, gäbe
+es keinen Temperaturunterschied mehr und die Carnot-Grenze wäre null.
+\end{kontrolle}
+
+\begin{merksatz}
+Die Energiebilanz sagt, wie sich die aufgenommene Wärme auf Arbeit und
+Abwärme verteilt. Der zweite Hauptsatz begrenzt, wie klein der Anteil
+der Abwärme überhaupt werden kann.
+\end{merksatz}
