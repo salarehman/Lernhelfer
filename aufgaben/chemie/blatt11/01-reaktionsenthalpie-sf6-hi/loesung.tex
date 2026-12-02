@@ -1,0 +1,56 @@
+% titel: Blatt 11, A1: Masse SF6 für 2000 kJ Reaktionswaerme
+% Teil II: der durchgerechnete Weg.
+
+\subsection*{Gegeben und gesucht}
+Gegeben:
+\begin{align*}
+  \mathrm{SF_6 + 8\,HI} &\to \mathrm{H_2S + 6\,HF + 4\,I_2},\\
+  \Delta H^\circ_{f}(\mathrm{HI}) &= +1.30\ \mathrm{kJ/mol},\\
+  \Delta H^\circ_{f}(\mathrm{H_2S}) &= -33.0\ \mathrm{kJ/mol},\\
+  \Delta H^\circ_{f}(\mathrm{HF}) &= -271\ \mathrm{kJ/mol},\\
+  \Delta H^\circ_{f}(\mathrm{SF_6}) &= -992\ \mathrm{kJ/mol},\\
+  Q &= 2000\ \mathrm{kJ}\ \text{(freigesetzt)}.
+\end{align*}
+Gesucht: Masse $m$ an SF$_6$.
+
+\subsection*{Ansatz}
+Die Reaktionsenthalpie folgt aus dem Hess'schen Gesetz über die
+Standard-Bildungsenthalpien. Dann braucht es so viel Stoffmenge, dass
+$n\,|\Delta H^\circ_r| = Q$ gilt.
+
+\subsection*{Rechnung}
+\begin{align*}
+  \Delta H^\circ_r &= \bigl[\Delta H^\circ_f(\mathrm{H_2S}) + 6\Delta
+      H^\circ_f(\mathrm{HF})\bigr]
+      - \bigl[\Delta H^\circ_f(\mathrm{SF_6}) + 8\Delta H^\circ_f(\mathrm{HI})\bigr]\\
+  &= \bigl[(-33.0) + 6(-271)\bigr] - \bigl[(-992) + 8(+1.30)\bigr]\\
+  &= (-1659) - (-981.6) = -677.4\ \mathrm{kJ/mol}.
+\end{align*}
+Damit wird pro mol SF$_6$ eine Waerme von $677.4$ kJ frei:
+\begin{equation*}
+  n = \frac{Q}{|\Delta H^\circ_r|}
+    = \frac{2000}{677.4} = 2.952\ \mathrm{mol}.
+\end{equation*}
+Mit der molaren Masse $M(\mathrm{SF_6}) = 32.06 + 6\cdot 18.998 = 146.05\
+\mathrm{g/mol}$:
+\begin{equation*}
+  m = n\,M = 2.952 \cdot 146.05 \;\approx\; 431\ \mathrm{g}.
+\end{equation*}
+
+\begin{ergebnis}
+Es muessen \emph{rund 431 g SF$_6$} eingesetzt werden.
+\end{ergebnis}
+
+\begin{kontrolle}
+\textbf{Einheiten:} kJ$\,$/\,(kJ/mol)$\,$=$\,$mol, dann $\cdot$ g/mol $=$ g.
+\textbf{Querprobe:} $\Delta H^\circ_r$ ist stark negativ (exotherm), also
+braucht 2000 kJ nur eine kleine Stoffmenge M; ~431 g SF$_6$ $\approx$
+2.95 mol, das entspricht $2.95\cdot 677.4 \approx 2000$ kJ.
+\textbf{Grössenordnung:} ein halbes kg ist für mehrere MJ plausibel.
+\end{kontrolle}
+
+\begin{merksatz}
+Reaktionsenthalpien bestimmt man immer über die Bildungsenthalpien
+(Produkte minus Edukte); die Masse für eine Waermemenge folgt aus
+$n = Q/|\Delta H^\circ_r|$ und $m = nM$.
+\end{merksatz}

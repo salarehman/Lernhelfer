@@ -1,0 +1,46 @@
+% titel: Blatt 11, A3: Kp bei 450 C
+% Teil II: der durchgerechnete Weg.
+
+\subsection*{Gegeben und gesucht}
+Gegeben: N$_2$+3\,H$_2$ $\rightleftharpoons$ 2\,NH$_3$,
+$K_p(T_1=400^\circ\mathrm C) = 1.56\times 10^{-8}$ kPa$^{-2}$,
+$\Delta H^\circ = -32.6$ kJ/mol, $T_2 = 450^\circ\mathrm C$.
+Gesucht: $K_p$ bei $T_2$.
+
+\subsection*{Ansatz}
+Van't-Hoff-Gleichung verbindet die beiden Gleichgewichtskonstanten über die
+Reaktionsenthalpie und die Kelvin-Temperaturen.
+
+\subsection*{Rechnung}
+\begin{align*}
+  T_1 &= 400+273.15 = 673.15\ \mathrm K,\qquad
+  T_2 = 450+273.15 = 723.15\ \mathrm K,\\
+  \Delta H^\circ &= -32.6\ \mathrm{kJ/mol} = -32600\ \mathrm{J/mol}.
+\end{align*}
+\begin{equation*}
+  \ln\frac{K_2}{K_1}
+    = -\frac{-32600}{8.314}\left(\frac{1}{723.15}-\frac{1}{673.15}\right)
+    = 3921.3\cdot(-1.028\times 10^{-4}) = -0.4033.
+\end{equation*}
+\begin{equation*}
+  \frac{K_2}{K_1} = e^{-0.4033} = 0.668,\qquad
+  K_2 = 0.668 \cdot 1.56\times 10^{-8}
+    = 1.04\times 10^{-8}\ \mathrm{kPa^{-2}}.
+\end{equation*}
+
+\begin{ergebnis}
+$K_p(450^\circ\mathrm C) \approx 1.04\times 10^{-8}$ kPa$^{-2}$.
+\end{ergebnis}
+
+\begin{kontrolle}
+\textbf{Vorzeichenprobe:} exotherm ($\Delta H<0$) und Temperaturerhoehung
+muesen $K$ verkleinern -- hier $1.56\to1.04\times10^{-8}$.
+\textbf{Einheiten:} Die Klammer $1/T$ ist in 1/K, der Faktor $-\Delta H/R$
+in K; das Produkt ist dimensionslos.
+\end{kontrolle}
+
+\begin{merksatz}
+Die Van't-Hoff-Gleichung ist der Arrhenius-artige Zusammenhang zwischen
+$K$ und $T$: exotherme Reaktionen verlieren an $K$, wenn es heisser wird,
+endotherme gewinnen.
+\end{merksatz}
