@@ -1,0 +1,52 @@
+% titel: Transponierte einer Matrix
+% skript: Mathematische Methoden I, HS26: lineare Algebra
+
+% Teil I: Werkzeuge, kein Lösungsweg.
+% Regel: keine Zahlen dieser Aufgabe, keine Schrittfolge, kein Ergebnis.
+
+Beim Transponieren wechseln Zeilen und Spalten ihre Rolle. Das wirkt
+sich auf die Reihenfolge von Matrixprodukten und auf die Indizes in
+Python aus.
+
+\begin{werkzeugkasten}[Transponierte und Matrixprodukt]
+Die Transponierte $A^T$ entsteht durch Spiegelung an der Hauptdiagonalen:
+Aus Zeile $i$ von $A$ wird Spalte $i$ von $A^T$, denn
+\begin{equation}
+  (A^T)_{ji}=a_{ij}.
+\end{equation}
+Die Werte bleiben gleich, aber aus dem Format $m\times n$ wird
+$n\times m$. Hat $A$ das Format $m\times k$ und $B$ das Format
+$k\times n$, so gilt
+\begin{equation}
+  (AB)^T=B^T A^T.
+\end{equation}
+Das Produkt $AB$ hat das Format $m\times n$, seine Transponierte also
+$n\times m$. Bei $B^T A^T$ passen die inneren Dimensionen $k$ zusammen,
+und die äusseren Dimensionen $n$ und $m$ ergeben genau das erwartete
+Format. Die andere Reihenfolge passt im Allgemeinen nicht. Falls sie
+von den Dimensionen her doch möglich ist, entscheidet die Rechnung:
+Zeile $j$ von $B^T$ und Spalte $i$ von $A^T$ liefern dieselbe Summe von
+Produkten wie Zeile $i$ von $A$ und Spalte $j$ von $B$.
+
+\textit{Skript:} lineare Algebra, Matrizen.
+\end{werkzeugkasten}
+
+\begin{werkzeugkasten}[Python: Matrix als Liste von Listen]
+Jede innere Liste stellt eine Zeile dar. Für eine nichtleere rechteckige
+Matrix `M` zählt `len(M)` die Zeilen und `len(M[0])` die Spalten.
+In einer verschachtelten List Comprehension läuft der äussere Index
+`i` über die Spalten von `M`; für jedes `i` sammelt die innere Liste
+`M[j][i]` über alle Zeilen `j`. So steht jede ursprüngliche Spalte
+als eigene Zeile in der neuen Liste.
+\end{werkzeugkasten}
+
+\begin{achtung}[Typische Fallen]
+\begin{itemize}
+  \item Transponieren vertauscht die Positionen, nicht die Vorzeichen.
+  \item Bei einem Produkt werden nicht nur die Faktoren transponiert,
+    sondern auch ihre Reihenfolge umgekehrt. Gleiche Dimensionen
+    allein garantieren keine gleichen Einträge.
+  \item Python zählt ab 0; der erste Index bezeichnet die Zeile.
+    Listen mit verschieden langen Zeilen bilden keine rechteckige Matrix.
+\end{itemize}
+\end{achtung}

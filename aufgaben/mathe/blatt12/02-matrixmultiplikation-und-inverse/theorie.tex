@@ -1,0 +1,70 @@
+% titel: Matrixmultiplikation und Inverse
+% skript: Mathematische Methoden I, HS26: lineare Algebra
+
+% Teil I: Werkzeuge, kein Lösungsweg.
+% Regel: keine Zahlen dieser Aufgabe, keine Schrittfolge, kein Ergebnis.
+
+Die inverse Matrix macht die Wirkung einer Matrix rückgängig. Bei
+rechteckigen Matrizen kommt es darauf an, auf welcher Seite die
+Einheitsmatrix entstehen soll.
+
+\begin{werkzeugkasten}[Inverse einer quadratischen Matrix]
+Für eine $n\times n$-Matrix $A$ ist $A^{-1}$ durch
+$AA^{-1}=A^{-1}A=E_n$ bestimmt, wobei $E_n$ die Einheitsmatrix ist.
+Eine Inverse existiert genau dann, wenn $\det(A)\neq0$: Aus
+$AA^{-1}=E_n$ folgt $\det(A)\det(A^{-1})=1$. Für die Umkehrung
+liefert die Adjunkte die Identität
+\begin{equation}
+  A\mathrm{adj}(A)=\mathrm{adj}(A)A=\det(A)E_n,
+  \qquad A^{-1}=\frac{\mathrm{adj}(A)}{\det(A)}\quad(\det(A)\neq0).
+\end{equation}
+Die Adjunkte ist die transponierte Kofaktormatrix: Ihr Eintrag an
+Stelle $(j,i)$ ist $(-1)^{i+j}\det(A_{ij})$, wobei $A_{ij}$ aus $A$
+durch Streichen der Zeile $i$ und der Spalte $j$ entsteht.
+Im Produkt $A\mathrm{adj}(A)$ ist jeder Diagonaleintrag eine
+Determinantenentwicklung nach der zugehörigen Zeile. Ausserhalb der
+Diagonale entwickelt man die Determinante einer Matrix mit zwei
+gleichen Zeilen, also erhält man null. Für das umgekehrte Produkt
+gilt dasselbe mit Spalten. Die Division durch $\det(A)$ macht aus
+$\det(A)E_n$ die Einheitsmatrix.
+
+Beim Gauss-Jordan-Verfahren beschreiben dieselben Zeilenoperationen an
+beiden Blöcken von $[A\mid E_n]$ eine Linksmultiplikation mit einer
+invertierbaren Matrix $P$. Der linke Block ist dann $PA$, der rechte
+$PE_n=P$. Ist der linke Block $E_n$, so ist $P=A^{-1}$. Das ist genau
+bei vollem Rang möglich.
+
+\textit{Skript:} lineare Algebra, Matrixmultiplikation und Determinanten
+(PDF-Seiten 118--126).
+\end{werkzeugkasten}
+
+\begin{werkzeugkasten}[Rechtsinverse und Linksinverse]
+Für $B$ vom Format $m\times n$ und $C$ vom Format $n\times m$ heisst
+$C$ Rechtsinverse von $B$, wenn $BC=E_m$, und Linksinverse, wenn
+$CB=E_n$. Die Spalte $j$ von $BC$ ist $Bc_j$, wobei $c_j$ die Spalte
+$j$ von $C$ ist. Eine Rechtsinverse existiert also genau dann, wenn
+jede Einheitsspalte als $Bc_j$ darstellbar ist, also bei vollem
+Zeilenrang. Eine Linksinverse braucht dagegen vollen Spaltenrang:
+Wäre $Bx=0$ für ein $x\neq0$, könnte $CBx$ nicht gleich $x$ sein.
+\begin{equation}
+  \mathrm{Rang}(BC)\leq\mathrm{Rang}(B),\qquad
+  \mathrm{Rang}(CB)\leq\mathrm{Rang}(B).
+\end{equation}
+Beim Zusammensetzen zweier Abbildungen kann die Dimension des Bildes
+nicht grösser sein als der Rang eines der Faktoren. Bei $m<n$ ist
+$\mathrm{Rang}(B)\leq m<n$; damit ist der Rang von $E_n$ unerreichbar,
+auch wenn $E_m$ erreichbar ist.
+\end{werkzeugkasten}
+
+\begin{achtung}[Typische Fallen]
+\begin{itemize}
+  \item Die Kofaktormatrix ist noch nicht die Adjunkte --- dazu muss
+    man Zeilen und Spalten vertauschen.
+  \item Beim Matrixprodukt trifft eine Zeile des linken Faktors auf
+    eine Spalte des rechten. Vertauschen der Faktoren kann schon das
+    Format des Produkts ändern.
+  \item Mehr Unbekannte als Gleichungen garantieren nicht, dass ein
+    System lösbar ist. Ist es lösbar, kommen freie Parameter aus den
+    Lösungen der homogenen Gleichung.
+\end{itemize}
+\end{achtung}

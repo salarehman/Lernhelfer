@@ -1,0 +1,123 @@
+% titel: Blatt 12, A4: Determinanten
+% Teil II: der durchgerechnete Weg.
+
+\subsection*{Gegeben und gesucht}
+Gegeben: eine beliebige $3\times3$-Matrix $A=(a_{ij})$ und die drei Matrizen
+\begin{equation}
+  B=\begin{pmatrix}4&3&-2\\2&5&1\\6&-2&1\end{pmatrix},
+  \qquad
+  C=\begin{pmatrix}0&\sqrt{2}&1\\-\sqrt{6}&50&\pi\\0&0&\sqrt{3}\end{pmatrix},
+  \qquad
+  D=\begin{pmatrix}
+    36&0&-15&10&-2\\
+    3&6&5&0&0\\
+    0&-1&0&0&0\\
+    1&0&\sqrt{2}&0&e\\
+    5&1&5&0&0
+  \end{pmatrix}.
+\end{equation}
+Dabei ist $e$ die Eulersche Zahl.
+Gesucht: (a) die Übereinstimmung der beiden Entwicklungen von $A$
+nach der ersten Spalte und der ersten Zeile und daraus $\det(A)=\det(A^T)$;
+(b) die Determinanten von $B$, $C$ und $D$.
+
+\subsection*{Ansatz}
+\textbf{Warum so:} In (a) schreiben wir beide Entwicklungen bis auf die
+Produkte einzelner Einträge aus. So lässt sich jeder Summand direkt
+zuordnen. In (b) sparen Nullen ganze Summanden; bei $B$ gibt es keine
+Nullen, aber in der dritten Spalte stehen zwei Einsen.
+
+\subsection*{Rechnung}
+\textbf{Teil (a): Entwicklung nach der ersten Spalte.}
+Das Vorzeichenmuster lautet $+,-,+$. Damit ergibt sich
+\begin{align}
+  S&=a_{11}\begin{vmatrix}a_{22}&a_{23}\\a_{32}&a_{33}\end{vmatrix}
+    -a_{21}\begin{vmatrix}a_{12}&a_{13}\\a_{32}&a_{33}\end{vmatrix}
+    +a_{31}\begin{vmatrix}a_{12}&a_{13}\\a_{22}&a_{23}\end{vmatrix} \\
+   &=a_{11}a_{22}a_{33}-a_{11}a_{23}a_{32}
+     -a_{12}a_{21}a_{33}+a_{13}a_{21}a_{32} \\
+   &\qquad{}+a_{12}a_{23}a_{31}-a_{13}a_{22}a_{31}.
+\end{align}
+\textbf{Entwicklung nach der ersten Zeile.}
+Das Vorzeichenmuster ist wieder $+,-,+$:
+\begin{align}
+  Z&=a_{11}\begin{vmatrix}a_{22}&a_{23}\\a_{32}&a_{33}\end{vmatrix}
+    -a_{12}\begin{vmatrix}a_{21}&a_{23}\\a_{31}&a_{33}\end{vmatrix}
+    +a_{13}\begin{vmatrix}a_{21}&a_{22}\\a_{31}&a_{32}\end{vmatrix} \\
+   &=a_{11}a_{22}a_{33}-a_{11}a_{23}a_{32}
+     -a_{12}a_{21}a_{33}+a_{12}a_{23}a_{31} \\
+   &\qquad{}+a_{13}a_{21}a_{32}-a_{13}a_{22}a_{31}.
+\end{align}
+Die Faktoren stehen in jedem Produkt nach Zeilenindex geordnet. Die
+Summanden stimmen einzeln überein: In $Z$ sind lediglich der vierte
+und der fünfte Summand gegenüber $S$ vertauscht.
+
+Die erste Zeile von $A^T$ ist die erste Spalte von $A$. Beim Vertauschen
+der Indizes $i$ und $j$ bleibt das Kofaktorvorzeichen $(-1)^{i+j}$
+erhalten. Auch jede zugehörige Streichmatrix wird transponiert, was
+ihre Determinante nicht ändert: Die Formel $ad-bc$ wird zu $ad-cb$.
+Die Entwicklung nach der ersten Zeile von $A^T$ liefert daher $S$;
+die Entwicklung nach der ersten Zeile von $A$ liefert $Z=S$.
+Also gilt $\det(A^T)=\det(A)$.
+
+\textbf{Teil (b i): Entwicklung nach der dritten Spalte.}
+\begin{align}
+  \det(B)&=(-2)\begin{vmatrix}2&5\\6&-2\end{vmatrix}
+            -1\begin{vmatrix}4&3\\6&-2\end{vmatrix}
+            +1\begin{vmatrix}4&3\\2&5\end{vmatrix} \\
+         &=(-2)(-4-30)-(-8-18)+(20-6) \\
+         &=68+26+14=108.
+\end{align}
+
+\textbf{Teil (b ii): Entwicklung nach der dritten Zeile.}
+Nur der Diagonaleintrag trägt bei. In der Streichmatrix hat die erste
+Zeile ebenfalls nur einen Nichtnulleintrag, diesmal mit Kofaktorzeichen Minus:
+\begin{align}
+  \det(C)&=\sqrt{3}\begin{vmatrix}0&\sqrt{2}\\-\sqrt{6}&50\end{vmatrix} \\
+         &=\sqrt{3}\bigl(-\sqrt{2}\cdot(-\sqrt{6})\bigr)
+          =\sqrt{36}=6.
+\end{align}
+
+\textbf{Teil (b iii): Entwicklung nach der dritten Zeile.}
+Der einzige Beitrag kommt aus Spalte 2. Der Eintrag $-1$ und das
+Kofaktorzeichen $(-1)^{3+2}$ ergeben zusammen den Faktor $+1$:
+\begin{equation}
+  \det(D)=(-1)(-1)^{3+2}
+  \begin{vmatrix}
+    36&-15&10&-2\\3&5&0&0\\1&\sqrt{2}&0&e\\5&5&0&0
+  \end{vmatrix}.
+\end{equation}
+In der $4\times4$-Streichmatrix steht in Spalte 3 nur die $10$ in Zeile 1.
+Danach steht in Spalte 3 nur noch $e$, nun in Zeile 2. Die Positionen in
+den beiden Streichmatrizen bestimmen die neuen Vorzeichen:
+\begin{align}
+  \det(D)&=10(-1)^{1+3}
+    \begin{vmatrix}3&5&0\\1&\sqrt{2}&e\\5&5&0\end{vmatrix} \\
+         &=10e(-1)^{2+3}\begin{vmatrix}3&5\\5&5\end{vmatrix} \\
+         &=-10e(15-25)=100e.
+\end{align}
+
+\begin{ergebnis}
+(a) Die Entwicklungen nach der ersten Spalte und der ersten Zeile
+stimmen überein. Für jede $3\times3$-Matrix $A$ gilt $\det(A)=\det(A^T)$.
+(b) Die Determinanten sind (i) $108$, (ii) $6$ und (iii) $100e$.
+\end{ergebnis}
+
+\begin{kontrolle}
+\textbf{Querprobe:} Bei $B$ ergibt die erste Zeile
+$4(5+2)-3(2-6)-2(-4-30)=108$.
+Bei $C$ liefert die erste Spalte direkt
+$-(-\sqrt{6})(\sqrt{2}\cdot\sqrt{3}-1\cdot0)=6$.
+Bei $D$ müssen in jedem nicht verschwindenden Produkt die Faktoren
+$-1$ aus Zeile 3 und $10$ aus Spalte 4 vorkommen. Da Zeile 1 damit
+schon belegt ist, liefert Spalte 5 zwingend den Faktor $e$.
+Aus den beiden übrigen Zeilen und Spalten kommen genau zwei Produkte,
+mit Beträgen $150e$ und $250e$ und entgegengesetzten Vorzeichen.
+Das passt zum Betrag $100e$.
+\end{kontrolle}
+
+\begin{merksatz}
+Wähle die Zeile oder Spalte mit möglichst wenigen Nichtnulleinträgen.
+Für das Vorzeichen zählt immer die Position in der Matrix, die du
+gerade entwickelst.
+\end{merksatz}

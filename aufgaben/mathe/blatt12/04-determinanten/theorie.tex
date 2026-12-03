@@ -1,0 +1,66 @@
+% titel: Determinanten
+% skript: Mathematische Methoden I, HS26: lineare Algebra
+
+% Teil I: Werkzeuge, kein Lösungsweg.
+% Regel: keine Zahlen dieser Aufgabe, keine Schrittfolge, kein Ergebnis.
+
+Die Laplace-Entwicklung drückt die Determinante einer quadratischen
+Matrix durch kleinere Determinanten aus. Die Wahl der Zeile oder Spalte
+ändert den Rechenaufwand, nicht den Wert.
+
+\begin{werkzeugkasten}[Laplace-Entwicklung]
+Für eine quadratische Matrix $A=(a_{ij})$ der Grösse $n\times n$
+mit $n>1$ entsteht $A_{ij}$, indem man Zeile $i$ und Spalte $j$
+streicht. Der Kofaktor zum Eintrag $a_{ij}$ ist
+\begin{equation}
+  C_{ij}=(-1)^{i+j}\det(A_{ij}).
+\end{equation}
+Für eine feste Zeile $i$ beziehungsweise eine feste Spalte $j$ gilt
+\begin{equation}
+  \det(A)=\sum_{j=1}^{n} a_{ij}C_{ij}
+  \qquad\text{bzw.}\qquad
+  \det(A)=\sum_{i=1}^{n} a_{ij}C_{ij}.
+\end{equation}
+Das Vorzeichenmuster beginnt links oben mit Plus und wechselt bei jedem
+Schritt nach rechts oder unten. Besonders günstig ist eine Zeile oder
+Spalte mit vielen Nullen: Zu einem Nulleintrag muss man den Kofaktor
+nicht ausrechnen.
+
+\textit{Skript:} lineare Algebra, Determinanten.
+\end{werkzeugkasten}
+
+\begin{werkzeugkasten}[Warum die Wahl frei ist]
+Die Determinante ist multilinear in den Spalten, also linear in jeder
+Spalte für sich. Sie ist auch alternierend: Zwei gleiche Spalten ergeben
+null, ein Tausch zweier Spalten kehrt das Vorzeichen um. Zerlegt man die
+Spalten in Einheitsvektoren, bleiben beim Ausmultiplizieren deshalb nur
+Produkte übrig, in denen jeder Einheitsvektor genau einmal vorkommt. Damit
+benutzt jedes solche Produkt genau einen Eintrag aus jeder Zeile und
+jeder Spalte.
+
+Sowohl bei einer festen Zeile als auch bei einer festen Spalte fasst man
+also dieselben Produkte zusammen, jeweils nach dem verwendeten Eintrag
+$a_{ij}$. Schiebt man diesen Eintrag an die linke obere Ecke, braucht es
+$(i-1)+(j-1)$ benachbarte Zeilen- und Spaltenvertauschungen. Im
+ausmultiplizierten Produkt entspricht jede davon einer Vertauschung in
+der Reihenfolge der Einheitsvektoren und kehrt so das Vorzeichen um.
+Die übrigen Faktoren ergeben zusammen die Determinante der Streichmatrix.
+
+Beim Transponieren werden Zeilen- und Spaltenentwicklung vertauscht.
+Die zugehörigen Streichmatrizen sind ebenfalls Transponierte voneinander,
+und $(-1)^{i+j}=(-1)^{j+i}$. Da die Determinante einer $1\times1$-Matrix
+nur ihr einziger Eintrag ist, folgt durch Induktion über die Matrixgrösse,
+dass die Transposition die Determinante nicht ändert.
+\end{werkzeugkasten}
+
+\begin{achtung}[Typische Fallen]
+\begin{itemize}
+  \item Das Vorzeichen hängt von beiden Indizes ab, nicht nur von der
+    Position in der gewählten Zeile oder Spalte.
+  \item Eine Zeile und eine Spalte streichen, ohne die übrigen Einträge
+    umzuordnen. In jeder kleineren Matrix zählen die Indizes wieder von
+    links oben an.
+  \item Das Vorzeichen des Eintrags und das des Kofaktors getrennt
+    bestimmen. Zwei Minuszeichen können sich aufheben.
+\end{itemize}
+\end{achtung}

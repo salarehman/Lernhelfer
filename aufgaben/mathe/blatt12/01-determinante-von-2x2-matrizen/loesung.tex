@@ -1,0 +1,58 @@
+% titel: Blatt 12, A1: Determinante von 2x2-Matrizen
+% Teil II: der durchgerechnete Weg.
+
+\subsection*{Gegeben und gesucht}
+Gegeben: eine $2\times2$-Matrix $A$ mit Spaltenvektoren
+$u=\binom{a_{11}}{a_{21}}$, $v=\binom{a_{12}}{a_{22}}$.
+Gesucht: (a) der Nachweis
+$\det(A)=0 \iff u=\lambda v$ oder $v=\lambda u$ für ein
+$\lambda\in\mathbb R$; (b) ein Python-Code, der $\det(A)$ ausgibt.
+
+\subsection*{Teil (a): Hinrichtung $\det(A)=0 \Rightarrow$ linear abhängig}
+\textbf{Warum so:} Die Determinante ist eine Bilinearform in den Spalten.
+Ist $u=\lambda v$, so ist die zweite Spalte ein Vielfaches der ersten;
+setzt man das in die Formel ein, hebt sich alles weg.
+\begin{align}
+  \det(A)&=a_{11}a_{22}-a_{12}a_{21}
+  =\lambda a_{21}a_{22}-\lambda a_{22}a_{21}=0 .
+\end{align}
+Die Umkehrung: Aus $\det(A)=0$, also $a_{11}a_{22}=a_{12}a_{21}$, folgt
+für $a_{21}\neq0$ mit $\lambda=a_{11}/a_{21}$ sofort
+$a_{11}=\lambda a_{21}$ und $a_{12}=\lambda a_{22}$, also $u=\lambda v$.
+Ist $a_{21}=0$, so ist $u=\binom{a_{11}}{0}$; aus
+$a_{11}a_{22}=0$ folgt $a_{11}=0$ oder $a_{22}=0$, in beiden Fällen ist
+eine Spalte das Nullvektor-Vielfache der anderen. Damit ist die
+Äquivalenz gezeigt.
+
+\subsection*{Teil (b): Python-Code}
+\textbf{Schlüsselgedanke:} Die Matrix ist eine Liste von Listen; die
+vier Einträge liest man über die 0-basierten Indizes.
+\begin{verbatim}
+def det2(A):
+    return A[0][0]*A[1][1] - A[0][1]*A[1][0]
+
+A = [[3, 10], [2, 4]]
+print(det2(A))
+\end{verbatim}
+
+\begin{ergebnis}
+(a) $\det(A)=0$ gilt genau dann, wenn die Spaltenvektoren linear
+abhängig sind. (b) Der Code gibt $\det(A)=a_{11}a_{22}-a_{12}a_{21}$
+aus; für das Beispiel $A=[[3,10],[2,4]]$ ist das
+$3\cdot4-10\cdot2=12-20=-8$.
+\end{ergebnis}
+
+\begin{kontrolle}
+\textbf{Probe:} Für $A=[[3,10],[2,4]]$ ist
+$\det(A)=3\cdot4-10\cdot2=-8$. Die Spalten
+$u=\binom{3}{2}$, $v=\binom{10}{4}$ sind nicht proportional
+($3/2\neq10/4$), also ist $\det(A)\neq0$ --- konsistent.
+\textbf{Grenzfall:} $A=\begin{pmatrix}1&2\\2&4\end{pmatrix}$ hat
+$\det(A)=4-4=0$ und $v=2u$, wie erwartet.
+\end{kontrolle}
+
+\begin{merksatz}
+$\det(A)=0$ ist die algebraische Formulierung von ``die Spalten sind
+linear abhängig''. In Python: Indizes 0-basiert, Formel direkt
+übersetzen.
+\end{merksatz}

@@ -1,0 +1,91 @@
+% titel: Blatt 12, A5: Partialbruchzerlegung
+% Teil II: der durchgerechnete Weg.
+
+\subsection*{Gegeben und gesucht}
+Gegeben: paarweise verschiedene reelle Zahlen $x_1,x_2,x_3$; für (b)
+sind dies die Nullstellen eines Polynoms $q$ vom Grad $3$. Der Zähler
+$p$ hat Grad höchstens $2$.
+Gesucht: (a) die Determinante als Produkt von Differenzen; (b) drei
+reelle Koeffizienten $A,B,C$, die $p/q$ eindeutig in Partialbrüche zerlegen.
+
+\subsection*{Teil (a): Determinante}
+\textbf{Ansatz:} In der ersten Zeile stehen nur Einsen. Zieht man die
+erste Spalte von der zweiten und von der dritten ab, bleiben in der
+ersten Zeile zwei Nullen, ohne dass sich die Determinante ändert.
+
+\textbf{Rechnung:} Die beiden Spaltendifferenzen liefern
+\begin{align}
+  D&=\begin{vmatrix}
+    1&1&1\\
+    x_2+x_3&x_1+x_3&x_1+x_2\\
+    x_2x_3&x_1x_3&x_1x_2
+  \end{vmatrix}
+  =\begin{vmatrix}
+    1&0&0\\
+    x_2+x_3&x_1-x_2&x_1-x_3\\
+    x_2x_3&(x_1-x_2)x_3&(x_1-x_3)x_2
+  \end{vmatrix} .
+\end{align}
+Die Differenz in jeder der beiden geänderten Spalten ist ein gemeinsamer
+Faktor. Nach dem Ausklammern bleibt bei der Entwicklung nach der ersten
+Zeile nur der Minor zu Position $(1,1)$, mit positivem Vorzeichen:
+\begin{align}
+  D&=(x_1-x_2)(x_1-x_3)
+      \begin{vmatrix}1&1\\x_3&x_2\end{vmatrix}\\
+   &=(x_1-x_2)(x_1-x_3)(x_2-x_3) .
+\end{align}
+
+\subsection*{Teil (b): Partialbruchzerlegung}
+\textbf{Ansatz:} Mit dem Leitkoeffizienten $k\neq0$ von $q$ gilt
+$q(x)=k(x-x_1)(x-x_2)(x-x_3)$. Für $x$ ausserhalb der Nullstellen
+setzen wir an:
+\begin{equation}
+  \frac{p(x)}{q(x)}=\frac{A}{x-x_1}+\frac{B}{x-x_2}+\frac{C}{x-x_3} .
+\end{equation}
+Durch Multiplikation mit $q(x)$ verschwinden die Nenner. In der
+Polynomgleichung lässt sich jeder Koeffizient isolieren, weil an
+jeder Nullstelle zwei der drei Produkte verschwinden.
+
+\textbf{Rechnung:} Die geforderte Gleichheit führt auf
+\begin{align}
+  p(x)={}&kA(x-x_2)(x-x_3)+kB(x-x_1)(x-x_3)\\
+         &+kC(x-x_1)(x-x_2) .
+\end{align}
+Gilt diese Gleichung ausserhalb der Nullstellen, so gilt sie überall:
+Die Differenz der beiden Seiten ist ein Polynom, das an unendlich
+vielen Stellen null ist. Für $x=x_1$ bleibt nur
+$p(x_1)=kA(x_1-x_2)(x_1-x_3)$. An $x_2$ und $x_3$ bleibt entsprechend
+der Term mit $B$ beziehungsweise $C$. Damit sind die einzigen möglichen
+Werte
+\begin{align}
+  A&=\frac{p(x_1)}{k(x_1-x_2)(x_1-x_3)},\\
+  B&=\frac{p(x_2)}{k(x_2-x_1)(x_2-x_3)},\\
+  C&=\frac{p(x_3)}{k(x_3-x_1)(x_3-x_2)} .
+\end{align}
+Die Nenner sind alle von null verschieden. Mit diesen Werten stimmt
+das Polynom rechts an $x_1,x_2,x_3$ mit $p$ überein. Die Differenz hat
+höchstens Grad $2$, aber drei verschiedene Nullstellen. Sie ist daher das
+Nullpolynom. Die drei Werte bestimmen ein Polynom vom Grad
+höchstens $2$ also eindeutig. Division durch $q(x)$ liefert die
+gewünschte Zerlegung überall, wo der ursprüngliche Bruch definiert ist.
+
+\begin{ergebnis}
+(a) $D=(x_1-x_2)(x_1-x_3)(x_2-x_3)$. (b) Die Zerlegung existiert und
+ist eindeutig. Ist $q$ normiert, so ist $k=1$ und die Nenner der
+Koeffizienten bestehen nur aus den jeweiligen zwei Differenzen.
+\end{ergebnis}
+
+\begin{kontrolle}
+\textbf{Probe:} Für $x_1=1$, $x_2=2$, $x_3=3$ liefert die Entwicklung
+nach der ersten Zeile der ursprünglichen Matrix
+$(8-9)-(10-18)+(15-24)=-2$. Das Differenzenprodukt ergibt ebenfalls
+$(-1)(-2)(-1)=-2$.
+\textbf{Grenzfall:} Ist etwa $p(x_1)=0$, so ist $A=0$. Das passt dazu,
+dass sich der Faktor $x-x_1$ im ursprünglichen Bruch kürzen lässt.
+\end{kontrolle}
+
+\begin{merksatz}
+Spaltendifferenzen machen gemeinsame Faktoren in einer Determinante
+sichtbar. Bei einfachen Nullstellen trennt das Einsetzen in die
+Polynomgleichung die Partialbruchkoeffizienten voneinander.
+\end{merksatz}

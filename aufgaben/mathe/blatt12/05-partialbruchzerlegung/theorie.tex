@@ -1,0 +1,54 @@
+% titel: Partialbruchzerlegung
+% skript: Mathematische Methoden I, HS26: lineare Algebra
+
+% Teil I: Werkzeuge, kein Lösungsweg.
+% Regel: keine Zahlen dieser Aufgabe, keine Schrittfolge, kein Ergebnis.
+
+Vandermonde-Matrizen entstehen, wenn man Potenzen an verschiedenen
+Stellen auswertet. Auch bei einer Partialbruchzerlegung helfen
+verschiedene Auswertungsstellen dabei, Unbekannte zu trennen.
+
+\begin{werkzeugkasten}[Determinanten vom Vandermonde-Typ]
+Das Abziehen der ersten Spalte von einer anderen lässt die Determinante
+unverändert: Der zusätzliche Term hat zwei gleiche Spalten und ist null.
+Bei gleicher oberster Komponente erzeugen solche Spaltendifferenzen oben
+Nullen. Gemeinsame Faktoren lassen sich aus einer Spalte herausziehen;
+bei Summen und Produkten entstehen sie etwa durch
+$us-vs=(u-v)s$. Hat die erste Zeile nur einen von null verschiedenen
+Eintrag, trägt bei der Entwicklung nach ihr nur ein Minor bei. Hat dieser
+oben Einsen und darunter die Auswertungsstellen $s$ und $t$, ist er eine
+$2\times2$-Vandermonde-Determinante:
+\begin{equation}
+  \begin{vmatrix}1&1\\s&t\end{vmatrix}=t-s .
+\end{equation}
+
+\textit{Skript:} lineare Algebra, Determinanten.
+\end{werkzeugkasten}
+
+\begin{werkzeugkasten}[Partialbrüche bei einfachen Nullstellen]
+Zerfällt $q$ in verschiedene reelle Linearfaktoren mit Nullstellen
+$r_1,\ldots,r_m$ und gilt $\deg p<\deg q$, so gibt es genau eine
+Darstellung der Form
+\begin{equation}
+  \frac{p(x)}{q(x)}=\sum_{j=1}^{m}\frac{a_j}{x-r_j} .
+\end{equation}
+Nach Beseitigen der Nenner ist dies eine Polynomgleichung vom Grad
+höchstens $m-1$. An jeder Nullstelle von $q$ bleibt auf der Seite der
+Partialbrüche nur der Term zum entsprechenden Koeffizienten übrig,
+mit einem von null verschiedenen Faktor. So ist jeder Koeffizient
+festgelegt. Die so bestimmten Koeffizienten reichen für die Gleichheit
+als Polynome: Die Differenz verschwindet an $m$ Stellen, obwohl sie
+höchstens Grad $m-1$ hat. Sie muss also das Nullpolynom sein.
+\end{werkzeugkasten}
+
+\begin{achtung}[Typische Fallen]
+\begin{itemize}
+  \item Beim Ausklammern zählt die Richtung der Differenz; beim
+    Vertauschen zweier Spalten wechselt das Vorzeichen der Determinante.
+  \item Die Nullstellen dürfen in die Polynomgleichung eingesetzt werden,
+    nicht in die Bruchgleichung. Der Leitkoeffizient von $q$ gehört zum
+    Hauptnenner und darf nicht verloren gehen.
+  \item Bei mehrfachen Nullstellen oder bei $\deg p\geq\deg q$ genügt
+    die angegebene Form im Allgemeinen nicht.
+\end{itemize}
+\end{achtung}

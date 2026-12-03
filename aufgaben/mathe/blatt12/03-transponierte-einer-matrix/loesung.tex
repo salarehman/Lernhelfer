@@ -1,0 +1,79 @@
+% titel: Blatt 12, A3: Transponierte einer Matrix
+% Teil II: der durchgerechnete Weg.
+
+\subsection*{Gegeben und gesucht}
+Gegeben sind die Matrizen
+\begin{equation}
+  A=\begin{pmatrix}1&-1&3\\2&0&-5\end{pmatrix},\qquad
+  B=\begin{pmatrix}1&0\\-2&1\end{pmatrix}.
+\end{equation}
+Gesucht: (a) ein Nachweis durch Ausrechnen, dass $(BA)^T=A^T B^T$;
+(b) ein Python-Code, der $A^T$ ausgibt.
+
+\subsection*{Ansatz}
+\textbf{Warum so:} Um die Produktregel nachzuprüfen, rechnen wir beide
+Seiten getrennt aus. Jeder Produkteintrag entsteht aus einer Zeile des
+linken und einer Spalte des rechten Faktors. Beim Transponieren wechseln
+Zeilen und Spalten ihre Rolle; in Python genügt es deshalb, die
+Einträge an vertauschten Positionen zu lesen, statt sie zu verdoppeln.
+
+\subsection*{Rechnung}
+\textbf{Teil (a):} Die erste Zeile von $B$ übernimmt die erste Zeile von
+$A$. Die zweite Zeile von $B$ kombiniert die beiden Zeilen von $A$ mit
+den Gewichten $-2$ und $1$:
+\begin{align}
+  BA&=\begin{pmatrix}
+    1&-1&3\\
+    (-2)\cdot1+2&(-2)\cdot(-1)+0&(-2)\cdot3-5
+  \end{pmatrix}
+  =\begin{pmatrix}1&-1&3\\0&2&-11\end{pmatrix},\\
+  (BA)^T&=\begin{pmatrix}1&0\\-1&2\\3&-11\end{pmatrix}.
+\end{align}
+Für die rechte Seite werden die Faktoren einzeln transponiert:
+\begin{align}
+  A^T B^T
+  &=\begin{pmatrix}1&2\\-1&0\\3&-5\end{pmatrix}
+    \begin{pmatrix}1&-2\\0&1\end{pmatrix}\\
+  &=\begin{pmatrix}
+    1\cdot1+2\cdot0&1\cdot(-2)+2\cdot1\\
+    (-1)\cdot1+0\cdot0&(-1)\cdot(-2)+0\cdot1\\
+    3\cdot1+(-5)\cdot0&3\cdot(-2)+(-5)\cdot1
+  \end{pmatrix}
+  =\begin{pmatrix}1&0\\-1&2\\3&-11\end{pmatrix}.
+\end{align}
+Die beiden Matrizen stimmen in jedem Eintrag überein.
+
+\textbf{Teil (b):} `i` bezeichnet eine Spalte von $A$ und damit eine
+Zeile der Ausgabe. `j` läuft über die Zeilen von $A$ und sammelt die
+Einträge `A[j][i]` dieser Spalte.
+\begin{verbatim}
+def fun(A):
+    return [[A[j][i] for j in range(len(A))]
+            for i in range(len(A[0]))]
+
+A = [[1, -1, 3], [2, 0, -5]]
+print(fun(A))
+\end{verbatim}
+Die Ausgabe ist:
+\begin{verbatim}
+[[1, 2], [-1, 0], [3, -5]]
+\end{verbatim}
+
+\begin{ergebnis}
+(a) $(BA)^T=A^T B^T=\begin{pmatrix}1&0\\-1&2\\3&-11\end{pmatrix}$.
+(b) Der Code gibt $A^T=\begin{pmatrix}1&2\\-1&0\\3&-5\end{pmatrix}$
+als Liste von drei Zeilen mit je zwei Einträgen aus.
+\end{ergebnis}
+
+\begin{kontrolle}
+\textbf{Format:} Beide Seiten in (a) haben drei Zeilen und zwei Spalten.
+\textbf{Probe:} Die letzte Spalte von $BA$ steht als letzte Zeile
+$(3,-11)$ in $(BA)^T$. In (b) ergeben die beiden Spalten der Ausgabe
+wieder die ursprünglichen Zeilen $(1,-1,3)$ und $(2,0,-5)$ von $A$.
+\end{kontrolle}
+
+\begin{merksatz}
+Beim Transponieren werden Zeilen zu Spalten; bei Produkten kehrt sich
+zusätzlich die Reihenfolge der Faktoren um. In Python wird aus
+`A[j][i]` der Eintrag an Zeile `i` und Spalte `j` der Ausgabe.
+\end{merksatz}

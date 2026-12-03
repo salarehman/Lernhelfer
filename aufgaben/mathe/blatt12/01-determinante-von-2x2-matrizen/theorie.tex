@@ -1,0 +1,49 @@
+% titel: Determinante von 2x2-Matrizen
+% skript: Mathematische Methoden I, HS26: lineare Algebra
+
+% Teil I: Werkzeuge, kein Lösungsweg.
+% Regel: keine Zahlen dieser Aufgabe, keine Schrittfolge, kein Ergebnis.
+
+Die Determinante einer $2\times2$-Matrix entscheidet, ob ihre beiden
+Spaltenvektoren linear abhängig sind. Diese Aufgabe verbindet die
+algebraische Formel mit der geometrischen Aussage und mit einem kurzen
+Python-Code.
+
+\begin{werkzeugkasten}[Determinante einer 2x2-Matrix]
+Für eine Matrix
+\begin{equation}
+  A=\begin{pmatrix}a_{11}&a_{12}\\a_{21}&a_{22}\end{pmatrix}
+\end{equation}
+mit Spaltenvektoren $u=\binom{a_{11}}{a_{21}}$ und
+$v=\binom{a_{12}}{a_{22}}$ ist
+\begin{equation}
+  \det(A)=a_{11}a_{22}-a_{12}a_{21}.
+\end{equation}
+Die Determinante ist genau dann null, wenn die Spaltenvektoren linear
+abhängig sind, also einer ein Vielfaches des anderen ist. Geometrisch
+misst $\lvert\det(A)\rvert$ den Flächeninhalt des von $u$ und $v$
+aufgespannten Parallelogramms; verschwindet er, kollabiert die Fläche zu
+einer Strecke.
+
+\textit{Skript:} lineare Algebra, Determinanten.
+\end{werkzeugkasten}
+
+\begin{werkzeugkasten}[Python: Matrix als Liste von Listen]
+Eine $2\times2$-Matrix $A$ liegt in Python als Liste von Listen vor:
+$A = [[a_{11}, a_{12}], [a_{21}, a_{22}]]$. Der Eintrag $a_{ij}$ ist
+$A[i-1][j-1]$ (Python zählt ab 0). Eine Funktion, die die Determinante
+berechnet, liest die vier Einträge über die Indizes und setzt sie in die
+Formel ein; `return` gibt das Ergebnis zurück, `print` gibt es aus.
+\end{werkzeugkasten}
+
+\begin{achtung}[Typische Fallen]
+\begin{itemize}
+  \item Reihenfolge der Produkte: $\det(A)=a_{11}a_{22}-a_{12}a_{21}$,
+    nicht umgekehrt --- ein Vorzeichenfehler hier dreht das Vorzeichen
+    der ganzen Determinante.
+  \item In Python sind die Indizes 0-basiert: $a_{11}$ steht bei
+    `A[0][0]`, nicht bei `A[1][1]`.
+  \item Die Aussage ``$\det(A)=0$'' ist eine Gleichung, keine
+    Näherung: erst nach exakter Rechnung entscheiden, ob sie gilt.
+\end{itemize}
+\end{achtung}

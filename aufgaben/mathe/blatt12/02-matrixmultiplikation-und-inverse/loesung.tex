@@ -1,0 +1,106 @@
+% titel: Blatt 12, A2: Matrixmultiplikation und Inverse
+% Teil II: der durchgerechnete Weg.
+
+\subsection*{Gegeben und gesucht}
+Gegeben:
+\begin{equation}
+  A_1=\begin{pmatrix}3&10\\2&4\end{pmatrix},\qquad
+  A_2=\begin{pmatrix}1&-1&2\\-3&1&0\\5&-1&0\end{pmatrix},\qquad
+  B=\begin{pmatrix}2&-3&4\\1&-1&0\end{pmatrix}.
+\end{equation}
+Gesucht: (a) die beiden Inversen samt Produktprobe; (b) eine
+Rechtsinverse $C$ von $B$ und die Antwort darauf, ob diese eindeutig
+ist und ob $B$ auch eine Linksinverse besitzt.
+
+\subsection*{Teil (a): Inverse der quadratischen Matrizen}
+\textbf{Warum so:} Bei $A_1$ besteht jeder Kofaktor nur aus einem
+Eintrag mit Vorzeichen. Bei $A_2$ hat die dritte Spalte zwei Nullen,
+sodass für die Determinante nur ein Kofaktor gebraucht wird. Die
+Adjunkte liefert in beiden Fällen die Inverse, falls die Determinante
+nicht null ist.
+\begin{align}
+  \det(A_1)&=3\cdot4-10\cdot2=-8,\qquad
+  \mathrm{adj}(A_1)=\begin{pmatrix}4&-10\\-2&3\end{pmatrix},\\
+  \det(A_2)&=2\begin{vmatrix}-3&1\\5&-1\end{vmatrix}
+           =2(3-5)=-4.
+\end{align}
+Für $A_2$ ist zum Beispiel der Kofaktor an Stelle $(2,1)$ gleich
+$-\begin{vmatrix}-1&2\\-1&0\end{vmatrix}=-2$. In der Adjunkten
+steht er an Stelle $(1,2)$. Die transponierten Kofaktoren ergeben
+\begin{equation}
+  \mathrm{adj}(A_2)=
+  \begin{pmatrix}0&-2&-2\\0&-10&-6\\-2&-4&-2\end{pmatrix}.
+\end{equation}
+Da beide Determinanten von null verschieden sind, gilt
+$A_1^{-1}=-\frac{1}{8}\mathrm{adj}(A_1)$ und
+$A_2^{-1}=-\frac{1}{4}\mathrm{adj}(A_2)$.
+
+\subsection*{Teil (b): Rechtsinverse und Linksinverse}
+\textbf{Schlüsselgedanke:} Weil jede Spalte von $BC$ nur von einer
+Spalte von $C$ abhängt, lassen sich die beiden Spalten getrennt
+berechnen. Für eine Spalte $(x,y,z)$, als Spaltenvektor verstanden,
+mit Zielspalte $(u,v)$ lautet das Gleichungssystem
+\begin{align}
+  2x-3y+4z&=u,\\
+  x-y&=v.
+\end{align}
+Die zweite Gleichung gibt $x=v+y$. Eingesetzt in die erste ergibt
+das $2v-y+4z=u$, also
+\begin{equation}
+  y=2v-u+4z,\qquad x=3v-u+4z.
+\end{equation}
+Damit bestimmen zwei unabhängige Gleichungen bei drei Unbekannten
+$x$ und $y$, sobald $z$ gewählt ist. Die Zielspalten von $E_2$ haben
+die Einträge $(u,v)=(1,0)$ bzw. $(0,1)$. Mit $z=s$ in der ersten
+und $z=t$ in der zweiten Spalte gilt daher
+\begin{equation}
+  C(s,t)=\begin{pmatrix}-1+4s&3+4t\\-1+4s&2+4t\\s&t\end{pmatrix},
+  \qquad s,t\in\mathbb R.
+\end{equation}
+Es bleibt ein freier Parameter pro Spalte; schon verschiedene Werte
+von $s$ ändern den linken unteren Eintrag. $C$ ist also nicht eindeutig.
+
+Für die umgekehrte Reihenfolge ist der Rang entscheidend: Die ersten
+beiden Spalten von $B$ haben die Determinante
+$2(-1)-(-3)\cdot1=1$, also hat $B$ Rang $2$. Für jede Wahl von $C$ gilt
+$\mathrm{Rang}(CB)\leq\mathrm{Rang}(B)=2<3=\mathrm{Rang}(E_3)$.
+Somit kann $CB$ nicht $E_3$ sein.
+
+\begin{ergebnis}
+(a) Die Inversen sind
+\begin{equation}
+  A_1^{-1}=\begin{pmatrix}-\frac12&\frac54\\\frac14&-\frac38\end{pmatrix},
+  \qquad
+  A_2^{-1}=\begin{pmatrix}
+    0&\frac12&\frac12\\0&\frac52&\frac32\\\frac12&1&\frac12
+  \end{pmatrix}.
+\end{equation}
+(b) Mit $s=t=0$ ist
+$C=\begin{pmatrix}-1&3\\-1&2\\0&0\end{pmatrix}$ eine von unendlich
+vielen Lösungen für $BC=E_2$. Für $CB=E_3$ gibt es keine Lösung.
+\end{ergebnis}
+
+\begin{kontrolle}
+\textbf{Probe:} Für die Produkte bleiben die Nenner als gemeinsame
+Faktoren vor den Matrizen stehen:
+\begin{align}
+  A_1A_1^{-1}
+  &=-\frac18\begin{pmatrix}3&10\\2&4\end{pmatrix}
+                 \begin{pmatrix}4&-10\\-2&3\end{pmatrix}
+   =-\frac18\begin{pmatrix}-8&0\\0&-8\end{pmatrix}=E_2,\\
+  A_2A_2^{-1}
+  &=-\frac14\begin{pmatrix}1&-1&2\\-3&1&0\\5&-1&0\end{pmatrix}
+                 \begin{pmatrix}0&-2&-2\\0&-10&-6\\-2&-4&-2\end{pmatrix}\\
+  &=-\frac14\begin{pmatrix}-4&0&0\\0&-4&0\\0&0&-4\end{pmatrix}=E_3,\\
+  BC&=\begin{pmatrix}2&-3&4\\1&-1&0\end{pmatrix}
+       \begin{pmatrix}-1&3\\-1&2\\0&0\end{pmatrix}
+      =\begin{pmatrix}1&0\\0&1\end{pmatrix}=E_2.
+\end{align}
+\end{kontrolle}
+
+\begin{merksatz}
+Die Rechtsinverse löst für jede Einheitsspalte ein eigenes
+Gleichungssystem. Bei rechteckigen Matrizen folgt aus einem solchen
+Produkt mit der Einheitsmatrix nicht, dass auch das Produkt in
+umgekehrter Reihenfolge eine Einheitsmatrix ist.
+\end{merksatz}
