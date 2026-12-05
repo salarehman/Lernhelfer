@@ -1,0 +1,72 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{siunitx}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\sisetup{locale=DE,per-mode=symbol,exponent-product=\cdot}
+\setlist[enumerate]{itemsep=0.3em,topsep=0.3em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.45em}
+\newcommand{\punkte}[1]{\hfill\textbf{(#1 Punkte)}}
+\begin{document}
+\begin{center}
+{\Large\bfseries Universität Basel -- Physik I}\par
+{\large Mechanik und Wärmelehre -- Themeprüfung P8}\par
+{\large Mechanische Eigenschaften von Flüssigkeiten}\par
+\vspace{0.5em}
+Bearbeitungszeit: \qty{60}{\minute}\qquad Erreichbare Punktzahl: \textbf{30}
+\end{center}
+
+\textbf{Name:} \rule{7cm}{0.4pt}\hfill\textbf{Matrikelnummer:} \rule{3cm}{0.4pt}
+
+\textbf{Hinweise:} Begründen Sie Ihre Ansätze und geben Sie Zwischenschritte mit Einheiten an. Runden Sie erst das Endresultat sinnvoll. Verwenden Sie $g=\qty{9.81}{\meter\per\second\squared}$.
+
+\begin{center}
+\begin{tabular}{c l c c}
+\toprule Nr. & Aufgabe & Erreichbar & Erreicht\\
+\midrule
+1 & Hydrostatik am Tank & 8 & \\
+2 & Oberflächenspannung & 7 & \\
+3 & Ideale Strömung in einer Verengung & 7 & \\
+4 & Viskose Rohrströmung & 8 & \\
+\midrule
+ & Total & 30 & \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section*{Aufgabe 1: Hydrostatik am Tank}\punkte{8}
+Ein offener Tank enthält ruhendes Wasser mit $\rho=\qty{1000}{\kilogram\per\meter\cubed}$. In einer senkrechten Tankwand sitzt eine rechteckige Klappe der Breite \qty{0.40}{\meter} und Höhe \qty{0.30}{\meter}. Ihr oberer Rand liegt \qty{0.20}{\meter} unter dem Wasserspiegel, der Tankboden \qty{0.65}{\meter}. Aussen wirkt derselbe Luftdruck $p_0$ wie am Wasserspiegel.
+\begin{enumerate}[label=\alph*)]
+\item Leiten Sie den Überdruck $p(h)-p_0$ in der Tiefe $h$ aus dem Kräftegleichgewicht einer dünnen horizontalen Wasserschicht her. \punkte{2}
+\item Berechnen Sie den Überdruck am Tankboden. \punkte{2}
+\item Bestimmen Sie die resultierende Kraft auf die Klappe durch Integration des Nettodrucks. Geben Sie die Kraftrichtung an. \punkte{4}
+\end{enumerate}
+
+\section*{Aufgabe 2: Oberflächenspannung}\punkte{7}
+Wasser der Dichte \qty{1000}{\kilogram\per\meter\cubed} steigt in einer senkrechten Glaskapillare mit Innenradius $r=\qty{0.60}{\milli\meter}$. Der Kontaktwinkel (durch das Wasser gemessen) ist null, die Oberflächenspannung beträgt $\gamma=\qty{0.072}{\newton\per\meter}$. Das Reservoir ist so gross, dass sein Pegel unverändert bleibt. Vernachlässigen Sie das Volumen des Meniskus.
+\begin{enumerate}[label=\alph*)]
+\item Stellen Sie die vertikale Kraftbilanz für die angehobene Flüssigkeit auf und berechnen Sie die Steighöhe. \punkte{3}
+\item Was geschieht mit der Steighöhe, wenn sich der Radius bei sonst gleichen Bedingungen verdoppelt? Begründen Sie. \punkte{2}
+\item Ein kugelförmiger Wassertropfen in Luft hat den Radius \qty{3.0}{\milli\meter}. Berechnen Sie mit dem Laplace-Gesetz den Druck innen relativ zu aussen. Warum wäre die Druckdifferenz bei einer dünnwandigen Seifenblase gleicher Grösse und gleicher Oberflächenspannung pro Grenzfläche anders? \punkte{2}
+\end{enumerate}
+
+\section*{Aufgabe 3: Ideale Strömung in einer Verengung}\punkte{7}
+Wasser der Dichte \qty{1000}{\kilogram\per\meter\cubed} strömt stationär, inkompressibel und reibungsfrei durch ein vollständig gefülltes Rohr. An Stelle 1 sind der Innendurchmesser \qty{4.0}{\centi\meter} und die Geschwindigkeit \qty{1.50}{\meter\per\second}. An Stelle 2 beträgt der Durchmesser \qty{2.0}{\centi\meter}; Stelle 2 liegt \qty{0.35}{\meter} höher als Stelle 1. Betrachten Sie eine Stromlinie zwischen den beiden Stellen.
+\begin{enumerate}[label=\alph*)]
+\item Bestimmen Sie aus der Kontinuitätsgleichung die Geschwindigkeit an Stelle 2. \punkte{3}
+\item Berechnen Sie $p_1-p_2$. Erklären Sie, wie die Verengung und die Höhendifferenz jeweils zum Vorzeichen beitragen. \punkte{4}
+\end{enumerate}
+
+\section*{Aufgabe 4: Viskose Rohrströmung}\punkte{8}
+Wasser ($\rho=\qty{1000}{\kilogram\per\meter\cubed}$, $\eta=\qty{1.00e-3}{\pascal\second}$) strömt stationär und voll entwickelt durch ein horizontales Rohr der Länge $L=\qty{0.50}{\meter}$ und des Innenradius $r=\qty{1.00}{\milli\meter}$. Über diese Strecke fällt der Druck um \qty{120}{\pascal}.
+\begin{enumerate}[label=\alph*)]
+\item Nehmen Sie laminare Strömung an und berechnen Sie den Volumenstrom und die mittlere Strömungsgeschwindigkeit. \punkte{3}
+\item Berechnen Sie die Reynolds-Zahl mit dem Rohrdurchmesser als Längenskala. Ist die Laminarannahme mit einem Übergangsrichtwert von $\mathrm{Re}\approx2300$ vereinbar? \punkte{2}
+\item Wie ändert sich der Volumenstrom bei Verdopplung von $r$, sofern Druckabfall, Länge und Viskosität fest bleiben und die Strömung laminar bleibt? Warum fällt der Druck im ursprünglichen horizontalen Rohr trotz konstanter mittlerer Geschwindigkeit ab? \punkte{3}
+\end{enumerate}
+
+\clearpage
+\end{document}

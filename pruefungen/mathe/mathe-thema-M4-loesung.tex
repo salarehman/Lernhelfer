@@ -1,0 +1,50 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{siunitx}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.45em}
+\setlist[enumerate]{leftmargin=*,itemsep=0.35em}
+\newcommand{\Punkte}[1]{\hfill\textcolor{gray}{(#1 Punkte)}}
+\newcommand{\R}{\mathbb{R}}
+\begin{document}
+\begin{center}{\Large\bfseries Lösungen -- Themeprüfung M4 -- Differentialrechnung}\end{center}
+Die Lösungswege sind knapp gehalten; gleichwertige Begründungen sind möglich.
+
+\textbf{Aufgabe 1.}
+\begin{enumerate}[label=\alph*)]
+\item Beide einseitigen Grenzwerte von $f$ in $0$ sind gleich $0$, unabhängig von $a$. Stetigkeit gilt also genau dann, wenn $b=0$.
+\item Differenzierbarkeit setzt Stetigkeit voraus, also $b=0$. Dann ist der Differenzenquotient $(f(x)-f(0))/x$ links gleich $1+x$ und rechts gleich $a-x$. Die einseitigen Grenzwerte sind $1$ und $a$. Folglich ist $f$ genau für $(a,b)=(1,0)$ in $0$ differenzierbar; dann gilt $f'(0)=1$.
+\end{enumerate}
+
+\textbf{Aufgabe 2.}
+\begin{enumerate}[label=\alph*)]
+\item Aus $g'(x)=3x^2-3$ folgen als einzige mögliche Extremstellen $-1$ und $1$. Weil $g''(x)=6x$, liegt bei $-1$ ein striktes lokales Maximum mit $g(-1)=2$ und bei $1$ ein striktes lokales Minimum mit $g(1)=-2$.
+\item Als Polynom ist $g$ auf $[-2,2]$ stetig und auf $(-2,2)$ differenzierbar. Die Sekantensteigung ist $(g(2)-g(-2))/4=(2-(-2))/4=1$. Somit ist $3c^2-3=1$ zu lösen. Beide Lösungen $c=\pm 2/\sqrt{3}$ liegen in $(-2,2)$.
+\end{enumerate}
+
+\textbf{Aufgabe 3.}
+\begin{enumerate}[label=\alph*)]
+\item Aus $h'(x)=4x^3-12x$ folgen $h''(x)=12x^2-12$ und $h'''(x)=24x$.
+\item Die zweite Ableitung ist positiv auf $(-\infty,-1)$ und $(1,\infty)$ und negativ auf $(-1,1)$. Die ersten beiden Intervalle sind daher maximal für strikte Konvexität, das dritte ist maximal für strikte Konkavität. An beiden Nullstellen von $h''$ wechselt das Vorzeichen. Mit $h(-1)=h(1)=-5$ ergeben sich die Wendepunkte $(-1,-5)$ und $(1,-5)$.
+\end{enumerate}
+
+\textbf{Aufgabe 4.}
+\begin{enumerate}[label=\alph*)]
+\item Für $x_n\ne0$ liefert $q'(x_n)=2x_n$ den Newtonschritt
+\[
+ x_{n+1}=x_n-\frac{x_n^2-5}{2x_n}=\frac12\left(x_n+\frac5{x_n}\right).
+\]
+Mit $x_0=3$ folgt $x_1=7/3$ und $x_2=\tfrac12(7/3+15/7)=47/21$.
+\item Für $x_n\ge\sqrt{5}$ gilt
+\[
+ x_{n+1}-\sqrt{5}=\frac{(x_n-\sqrt{5})^2}{2x_n}\ge0,
+ \qquad x_{n+1}-x_n=\frac{5-x_n^2}{2x_n}\le0.
+\]
+Da $x_0=3>\sqrt{5}$, ist die Folge monoton fallend und nach unten beschränkt. Ihr Grenzwert $L\ge\sqrt{5}$ erfüllt wegen der Stetigkeit der Iterationsfunktion bei $L$ die Gleichung $L=\tfrac12(L+5/L)$. Daher gilt $L^2=5$ und somit $L=\sqrt{5}$.
+\end{enumerate}
+\end{document}

@@ -1,0 +1,61 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[ngerman]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage{siunitx}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\sisetup{locale=DE,per-mode=symbol,exponent-product=\cdot}
+\setlist[enumerate]{itemsep=0.3em,topsep=0.3em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.45em}
+\newcommand{\punkte}[1]{\hfill\textbf{(#1 Punkte)}}
+\begin{document}
+\begin{center}
+{\Large\bfseries Lösungen -- Themeprüfung P1}\par
+{\large Methoden der Physik}
+\end{center}
+Die Punkte stehen bei den Teilaufgaben. Gleichwertige Begründungen und Rechenwege zählen ebenfalls.
+
+\textbf{Aufgabe 1. Grössen, Dimensionen und Einheiten}
+\begin{enumerate}[label=\alph*)]
+\item Die physikalische Grösse ist die Masse $m$ des Prüfkörpers. Bei der Angabe $m=\qty{8.10}{\gram}$ ist \num{8.10} der Zahlenwert und \unit{\gram} die gewählte Einheit. Der Zahlenwert ändert sich beim Einheitenwechsel, die Masse selbst nicht. \punkte{2}
+\item $\operatorname{dim}\rho=\mathsf{M}\mathsf{L}^{-3}$; der Zeitexponent ist null. Die Dichte ist abgeleitet, da sie als Masse pro Volumen definiert ist. \punkte{2}
+\item \qty{1}{\gram} entspricht \qty{1e-3}{\kilo\gram}; \qty{1}{\centi\metre\cubed} entspricht \qty{1e-6}{\metre\cubed}. Daher
+\[
+ \rho=\frac{\qty{8.10e-3}{\kilo\gram}}{\qty{3.00e-6}{\metre\cubed}}
+ =\qty{2.70e3}{\kilo\gram\per\metre\cubed}.
+\]
+\punkte{2}
+\end{enumerate}
+
+\textbf{Aufgabe 2. Dimensionsanalyse}
+\begin{enumerate}[label=\alph*)]
+\item $\operatorname{dim} c=\mathsf{L}\mathsf{T}^{-1}$, $\operatorname{dim} E=\mathsf{M}\mathsf{L}^{-1}\mathsf{T}^{-2}$ und $\operatorname{dim}\rho=\mathsf{M}\mathsf{L}^{-3}$. Für $E$ wurde die Kraftdimension durch eine Fläche geteilt. \punkte{2}
+\item Die rechte Seite hat die Dimension $\mathsf{M}^{a+b}\mathsf{L}^{-a-3b}\mathsf{T}^{-2a}$. Somit gilt $a+b=0$, $-a-3b=1$ und $-2a=-1$. Daraus folgt $a=1/2$, $b=-1/2$; die Längenbedingung ist erfüllt. \punkte{3}
+\item $C$ bleibt als dimensionsloser Zahlenfaktor unbestimmt; seinen Wert muss ein Modell oder eine Messung liefern. $E/\rho$ hat die Dimension $\mathsf{L}^2\mathsf{T}^{-2}$, also die eines Geschwindigkeitsquadrats, nicht die einer Geschwindigkeit. \punkte{2}
+\end{enumerate}
+
+\textbf{Aufgabe 3. Differenzmessung und Nullpunktfehler}
+\begin{enumerate}[label=\alph*)]
+\item $w=x_R-x_L=\qty{47.2}{\milli\metre}$. Die Ableitungen nach $x_R$ und $x_L$ sind $1$ und $-1$. Deshalb ergibt sich trotz der Subtraktion für unabhängige Ablesungen $\sigma_w=\sqrt{\sigma_R^2+\sigma_L^2}=\qty{0.5}{\milli\metre}$. Ergebnis: \qty{47.2(5)}{\milli\metre}, wobei die Klammer die Standardunsicherheit der letzten Stelle angibt. \punkte{3}
+\item $x_{R,\mathrm{korr}}=\qty{124.8}{\milli\metre}$ und $x_{L,\mathrm{korr}}=\qty{77.6}{\milli\metre}$. In der Differenz hebt sich der gemeinsame additive Offset exakt auf; Breite und zufällige Standardunsicherheit bleiben gleich. \punkte{3}
+\item Die Streuung ist zufällig, die Nullpunktverschiebung systematisch. Wiederholungen können zufällige Abweichungen beim Mitteln reduzieren, beseitigen aber keinen festen Offset. \punkte{2}
+\end{enumerate}
+
+\textbf{Aufgabe 4. Dichte eines Zylinders}
+\begin{enumerate}[label=\alph*)]
+\item $\rho=4m/(\pi d^2 h)\approx\qty{2.6993}{\gram\per\centi\metre\cubed}$. Die Einheiten ergeben sich direkt aus Masse und Volumen. \punkte{2}
+\item Die Ableitungen von $\rho$ nach $m$, $d$ und $h$ lauten $\rho/m$, $-2\rho/d$ und $-\rho/h$. Nach quadratischer Addition der unabhängigen Beiträge und Division durch $\rho$ erhält man
+\[
+ \frac{\sigma_\rho}{\rho}\approx
+ \sqrt{\left(\frac{\sigma_m}{m}\right)^2+
+       \left(\frac{2\sigma_d}{d}\right)^2+
+       \left(\frac{\sigma_h}{h}\right)^2}.
+\]
+\punkte{3}
+\item Die Terme vor dem Quadrieren sind rund \qty{0.118}{\percent}, \qty{2.00}{\percent} und \qty{0.600}{\percent}. Der Durchmesser dominiert. Insgesamt ist $\sigma_\rho/\rho\approx\qty{2.09}{\percent}$, also $\sigma_\rho\approx\qty{0.0565}{\gram\per\centi\metre\cubed}$. Gerundet: \qty{2.70(6)}{\gram\per\centi\metre\cubed} ($0{,}06$ in derselben Einheit als Standardunsicherheit). \punkte{4}
+\end{enumerate}
+\end{document}

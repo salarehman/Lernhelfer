@@ -1,0 +1,72 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{siunitx}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.45em}
+\setlist[enumerate]{leftmargin=*,itemsep=0.35em,label=\alph*)}
+\newcommand{\Punkte}[1]{\hfill\textcolor{gray}{(#1 Punkte)}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\begin{document}
+\begin{center}
+{\Large\bfseries Themeprüfung M6 -- Fouriertheorie}\\
+Universität Basel, Mathematik \hspace{0.25em}\textbullet\hspace{0.25em} Arbeitszeit: \qty{45}{\minute} \hspace{0.25em}\textbullet\hspace{0.25em} Total: 20 Punkte
+\end{center}
+\textbf{Name:} \rule{7cm}{0.4pt}\hfill\textbf{Matrikelnummer:} \rule{3cm}{0.4pt}
+\begin{center}
+\begin{tabular}{c*{4}{c}c}\toprule
+Aufgabe & 1 & 2 & 3 & 4 & $\Sigma$\\\midrule
+Punkte & 6 & 4 & 5 & 5 & 20\\\bottomrule
+\end{tabular}
+\end{center}
+Begründen Sie Ihre Antworten und geben Sie die wesentlichen Rechenschritte an.
+
+\section*{Aufgabe 1: Fourierentwicklung}
+Die Funktion $f$ ist $2\pi$-periodisch und auf $[-\pi,\pi)$ gegeben durch
+\[
+ f(x)=\begin{cases}
+ 0,&-\pi\le x<0,\\
+ x,&0\le x<\pi.
+ \end{cases}
+\]
+Verwenden Sie die Konvention $\frac{a_0}{2}+\sum_{n=1}^{\infty}(a_n\cos(nx)+b_n\sin(nx))$.
+\begin{enumerate}
+\item Berechnen Sie $a_0$ und den konstanten Term der Fourierreihe. \Punkte{2}
+\item Berechnen Sie $a_n$ und $b_n$ für alle $n\ge 1$ und geben Sie die Fourierreihe an. \Punkte{4}
+\end{enumerate}
+
+\section*{Aufgabe 2: Konvergenz und Auswertung}
+Betrachten Sie die Fourierreihe von $f$ aus Aufgabe 1.
+\begin{enumerate}
+\item Gegen welche Werte konvergiert die Reihe bei $x=0$ und bei $x=\pi$? Vergleichen Sie die Grenzwerte mit den Funktionswerten. \Punkte{2}
+\item Bestimmen Sie $\displaystyle \sum_{k=0}^{\infty}\frac{1}{(2k+1)^2}$, indem Sie die Fourierreihe bei $x=0$ auswerten. \Punkte{2}
+\end{enumerate}
+
+\newpage
+Für die Aufgaben 3 und 4 gilt die Konvention
+\[
+ \widehat g(\omega)=\int_{\R}g(x)e^{-\mathrm{i}\omega x}\,\mathrm{d}x,
+ \qquad \omega\in\R.
+\]
+
+\section*{Aufgabe 3: Rechteck und Verschiebung}
+Sei $g(x)=\mathbf{1}_{[-1,1]}(x)$, wobei die Indikatorfunktion auf $[-1,1]$ den Wert $1$ und sonst den Wert $0$ hat.
+\begin{enumerate}
+\item Berechnen Sie $\widehat g(\omega)$ direkt aus dem Integral. Geben Sie auch den Wert bei $\omega=0$ an. \Punkte{3}
+\item Setzen Sie $h(x)=g(2(x-3))$. Bestimmen Sie $\widehat h(\omega)$ durch eine Variablensubstitution oder mit den Regeln für Skalierung und Verschiebung. Geben Sie auch $\widehat h(0)$ an. \Punkte{2}
+\end{enumerate}
+
+\section*{Aufgabe 4: Exponentialfunktion und Modulation}
+Sei $u(x)=e^{-2|x|}$.
+\begin{enumerate}
+\item Berechnen Sie $\widehat u(\omega)$, indem Sie das Integral bei $x=0$ aufteilen. Vereinfachen Sie das Ergebnis zu einem reellen Ausdruck. \Punkte{3}
+\item Bestimmen Sie die Fouriertransformierte von $v(x)=u(x)\cos(3x)$, ohne erneut zu integrieren. Begründen Sie die auftretenden Frequenzverschiebungen. \Punkte{2}
+\end{enumerate}
+\newpage
+\end{document}

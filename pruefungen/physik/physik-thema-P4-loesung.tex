@@ -1,0 +1,50 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{siunitx}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\sisetup{locale=DE,per-mode=symbol,exponent-product=\cdot}
+\setlist[enumerate]{itemsep=0.3em,topsep=0.3em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.45em}
+\newcommand{\punkte}[1]{\hfill\textbf{(#1 Punkte)}}
+\begin{document}
+\begin{center}
+{\Large\bfseries Lösungen -- Universität Basel -- Physik I}\par
+{\large Themeprüfung P4 -- Gravitation}\par
+\end{center}
+\section*{Lösungsanhang}
+Die Lösungswege zeigen jeweils einen möglichen Ansatz. Gleichwertige, korrekt begründete Wege verdienen dieselbe Punktzahl. Insgesamt sind 30 Punkte erreichbar.
+
+\subsection*{Aufgabe 1: Feld und Potential eines Asteroiden}\punkte{7}
+\begin{enumerate}[label=\alph*)]
+\item \textbf{(2 P.)} Das äussere Feld entspricht dem einer Punktmasse im Mittelpunkt: $\vec g=-GM\hat r/r^2$. Bei $r_1$ ist der Betrag $\qty{1.33e-2}{\meter\per\second\squared}$.
+\item \textbf{(3 P.)} Aus $g_r=-\mathrm{d}\Phi/\mathrm{d}r$ folgt $\Phi(r)=-\int_\infty^r g_r(s)\,\mathrm{d}s=-GM/r$. Damit sind $\Phi(r_1)=\qty{-2.67e4}{\joule\per\kilogram}$ und $\Phi(r_2)=\qty{-1.33e4}{\joule\per\kilogram}$.
+\item \textbf{(2 P.)} Die kinetische Energie ändert sich beim quasistatischen Transport nicht. Die äussere Arbeit ist daher $W_\mathrm{ext}=mGM(1/r_1-1/r_2)=\qty{1.60e6}{\joule}$. Die Gravitation zieht entgegen der Verschiebung: $W_\mathrm{grav}=-W_\mathrm{ext}<0$.
+\end{enumerate}
+
+\subsection*{Aufgabe 2: Homogene Kugel}\punkte{8}
+\begin{enumerate}[label=\alph*)]
+\item \textbf{(3 P.)} Kugelschalen ausserhalb von $r$ tragen nichts zum Feld bei. Für $r\le R$ ist die eingeschlossene Masse $M(r/R)^3$. Daher gilt $g_r=-GMr/R^3$ innen und $g_r=-GM/r^2$ aussen. Beide Ausdrücke liefern $-GM/R^2$ bei $r=R$; im Zentrum ist das Feld null.
+\item \textbf{(3 P.)} An der Oberfläche gilt $\Phi(R)=-GM/R$. Somit \[\Phi(r)=\Phi(R)+\int_R^r \frac{GM}{R^3}s\,\mathrm{d}s=-\frac{GM}{2R}\left(3-\frac{r^2}{R^2}\right).\]
+\item \textbf{(2 P.)} Die minimale Energiezufuhr pro Masse ist $\Phi(\infty)-\Phi(0)=3GM/(2R)$, weil dann die Endgeschwindigkeit im Unendlichen null ist. Ab der Oberfläche braucht man $GM/R$, also benötigt man vom Zentrum aus das Anderthalbfache.
+\end{enumerate}
+
+\newpage
+
+\subsection*{Aufgabe 3: Elliptische Planetenbahn}\punkte{8}
+\begin{enumerate}[label=\alph*)]
+\item \textbf{(2 P.)} Der Stern liegt in einem Brennpunkt: $r_\mathrm{p}=a(1-e)=\qty{9.00e10}{\meter}$ und $r_\mathrm{a}=a(1+e)=\qty{1.50e11}{\meter}$.
+\item \textbf{(2 P.)} Im Grenzfall vernachlässigbarer Planetenmasse gilt das dritte Keplersche Gesetz $T=2\pi\sqrt{a^3/(GM)}=\qty{2.61e7}{\second}\simeq\qty{302}{\day}$.
+\item \textbf{(4 P.)} Die Zentralkraft hat kein Drehmoment um den Stern. An beiden Bahnpunkten ist die Geschwindigkeit tangential, daher gilt $r_\mathrm{p}v_\mathrm{p}=r_\mathrm{a}v_\mathrm{a}$ und folglich $v_\mathrm{p}/v_\mathrm{a}=r_\mathrm{a}/r_\mathrm{p}=5/3$. Die spezifische Energie ist an beiden Punkten gleich: \[\frac{v_\mathrm{p}^2}{2}-\frac{GM}{r_\mathrm{p}}=\frac{v_\mathrm{a}^2}{2}-\frac{GM}{r_\mathrm{a}}.\] Einsetzen von $v_\mathrm{p}=(r_\mathrm{a}/r_\mathrm{p})v_\mathrm{a}$ ergibt $v_\mathrm{a}^2=2GM r_\mathrm{p}/[r_\mathrm{a}(r_\mathrm{a}+r_\mathrm{p})]$. Somit $v_\mathrm{a}=\qty{22.4}{\kilo\meter\per\second}$ und $v_\mathrm{p}=\qty{37.3}{\kilo\meter\per\second}$.
+\end{enumerate}
+
+\subsection*{Aufgabe 4: Gezeiten entlang der Erde--Mond-Achse}\punkte{7}
+\begin{enumerate}[label=\alph*)]
+\item \textbf{(3 P.)} Vom Mondfeld am Ort $x$ wird die Beschleunigung des Ursprungs abgezogen: \[a_\mathrm{rel}(x)=GM_\mathrm{M}\left[(d-x)^{-2}-d^{-2}\right].\] Auf der mondnahen Seite ist $a_\mathrm{rel}$ positiv, auf der mondfernen negativ. Beide Richtungen weisen vom Erdmittelpunkt weg.
+\item \textbf{(3 P.)} Mit $(1-x/d)^{-2}=1+2x/d+\mathcal O((x/d)^2)$ folgt $a_\mathrm{rel}\simeq 2GM_\mathrm{M}x/d^3$. Für beide Endpunkte ist der Betrag näherungsweise $\qty{1.10e-6}{\meter\per\second\squared}$.
+\item \textbf{(1 P.)} In dieser Näherung gilt $|a_\mathrm{rel}|\propto d^{-3}$. Der Betrag sinkt auf $1/8$ des ursprünglichen Wertes.
+\end{enumerate}
+\end{document}

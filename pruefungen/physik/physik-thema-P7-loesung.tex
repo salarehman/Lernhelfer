@@ -1,0 +1,53 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{siunitx}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\sisetup{locale=DE,per-mode=symbol,exponent-product=\cdot}
+\setlist[enumerate]{itemsep=0.3em,topsep=0.3em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.45em}
+\newcommand{\punkte}[1]{\hfill\textbf{(#1 Punkte)}}
+\begin{document}
+\begin{center}
+{\Large\bfseries Lösungen -- Universität Basel -- Physik I}\par
+{\large Themeprüfung P7 -- Elastizität fester Körper}\par
+\end{center}
+\section*{Lösungsanhang}
+Die Lösungswege zeigen jeweils einen möglichen Ansatz. Gleichwertige, korrekt begründete Wege verdienen dieselbe Punktzahl. Insgesamt sind 30 Punkte erreichbar.
+
+\subsection*{Aufgabe 1: Zugversuch an einem Stab}\punkte{7}
+\begin{enumerate}[label=\alph*)]
+\item \textbf{(2 P.)} Die Kraft wirkt senkrecht zur Querschnittsfläche. Die Normalspannung ist $\sigma=F/A_0=+\qty{200}{\mega\pascal}$ (Zug).
+\item \textbf{(3 P.)} Bei freier Querkontraktion gilt einachsig $\varepsilon=\sigma/E=\num{9.52e-4}$. Die Verlängerung ist $\Delta L=L_0\varepsilon=\qty{1.14}{\milli\meter}$.
+\item \textbf{(2 P.)} Die Normalspannung bleibt gleich, weil $F$ und $A_0$ gleich bleiben. Der Elastizitätsmodul ist nur ein Drittel so gross, daher ist die Verlängerung dreimal so gross: $\Delta L_\mathrm{Al}=\qty{3.43}{\milli\meter}$.
+\end{enumerate}
+
+\subsection*{Aufgabe 2: Einfache Scherung}\punkte{7}
+\begin{enumerate}[label=\alph*)]
+\item \textbf{(2 P.)} Die Kraft ist tangential zur Fläche $A=a^2$. Daher handelt es sich um Schubspannung mit Betrag $\tau=F/a^2=\qty{2.00}{\mega\pascal}$.
+\item \textbf{(3 P.)} Im linearen Bereich gilt $\tau=G\gamma$, also $\gamma=\num{7.69e-5}$. Mit $\gamma=\Delta x/a$ ist $\Delta x=\qty{3.08}{\micro\meter}$ in Richtung der Tangentialkraft.
+\item \textbf{(2 P.)} Die Spannung $F/A$ und damit die Scherdehnung bleiben gleich. Die Verschiebung ist das Produkt aus Scherdehnung und Flächenabstand und verdoppelt sich daher.
+\end{enumerate}
+
+\newpage
+
+\subsection*{Aufgabe 3: Allseitige Kompression}\punkte{8}
+\begin{enumerate}[label=\alph*)]
+\item \textbf{(3 P.)} Da ein Druckzuwachs das Volumen verkleinert, gilt $\Delta V/V_0=-\Delta p/K=\num{-2.50e-4}$. Mit $V_0=a^3=\qty{5.12e-4}{\meter\cubed}$ ergibt sich $\Delta V=\qty{-1.28e-7}{\meter\cubed}$.
+\item \textbf{(3 P.)} Isotropie und allseitig gleiche Belastung lassen keine Vorzugsrichtung zu. Die Volumendehnung ist in erster Ordnung die Summe der drei gleichen Kantendehnungen, also $\Delta a/a=\Delta V/(3V_0)$. Damit $\Delta a=\qty{-6.67}{\micro\meter}$.
+\item \textbf{(2 P.)} Der Druck wirkt senkrecht zur Fläche, somit ist die Schubspannung null. Die Normalspannung ändert sich um $-\Delta p=\qty{-35.0}{\mega\pascal}$ (Druck).
+\end{enumerate}
+
+\subsection*{Aufgabe 4: Zusammenhang der elastischen Konstanten}\punkte{8}
+\begin{enumerate}[label=\alph*)]
+\item \textbf{(2 P.)} Bei einachsigem Zug und unbelasteten Seitenflächen ist $\nu=-\varepsilon_\mathrm{quer}/\varepsilon_\mathrm{axial}$. Es gilt $G=E/[2(1+\nu)]=\qty{80.8}{\giga\pascal}$.
+\item \textbf{(4 P.)} Ein einachsiger Druckzuwachs $\Delta p$ erzeugt axial $-\Delta p/E$ und in den beiden Querrichtungen jeweils $+\nu\Delta p/E$. Durch Überlagerung der drei einachsigen Belastungen gilt für jede Hauptdehnung $\varepsilon_i=-(1-2\nu)\Delta p/E$. Dann folgt
+\[\frac{\Delta V}{V_0}=\sum_{i=1}^{3}\varepsilon_i=-\frac{3(1-2\nu)}{E}\Delta p=-\frac{\Delta p}{K},\qquad
+K=\frac{E}{3(1-2\nu)}.\]
+Für die Stahlprobe ergibt sich $K=\qty{175}{\giga\pascal}$.
+\item \textbf{(2 P.)} Der Nenner $3(1-2\nu)$ nähert sich von oben null; $K$ wächst unbegrenzt. Für feste $\Delta p$ geht $\Delta V/V_0=-\Delta p/K$ gegen null: Das Material nähert sich dem inkompressiblen Grenzfall.
+\end{enumerate}
+\end{document}

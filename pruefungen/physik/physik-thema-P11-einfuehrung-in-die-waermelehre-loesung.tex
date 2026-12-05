@@ -1,0 +1,55 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{siunitx}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\sisetup{locale=DE,per-mode=symbol,exponent-product=\cdot}
+\setlist[enumerate]{itemsep=0.3em,topsep=0.3em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.45em}
+\newcommand{\punkte}[1]{\hfill\textbf{(#1 Punkte)}}
+\begin{document}
+\begin{center}
+{\Large\bfseries Lösungen -- Universität Basel -- Physik I}\par
+{\large Thermodynamik und statistische Physik -- Themeprüfung P11}\par
+{\large Einführung in die Wärmelehre}\par
+\end{center}
+
+\section*{Lösungsanhang}
+Die Lösungswege zeigen jeweils einen möglichen Ansatz. Gleichwertige, korrekt begründete Wege verdienen dieselbe Punktzahl. Insgesamt sind \textbf{30 Punkte} erreichbar.
+
+\subsection*{Aufgabe 1: Temperatur und Gleichgewicht}
+\begin{enumerate}[label=\alph*)]
+\item Im thermischen Gleichgewicht gibt es zwischen den Körpern keinen Nettoenergieaustausch durch Wärme. Mikroskopischer Austausch ist dadurch nicht ausgeschlossen. \punkte{2}
+\item B und C befinden sich ebenfalls im thermischen Gleichgewicht. Nach dem nullten Hauptsatz ist diese Beziehung transitiv. Ein Thermometer kann dieselbe Temperatur für B und C anzeigen, weil es mit beiden bei derselben Anzeige im Gleichgewicht steht. \punkte{2}
+\item $\Delta T=\qty{15.0}{\kelvin}$, da Celsius- und Kelvinskala dieselbe Schrittweite haben. Wärme wird anfangs netto vom wärmeren zum kälteren Block übertragen. \punkte{2}
+\end{enumerate}
+
+\subsection*{Aufgabe 2: Kalibrierung eines Widerstandsthermometers}
+\begin{enumerate}[label=\alph*)]
+\item Der Achsenabschnitt beträgt $R_0=\qty{100.00}{\ohm}$. Die Steigung ist $s=\qty{38.50}{\ohm}/\qty{100.00}{\kelvin}=\qty{0.3850}{\ohm\per\kelvin}$. Ist $\vartheta_{\mathrm C}$ der Zahlenwert in Grad Celsius, lautet die Beziehung $R_{\mathrm{el}}=(100{,}00+0{,}3850\,\vartheta_{\mathrm C})\,\unit{\ohm}$. \punkte{3}
+\item $\vartheta_{\mathrm C}=(119{,}25-100{,}00)/0{,}3850=50{,}00$. Das sind \qty{50.00}{\degreeCelsius} bzw. \qty{323.15}{\kelvin}. \punkte{2}
+\item Der Sensor allein hat $\qty{129.00}{\ohm}-\qty{2.00}{\ohm}=\qty{127.00}{\ohm}$. Die korrigierte Temperatur beträgt $(127{,}00-100{,}00)/0{,}3850\approx70{,}13$ in Grad Celsius. Da die Steigung positiv ist, würde der zu grosse Gesamtwiderstand eine zu hohe Temperatur vortäuschen. \punkte{3}
+\end{enumerate}
+
+\subsection*{Aufgabe 3: Ideales Gas im starren Gefäss}
+\begin{enumerate}[label=\alph*)]
+\item Mit $T_1=\qty{293.15}{\kelvin}$ und $V=\qty{4.00e-3}{\meter\cubed}$ gilt $n=p_1V/(RT_1)=\qty{0.161}{\mole}$. Mit dem ungerundeten Wert ist $N=nN_{\mathrm A}\approx\num{9.69e22}$. \punkte{3}
+\item Bei festem $n$ und $V$ ist $p/T$ konstant. $T_2=T_1p_2/p_1=\qty{373.9}{\kelvin}\approx\qty{100.8}{\degreeCelsius}$. Die Drucksteigerung ist mit einer höheren absoluten Temperatur vereinbar. \punkte{3}
+\item Das Gasgesetz verknüpft absolute Temperatur und absoluten Druck. Celsius und Überdruck haben einen additiven Nullpunktversatz; ein Quotient bleibt unter einem solchen Versatz nicht gleich. \punkte{2}
+\end{enumerate}
+
+\subsection*{Aufgabe 4: Zwei verbundene Gasgefässe}
+\begin{enumerate}[label=\alph*)]
+\item Die Stoffmenge vor dem Öffnen ist $n=(p_1V_1+p_2V_2)/(RT)$. Danach ist sie $n=p_{\mathrm f}(V_1+V_2)/(RT)$. Bei gleichem $T$ ergibt sich
+\[
+p_{\mathrm f}=\frac{p_1V_1+p_2V_2}{V_1+V_2}=\qty{120}{\kilo\pascal}.
+\]
+Der Enddruck liegt näher beim Druck des grösseren Gefässes, da dieses stärker gewichtet wird. \punkte{3}
+\item Gefäss 1 verliert $\Delta n_1=(p_1-p_{\mathrm f})V_1/(RT)=\qty{0.0481}{\mole}$; netto fliesst diese Stoffmenge von 1 nach 2. \punkte{3}
+\item Bei gemeinsamem $p$ und $T$ ist $n/V$ in beiden Gefässen gleich. Deshalb ist der Anteil $V_1/(V_1+V_2)=1/3$. \punkte{2}
+\end{enumerate}
+
+\end{document}

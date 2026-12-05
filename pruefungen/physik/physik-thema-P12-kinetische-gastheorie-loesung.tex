@@ -1,0 +1,57 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{siunitx}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\sisetup{locale=DE,per-mode=symbol,exponent-product=\cdot}
+\setlist[enumerate]{itemsep=0.3em,topsep=0.3em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.45em}
+\newcommand{\punkte}[1]{\hfill\textbf{(#1 Punkte)}}
+\begin{document}
+\begin{center}
+{\Large\bfseries Lösungen -- Universität Basel -- Physik I}\par
+{\large Thermodynamik und statistische Physik -- Themeprüfung P12}\par
+{\large Kinetische Gastheorie}\par
+\end{center}
+
+\section*{Lösungsanhang}
+Die Lösungswege zeigen jeweils einen möglichen Ansatz. Gleichwertige, korrekt begründete Wege verdienen dieselbe Punktzahl. Insgesamt sind \textbf{30 Punkte} erreichbar.
+
+\subsection*{Aufgabe 1: Gasdruck und kinetische Temperatur}
+\begin{enumerate}[label=\alph*)]
+\item An einer zur $x$-Richtung senkrechten Wand überträgt das Teilchen den Normalimpuls $2m|v_x|$ pro Treffer. Im freien Flug beträgt der Zeitabstand zweier Treffer derselben Wand $2L/|v_x|$, also trägt das Teilchen im Mittel die Normalkraft $mv_x^2/L$ bei. Summation über $N$ Teilchen und Division durch die Wandfläche $L^2$ liefert $p=(N/L^3)m\langle v_x^2\rangle$. Isotropie bedeutet gleiche Mittelwerte der drei quadrierten Komponenten; daher $\langle v_x^2\rangle=\langle v^2\rangle/3$. \punkte{4}
+\item Durch Gleichsetzen folgt $\tfrac12 m\langle v^2\rangle=\tfrac32 k_{\mathrm B}T$: Die absolute Temperatur ist proportional zur mittleren kinetischen Translationsenergie. Numerisch $p=n_{\mathrm V}k_{\mathrm B}T=\qty{99.4}{\kilo\pascal}$ und $v_{\mathrm{rms}}=\sqrt{3k_{\mathrm B}T/m}=\qty{1.37e3}{\meter\per\second}$. \punkte{3}
+\end{enumerate}
+
+\subsection*{Aufgabe 2: Äquipartition im idealen Gas}
+\begin{enumerate}[label=\alph*)]
+\item Jeder aktive quadratische Energiebeitrag liefert $k_{\mathrm B}T/2$. Für das einatomige Gas zählen die drei Translationsterme: $\langle E\rangle=3k_{\mathrm B}T/2=\qty{6.21e-21}{\joule}$. Beim zweiatomigen Gas kommen zwei Rotationsenergieterme hinzu: $\langle E\rangle=5k_{\mathrm B}T/2\approx\qty{1.04e-20}{\joule}$. \punkte{3}
+\item Es gilt $\Delta U=(5/2)nR\Delta T=\qty{416}{\joule}$. Ja: Beide Gase haben drei Translationsterme, also $\langle E_{\mathrm{trans}}\rangle=3k_{\mathrm B}T/2$. Nur das zweiatomige Gas speichert bei dieser Temperatur zusätzlich Rotationsenergie. \punkte{3}
+\end{enumerate}
+
+\subsection*{Aufgabe 3: Maxwell--Boltzmann-Verteilung}
+\begin{enumerate}[label=\alph*)]
+\item Für $v>0$ gilt $\mathrm{d}(\ln f)/\mathrm{d}v=2/v-mv/(k_{\mathrm B}T)$. Die Ableitung wechselt von positiv zu negativ; $f$ verschwindet bei null und im Grenzfall $v\to\infty$. Daher $v_{\mathrm{mp}}=\sqrt{2k_{\mathrm B}T/m}=\qty{1.12e3}{\meter\per\second}$. \punkte{3}
+\item Am Maximum ist $mv_{\mathrm{mp}}^2/(2k_{\mathrm B}T)=1$. Somit ist das Verhältnis $2^2e^{-(4-1)}=4e^{-3}\approx0{,}199$. Für sehr schmale gleich breite Intervalle ist die Wahrscheinlichkeit näherungsweise Dichte mal Breite: Um $2v_{\mathrm{mp}}$ ist sie etwa ein Fünftel so gross wie um $v_{\mathrm{mp}}$. \punkte{3}
+\end{enumerate}
+
+\subsection*{Aufgabe 4: Mikroskopischer Transport}
+\begin{enumerate}[label=\alph*)]
+\item Die Stromdichte in $x$-Richtung ist
+\[
+j_x=-D\frac{\mathrm{d}n_{\mathrm V}}{\mathrm{d}x}=\qty{2.70e19}{\per\meter\squared\per\second}.
+\]
+Sie ist positiv, weil die Dichte mit $x$ abnimmt. Der Teilchenstrom ist $Aj_x=\qty{1.08e16}{\per\second}$ in positiver $x$-Richtung. \punkte{4}
+\item Wärmeleitung überträgt Energie aus wärmeren in kältere Bereiche. Bei innerer Reibung bzw. Viskosität wird gerichteter Impuls zwischen Schichten verschiedener mittlerer Strömungsgeschwindigkeit übertragen. \punkte{2}
+\end{enumerate}
+
+\subsection*{Aufgabe 5: Statistische Deutung der Entropie}
+\begin{enumerate}[label=\alph*)]
+\item Anfangs ist nur die Zuordnung mit allen Teilchen links zugänglich: $\Omega_1=1$. Danach hat jedes Teilchen zwei Möglichkeiten, also $\Omega_2=2^{12}=4096$. Damit $\Delta S=k_{\mathrm B}\ln(\Omega_2/\Omega_1)=12k_{\mathrm B}\ln2=\qty{1.15e-22}{\joule\per\kelvin}$. \punkte{3}
+\item Genau eine der $2^{12}$ Zuordnungen erfüllt die Bedingung; die Wahrscheinlichkeit ist $2^{-12}\approx\num{2.44e-4}$. Für makroskopisches $N$ nimmt $2^{-N}$ exponentiell ab: Eine solche Fluktuation ist nicht verboten, aber praktisch nicht zu beobachten. \punkte{2}
+\end{enumerate}
+
+\end{document}

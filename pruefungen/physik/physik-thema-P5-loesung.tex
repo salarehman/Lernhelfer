@@ -1,0 +1,50 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{siunitx}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\sisetup{locale=DE,per-mode=symbol,exponent-product=\cdot}
+\setlist[enumerate]{itemsep=0.3em,topsep=0.3em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.45em}
+\newcommand{\punkte}[1]{\hfill\textbf{(#1 Punkte)}}
+\begin{document}
+\begin{center}
+{\Large\bfseries Lösungen -- Universität Basel -- Physik I}\par
+{\large Themeprüfung P5 -- Beschleunigte Bezugssysteme und Trägheitskräfte}\par
+\end{center}
+\section*{Lösungsanhang}
+Die Lösungswege zeigen jeweils einen möglichen Ansatz. Gleichwertige, korrekt begründete Wege verdienen dieselbe Punktzahl. Insgesamt sind 30 Punkte erreichbar.
+
+\subsection*{Aufgabe 1: Pendel im beschleunigten Wagen}\punkte{8}
+\begin{enumerate}[label=\alph*)]
+\item \textbf{(3 P.)} Die Gewichtskraft $-mg\hat z$ ist real. Die reale Fadenspannkraft zeigt entlang des Fadens zum Aufhängepunkt. Im Wagen kommt $-ma_0\hat x$ nach links hinzu, wobei $\hat x$ nach rechts und $\hat z$ nach oben zeigt. Daher liegt die Masse links vom Lot durch den Aufhängepunkt.
+\item \textbf{(3 P.)} Mit $S$ als Fadenspannkraft und $\theta$ als Winkel zur Vertikalen gilt $S\sin\theta=ma_0$ und $S\cos\theta=mg$. Es folgt $\theta=\arctan(a_0/g)=\ang{13.7}$; $S=m\sqrt{g^2+a_0^2}=\qty{7.57}{\newton}$.
+\item \textbf{(2 P.)} Nach dem Schnitt gilt am Boden $\vec a=-g\hat z$ (Betrag $\qty{9.81}{\meter\per\second\squared}$, senkrecht abwärts). Im Wagen gilt $\vec a\,{}\prime=-a_0\hat x-g\hat z$ mit Betrag $\sqrt{a_0^2+g^2}=\qty{10.1}{\meter\per\second\squared}$, also schräg nach links unten ($\ang{13.7}$ zum Lot).
+\end{enumerate}
+
+\subsection*{Aufgabe 2: Waage im Aufzug}\punkte{7}
+\begin{enumerate}[label=\alph*)]
+\item \textbf{(2 P.)} Die Person ruht relativ zum Aufzug. Mit der Normalkraft $N$ nach oben und der Trägheitskraft $-ma_z$ lautet die vertikale Bilanz $0=N-mg-ma_z$. Damit ist $N=m(g+a_z)$.
+\item \textbf{(3 P.)} Die Messplatte zeigt den Betrag der Kontaktkraft an: beim Anfahren $\qty{742}{\newton}$, bei konstanter Geschwindigkeit $\qty{638}{\newton}$ und beim Bremsen $\qty{534}{\newton}$.
+\item \textbf{(2 P.)} Im freien Fall ist $a_z=-g$, also $N=0$. Das bedeutet nicht, dass die Gravitation verschwindet: Im Inertialsystem wirkt $m\vec g$ und verursacht gerade den freien Fall.
+\end{enumerate}
+
+\newpage
+
+\subsection*{Aufgabe 3: Messkörper auf einer Drehscheibe}\punkte{8}
+\begin{enumerate}[label=\alph*)]
+\item \textbf{(3 P.)} Die reale Fadenspannkraft zeigt nach innen, die Zentrifugalkraft nach aussen. Da der Körper relativ zur Scheibe ruht, gibt es keine Corioliskraft. Somit gilt $S=m\Omega^2r=\qty{1.60}{\newton}$.
+\item \textbf{(3 P.)} Die Geschwindigkeit bleibt beim Schnitt stetig: $\vec v=\vec\Omega\times\vec r$ ist tangential in Drehrichtung, mit Betrag $\Omega r=\qty{1.60}{\meter\per\second}$. Die horizontale Kraft ist sofort null; vertikal heben sich Normalkraft und Gewichtskraft auf. Deshalb gilt $\vec a=\vec 0$.
+\item \textbf{(2 P.)} Direkt beim Schnitt ist $\vec v\,{}\prime=\vec 0$ und somit auch die Corioliskraft null. Die nicht mehr kompensierte Zentrifugalkraft ergibt $\vec a\,{}\prime=\Omega^2r\hat e_r$ nach aussen, mit Betrag $\qty{3.20}{\meter\per\second\squared}$.
+\end{enumerate}
+
+\subsection*{Aufgabe 4: Radiale Führung auf einer Drehscheibe}\punkte{7}
+\begin{enumerate}[label=\alph*)]
+\item \textbf{(2 P.)} In Drehrichtung zeigt $\hat e_\varphi=\hat z\times\hat e_r$. Somit gilt $\vec F_\mathrm{C}=-2m\Omega u\hat e_\varphi$: Der Betrag ist $\qty{0.360}{\newton}$, die Richtung entgegen der Drehrichtung.
+\item \textbf{(3 P.)} Die Relativbewegung ist geradlinig mit konstanter Geschwindigkeit entlang der Nut, also $\vec a\,{}\prime=\vec 0$. Die Nutkraft zeigt in Drehrichtung und gleicht die Corioliskraft aus: $F_\mathrm{Nut}=\qty{0.360}{\newton}$. Der Antrieb gleicht die radial nach aussen gerichtete Zentrifugalkraft aus: $F_\mathrm{A}=m\Omega^2r=\qty{0.540}{\newton}$ nach innen.
+\item \textbf{(2 P.)} Die Corioliskraft wechselt mit der Relativgeschwindigkeit das Vorzeichen. Daher kehrt sich bei unverändertem Betrag die Nutkraft um. Die Zentrifugalkraft hängt nicht von der Relativgeschwindigkeit ab; die Antriebskraft bleibt unverändert.
+\end{enumerate}
+\end{document}

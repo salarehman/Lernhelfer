@@ -1,0 +1,74 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{siunitx}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\sisetup{locale=DE,per-mode=symbol,exponent-product=\cdot}
+\setlist[enumerate]{itemsep=0.3em,topsep=0.3em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.45em}
+\newcommand{\punkte}[1]{\hfill\textbf{(#1 Punkte)}}
+\begin{document}
+\begin{center}
+{\Large\bfseries Universität Basel -- Physik I}\par
+{\large Themeprüfung P6 -- Mechanik des starren Körpers}\par
+\vspace{0.5em}
+Bearbeitungszeit: \qty{60}{\minute}\qquad Erreichbare Punktzahl: \textbf{30}
+\end{center}
+\textbf{Name:} \rule{7cm}{0.4pt}\hfill\textbf{Matrikelnummer:} \rule{3cm}{0.4pt}
+
+\textbf{Hinweise:} Begründen Sie Ihre Ansätze; geben Sie bei Zahlenresultaten die Einheiten und bei Vektoren die Richtungen an. Rechnen Sie auf separaten Blättern.
+$g=\qty{9.81}{\meter\per\second\squared}$.
+\begin{center}
+\begin{tabular}{c l c c}
+\toprule
+Nr. & Aufgabe & Erreichbar & Erreicht\\
+\midrule
+1 & Antrieb einer Vollscheibe & 8 & \\
+2 & Trägheitsmomente und Achsenwahl & 7 & \\
+3 & Rollende Vollkugel & 7 & \\
+4 & Gleichgewicht eines Auslegers & 8 & \\
+\midrule
+ & Total & 30 & \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section*{Aufgabe 1: Antrieb einer Vollscheibe}\punkte{8}
+Eine homogene Vollscheibe mit Masse $M=\qty{4.00}{\kilogram}$ und Radius $R=\qty{0.300}{\meter}$ ist um ihre Symmetrieachse ortsfest und reibungsfrei gelagert. Sie ist zunächst in Ruhe. Ein Motor übt während $t=\qty{3.00}{\second}$ ein konstantes axiales Drehmoment vom Betrag $\qty{0.600}{\newton\meter}$ aus. Als positive Achsenrichtung gilt die Richtung des Motordrehmoments.
+\begin{enumerate}[label=\alph*)]
+\item Berechnen Sie das Trägheitsmoment und bestimmen Sie die Winkelbeschleunigung aus dem Drehimpulssatz. \textbf{(3 P.)}
+\item Bestimmen Sie die Winkelgeschwindigkeit und die axiale Drehimpulskomponente unmittelbar vor dem Abschalten des Motors. \textbf{(2 P.)}
+\item Berechnen Sie die Arbeit des Motors über den durchlaufenen Winkel und vergleichen Sie mit der Änderung der kinetischen Energie. \textbf{(3 P.)}
+\end{enumerate}
+
+\section*{Aufgabe 2: Trägheitsmomente und Achsenwahl}\punkte{7}
+Eine homogene dünne Scheibe, ein homogener dünner Stab und eine homogene Vollkugel haben je die Masse $M=\qty{3.60}{\kilogram}$. Die Scheibe und die Kugel haben je den Radius $R=\qty{0.250}{\meter}$, der Stab hat die Länge $L=2R$. Als Bezugsachsen dienen die Scheibennormale durch das Zentrum, eine Querachse durch die Stabmitte und ein Kugeldurchmesser.
+\begin{enumerate}[label=\alph*)]
+\item Geben Sie die drei Trägheitsmomente für diese Achsen als Formeln und Zahlenwerte an. \textbf{(3 P.)}
+\item Die Stabachse wird parallel an ein Stabende verschoben. Bestimmen Sie das neue Trägheitsmoment und den Faktor, um den sich das Trägheitsmoment ändert. \textbf{(2 P.)}
+\item Alle drei Körper erfahren dasselbe axiale Nettodrehmoment, jetzt mit der Stabachse am Ende. Welcher Körper hat den grössten, welcher den kleinsten Betrag der Winkelbeschleunigung? Begründen Sie. \textbf{(2 P.)}
+\end{enumerate}
+
+\newpage
+
+\section*{Aufgabe 3: Rollende Vollkugel}\punkte{7}
+Eine homogene Vollkugel der Masse $\qty{2.00}{\kilogram}$ und des Radius $\qty{0.100}{\meter}$ rollt aus der Ruhe eine feste, gerade Rampe ohne Gleiten oder Rollwiderstand hinab. Ihr Schwerpunkt sinkt dabei um $h=\qty{0.700}{\meter}$.
+\begin{enumerate}[label=\alph*)]
+\item Bestimmen Sie den Betrag der Schwerpunkt- und der Winkelgeschwindigkeit nach dieser Höhendifferenz aus der Energiebilanz. \textbf{(4 P.)}
+\item Wie gross sind die kinetische Energie der Schwerpunktsbewegung und die der Rotation um den Schwerpunkt? \textbf{(2 P.)}
+\item Warum verrichtet die Haftreibung hier keine Arbeit an der rollenden Kugel? \textbf{(1 P.)}
+\end{enumerate}
+
+\section*{Aufgabe 4: Gleichgewicht eines Auslegers}\punkte{8}
+Ein horizontaler, homogener Balken von Länge $\qty{3.00}{\meter}$ und Masse $\qty{18.0}{\kilogram}$ ist links an einer Wand gelenkig gelagert. Ein Seil zieht am rechten Ende unter $\ang{30.0}$ zur Horizontalen nach links oben. Eine ruhende Last von $\qty{12.0}{\kilogram}$ hängt in $\qty{2.50}{\meter}$ Abstand vom Gelenk. Das Gelenk überträgt kein Drehmoment.
+\begin{enumerate}[label=\alph*)]
+\item Stellen Sie die Drehmomentbilanz um das Gelenk auf und bestimmen Sie die Seilkraft. \textbf{(3 P.)}
+\item Berechnen Sie die horizontale und vertikale Komponente der Gelenkkraft auf den Balken. \textbf{(3 P.)}
+\item Die Last wird weiter zum rechten Balkenende geschoben. Erklären Sie bei unveränderter Seilgeometrie ohne Neuberechnung, wie sich die Seilkraft und die vertikale Gelenkkraft ändern. \textbf{(2 P.)}
+\end{enumerate}
+
+\clearpage
+\end{document}

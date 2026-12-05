@@ -1,0 +1,66 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{siunitx}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.45em}
+\setlist[enumerate]{leftmargin=*,itemsep=0.35em}
+\newcommand{\Punkte}[1]{\hfill\textcolor{gray}{(#1 Punkte)}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\begin{document}
+\begin{center}
+{\Large\bfseries Themeprüfung M1 -- Mathematisches Handwerkszeug}\\
+Universität Basel, Mathematik \textbullet{} Arbeitszeit: \qty{45}{\minute} \textbullet{} Total: 20 Punkte
+\end{center}
+\textbf{Name:} \rule{7cm}{0.4pt}\hfill\textbf{Matrikelnummer:} \rule{3cm}{0.4pt}
+\begin{center}
+\begin{tabular}{c*{5}{c}c}
+\toprule
+Aufgabe & 1 & 2 & 3 & 4 & 5 & $\Sigma$ \\
+\midrule
+Punkte & 4 & 4 & 4 & 4 & 4 & 20 \\
+\bottomrule
+\end{tabular}
+\end{center}
+Begründen Sie Ihre Antworten und geben Sie die wesentlichen Rechenschritte an.
+
+\section*{Aufgabe 1: Aussagenlogik}
+\begin{enumerate}[label=\alph*)]
+\item Erstellen Sie die Wahrheitstafel für $P\Rightarrow Q$ und $\neg P\lor Q$. Sind die beiden Aussagen logisch äquivalent? \Punkte{2}
+\item Negieren Sie die Aussage $\forall x\in\R\;\exists y\in\R:\ y^2=x$, ohne ein Negationszeichen vor einen Quantor zu setzen. Entscheiden Sie mit Begründung, welche der beiden Aussagen wahr ist. \Punkte{2}
+\end{enumerate}
+
+\section*{Aufgabe 2: Beweis durch Kontraposition}
+\begin{enumerate}[label=\alph*)]
+\item Beweisen Sie durch Kontraposition: Ist $n^2$ durch $3$ teilbar, so ist auch $n$ durch $3$ teilbar ($n\in\mathbb Z$). \Punkte{3}
+\item Formulieren und beweisen Sie die Umkehrung dieser Aussage. \Punkte{1}
+\end{enumerate}
+
+\section*{Aufgabe 3: Vollständige Induktion}
+Für $n\in\{1,2,3,\ldots\}$ soll gelten:
+$\displaystyle\sum_{k=1}^{n}k2^k=(n-1)2^{n+1}+2$.
+\begin{enumerate}[label=\alph*)]
+\item Zeigen Sie den Induktionsanfang. \Punkte{1}
+\item Führen Sie den Induktionsschritt aus. \Punkte{3}
+\end{enumerate}
+
+\section*{Aufgabe 4: Kombinatorik}
+Aus sechs Personen in Gruppe A und fünf Personen in Gruppe B wird ein vierköpfiges Team ohne Funktionsverteilung gebildet.
+\begin{enumerate}[label=\alph*)]
+\item Wie viele Teams bestehen aus genau zwei Personen jeder Gruppe? \Punkte{2}
+\item Wie viele Teams enthalten mindestens eine Person aus jeder Gruppe? \Punkte{2}
+\end{enumerate}
+
+\section*{Aufgabe 5: Binomischer Lehrsatz}
+\begin{enumerate}[label=\alph*)]
+\item Bestimmen Sie den Koeffizienten von $x^3$ in $(2-x)^6$. \Punkte{2}
+\item Bestimmen Sie den von $x$ unabhängigen Term in $(x^2-2/x)^6$ für $x\ne0$, ohne den gesamten Ausdruck auszumultiplizieren. \Punkte{2}
+\end{enumerate}
+\newpage
+\end{document}

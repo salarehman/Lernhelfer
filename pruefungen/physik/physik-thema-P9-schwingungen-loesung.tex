@@ -1,0 +1,51 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{siunitx}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\sisetup{locale=DE,per-mode=symbol,exponent-product=\cdot}
+\setlist[enumerate]{itemsep=0.3em,topsep=0.3em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.45em}
+\newcommand{\punkte}[1]{\hfill\textbf{(#1 Punkte)}}
+\begin{document}
+\begin{center}
+{\Large\bfseries Lösungen -- Universität Basel -- Physik I}\par
+{\large Mechanik und Wärmelehre -- Themeprüfung P9}\par
+{\large Schwingungen}\par
+\end{center}
+
+\section*{Lösungsanhang}
+Die Lösungswege zeigen jeweils einen möglichen Ansatz. Gleichwertige, korrekt begründete Wege verdienen dieselbe Punktzahl. Insgesamt sind \textbf{30 Punkte} erreichbar.
+
+\subsection*{Aufgabe 1: Freie gedämpfte Schwingung}
+\begin{enumerate}[label=\alph*)]
+\item Newton liefert $m\ddot x+b\dot x+Kx=0$. In der normierten Gleichung ist der Koeffizient vor $\dot x$ gleich $2\beta=b/m$, also $\beta=\qty{2.00}{\per\second}$; $\omega_0=\sqrt{K/m}=\qty{6.00}{\radian\per\second}$. Weil $\beta<\omega_0$, ist die Bewegung unterdämpft. \punkte{3}
+\item Die charakteristischen Exponenten sind $-\beta\pm i\omega_{\mathrm d}$ mit $\omega_{\mathrm d}=\sqrt{\omega_0^2-\beta^2}=\qty{5.66}{\radian\per\second}$ und $T_{\mathrm d}=2\pi/\omega_{\mathrm d}=\qty{1.11}{\second}$. Nach einer Periode wiederholt sich der trigonometrische Faktor; daher $x(T_{\mathrm d})=x(0)e^{-\beta T_{\mathrm d}}=\qty{4.34}{\milli\meter}$. \punkte{3}
+\item $\dot E=\dot x(m\ddot x+Kx)=-b\dot x^2\leq0$. Die Schwingungsenergie nimmt durch die Dämpfung ab; an einem Umkehrpunkt ist die momentane Dissipationsleistung null. \punkte{2}
+\end{enumerate}
+
+\subsection*{Aufgabe 2: Periodisch getriebener Oszillator}
+\begin{enumerate}[label=\alph*)]
+\item Nach dem Abklingen der freien Bewegung schwingt das System mit der Frequenz des Antriebs. Mit $x=\operatorname{Re}(X e^{i\omega t})$ folgt $(K-m\omega^2+ib\omega)X=F_0$. Der Betrag ist $A=F_0/\sqrt{(K-m\omega^2)^2+(b\omega)^2}$. \punkte{3}
+\item Die beiden Anteile der dynamischen Steifigkeit sind $K-m\omega^2=\qty{5.50}{\newton\per\meter}$ und $b\omega=\qty{10.0}{\newton\per\meter}$. Also $A=\qty{8.76}{\centi\meter}$ und $\delta=\arctan(10{,}0/5{,}50)=\qty{1.07}{\radian}$ (hier liegen beide Anteile im ersten Quadranten). \punkte{3}
+\item Bei festem $F_0$ minimiert man $(K-m\omega^2)^2+b^2\omega^2$. Als Funktion von $\omega^2$ ist das eine konvexe Parabel, deren Minimum bei $\omega^2=K/m-b^2/(2m^2)=\omega_0^2-2\beta^2>0$ liegt. Das Amplitudenmaximum liegt also bei $\omega=\qty{5.29}{\radian\per\second}$. \punkte{2}
+\end{enumerate}
+
+\subsection*{Aufgabe 3: Gekoppelte Oszillatoren}
+\begin{enumerate}[label=\alph*)]
+\item Die Längenänderung der Kopplungsfeder ist $x_2-x_1$. Somit gilt $m\ddot x_1=-K_0x_1+K_{\mathrm c}(x_2-x_1)$ und $m\ddot x_2=-K_0x_2-K_{\mathrm c}(x_2-x_1)$. \punkte{2}
+\item Gleichphasig ($x_1=x_2$) ändert die Kopplungsfeder ihre Länge nicht: $\omega_+=\sqrt{K_0/m}=\qty{4.00}{\radian\per\second}$. Gegenphasig ($x_1=-x_2$) steuert sie pro Masse die Rückstellkraft einer Feder mit Konstante $2K_{\mathrm c}$ bei: $\omega_-=\sqrt{(K_0+2K_{\mathrm c})/m}=\qty{6.00}{\radian\per\second}$. \punkte{3}
+\item Wegen $(a,0)=\tfrac a2(1,1)+\tfrac a2(1,-1)$ und der Anfangsruhe erhält man $x_1=\tfrac a2(\cos\omega_+t+\cos\omega_-t)$ und $x_2=\tfrac a2(\cos\omega_+t-\cos\omega_-t)$. \punkte{2}
+\end{enumerate}
+
+\subsection*{Aufgabe 4: Überlagerung und Spektralanalyse}
+\begin{enumerate}[label=\alph*)]
+\item Die Summenformel liefert $x(t)=2A\cos[(\omega_2-\omega_1)t/2]\cos[(\omega_2+\omega_1)t/2]$. Die Trägerfrequenz beträgt $f_{\mathrm T}=(\omega_1+\omega_2)/(4\pi)=\qty{3.98}{\hertz}$; die maximale Amplitude ist $2A$. \punkte{3}
+\item Die Betragseinhüllende ist $2A|\cos[(\omega_2-\omega_1)t/2]|$. Wegen des Betrags wiederholen sich ihre Maxima nach $2\pi/|\omega_2-\omega_1|$. Also $f_{\mathrm S}=|\omega_2-\omega_1|/(2\pi)=\qty{0.318}{\hertz}$. \punkte{2}
+\item Es gibt genau zwei Linien bei \qtylist{24;26}{\radian\per\second}. Beim Produkt mit der Einhüllenden wird die Trägerfrequenz zu diesen beiden Seitenlinien verschoben; bei \qty{25}{\radian\per\second} gibt es keine eigene Linie. \punkte{2}
+\end{enumerate}
+
+\end{document}

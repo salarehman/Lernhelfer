@@ -1,0 +1,62 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{siunitx}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.45em}
+\setlist[enumerate]{leftmargin=*,itemsep=0.35em}
+\newcommand{\Punkte}[1]{\hfill\textcolor{gray}{(#1 Punkte)}}
+\newcommand{\R}{\mathbb{R}}
+\begin{document}
+\begin{center}
+{\Large\bfseries Themeprüfung M5 -- Integration}\\
+Universität Basel, Mathematik \enspace\textbullet\enspace Arbeitszeit: \qty{45}{\minute} \enspace\textbullet\enspace Total: 20 Punkte
+\end{center}
+\textbf{Name:} \rule{7cm}{0.4pt}\hfill\textbf{Matrikelnummer:} \rule{3cm}{0.4pt}
+\begin{center}
+\begin{tabular}{c*{5}{c}c}
+\toprule Aufgabe & 1 & 2 & 3 & 4 & 5 & $\Sigma$ \\
+\midrule Punkte & 4 & 4 & 4 & 4 & 4 & 20 \\
+\bottomrule
+\end{tabular}
+\end{center}
+Begründen Sie Ihre Antworten.
+
+\section*{Aufgabe 1: Riemann-Integral}
+Sei $f(x)=x^2$ auf $[0,1]$ und $Z_n=\{k/n:k=0,\ldots,n\}$. Die Formel $\sum_{k=1}^n k^2=n(n+1)(2n+1)/6$ darf verwendet werden.
+\begin{enumerate}[label=\alph*)]
+\item Bestimmen Sie die Untersumme und die Obersumme zu $Z_n$. \Punkte{2}
+\item Folgern Sie aus den Grenzwerten der Summen, dass $f$ Riemann-integrierbar ist, und geben Sie den Integralwert an. Verwenden Sie keine Stammfunktion. \Punkte{2}
+\end{enumerate}
+
+\section*{Aufgabe 2: Hauptsatz der Differential- und Integralrechnung}
+Für $x\in\R$ sei $F(x)=\int_0^{x^2}\sqrt{1+t}\,\mathrm{d}t$.
+\begin{enumerate}[label=\alph*)]
+\item Bestimmen Sie $F'(x)$ mit dem Hauptsatz, ohne das Integral auszuwerten. \Punkte{2}
+\item Bestimmen Sie $F(2)$ mithilfe einer Stammfunktion. \Punkte{2}
+\end{enumerate}
+
+\section*{Aufgabe 3: Integrationsregeln}
+\begin{enumerate}[label=\alph*)]
+\item Berechnen Sie $\int_0^1 x(1+x^2)^{-2}\,\mathrm{d}x$ durch Substitution. \Punkte{2}
+\item Berechnen Sie $\int_0^1 xe^{2x}\,\mathrm{d}x$ durch partielle Integration. \Punkte{2}
+\end{enumerate}
+
+\section*{Aufgabe 4: Uneigentliche Integrale}
+\begin{enumerate}[label=\alph*)]
+\item Untersuchen Sie $\int_1^\infty \frac{1}{x(x+1)}\,\mathrm{d}x$ auf Konvergenz. Berechnen Sie gegebenenfalls seinen Wert. \Punkte{2}
+\item Für welche $p\in\R$ konvergiert $\int_0^1 x^{-p}\,\mathrm{d}x$? Behandeln Sie auch den Grenzfall $p=1$. \Punkte{2}
+\end{enumerate}
+
+\section*{Aufgabe 5: Taylorentwicklung und Integration}
+Sei $I=\int_0^{1/2} e^{-x^2}\,\mathrm{d}x$.
+\begin{enumerate}[label=\alph*)]
+\item Entwickeln Sie $e^{-u}$ bis zum Taylorpolynom zweiter Ordnung um $u=0$. Setzen Sie $u=x^2$ und integrieren Sie das Polynom, um einen Näherungswert $A$ für $I$ zu erhalten. Geben Sie $A$ als Bruch an. \Punkte{2}
+\item Schätzen Sie $|I-A|$ mit dem Lagrange-Restglied dieser Taylorentwicklung nach oben ab. Integrieren Sie dazu die punktweise Abschätzung. \Punkte{2}
+\end{enumerate}
+\newpage
+\end{document}

@@ -1,0 +1,69 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[ngerman]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage{siunitx}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\sisetup{locale=DE,per-mode=symbol,exponent-product=\cdot}
+\setlist[enumerate]{itemsep=0.3em,topsep=0.3em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.45em}
+\newcommand{\punkte}[1]{\hfill\textbf{(#1 Punkte)}}
+\begin{document}
+\begin{center}
+{\Large\bfseries Lösungen -- Themeprüfung P3}\par
+{\large Mechanik eines Systems von Massenpunkten}
+\end{center}
+Die Punkte stehen bei den Teilaufgaben. Gleichwertige Begründungen und Rechenwege zählen ebenfalls.
+
+\textbf{Aufgabe 1. Schwerpunkt und innere Kräfte}
+\begin{enumerate}[label=\alph*)]
+\item Für $M=\sum_i m_i=\qty{1.00}{\kilo\gram}$ sind die Schwerpunktkoordinaten die massengewichteten Mittelwerte:
+\[
+ x_S=\frac{\sum_i m_i x_i}{M}=\qty{0.28}{\metre},\qquad
+ y_S=\frac{\sum_i m_i y_i}{M}=\qty{0.40}{\metre}.
+\]
+\punkte{3}
+\item Innere Kräfte treten paarweise auf verschiedenen Gleitern mit entgegengesetztem Vorzeichen auf. Bei der Summe über alle Gleiter fallen sie weg; ohne äussere Kraft bleibt der Schwerpunkt in Ruhe, obwohl sich die Gleiter bewegen können. \punkte{2}
+\item $x_S$ bliebe \qty{0.28}{\metre}, aber nun wäre $y_S=m_3y_3/M=\qty{0.20}{\metre}$. Dies widerspricht der unveränderten Schwerpunktlage; der angegebene Zustand ist nicht möglich. \punkte{2}
+\end{enumerate}
+
+\textbf{Aufgabe 2. Schwerpunktsatz und Impulserhaltung}
+\begin{enumerate}[label=\alph*)]
+\item $P_0=m_1v_1+m_2v_2=\qty{0.30}{\kilo\gram\metre\per\second}-\qty{0.10}{\kilo\gram\metre\per\second}=\qty{+0.20}{\kilo\gram\metre\per\second}$. \punkte{2}
+\item Die äussere Kraft verursacht den Kraftstoss $J=F_\mathrm{ext}\Delta t=\qty{+0.60}{\newton\second}$. Nur dieser ändert den Gesamtimpuls: $P=P_0+J=\qty{+0.80}{\kilo\gram\metre\per\second}$. Daraus folgt $v_S=P/(m_1+m_2)=\qty{+0.80}{\metre\per\second}$. \punkte{3}
+\item Nach dem Abschalten bleibt der Gesamtimpuls erhalten. Der Schwerpunkt bewegt sich mit unveränderter Geschwindigkeit weiter. Die Stosskräfte zwischen den Wagen sind innere Kräfte. Sie ändern die Einzelimpulse, nicht aber deren Summe. \punkte{2}
+\end{enumerate}
+
+\textbf{Aufgabe 3. Zwei Stossversuche}
+\begin{enumerate}[label=\alph*)]
+\item Für den vollständig inelastischen Stoss gilt $m_1v_1=(m_1+m_2)v'$, da kein äusserer Kraftstoss in Schienenrichtung wirkt. Damit $v'=\qty{+0.600}{\metre\per\second}$. \punkte{2}
+\item Vorher ist $K_i=m_1v_1^2/2=\qty{0.450}{\joule}$, nachher $K_f=(m_1+m_2)v'^2/2=\qty{0.180}{\joule}$. Die kinetische Energie nimmt um $K_i-K_f=\qty{0.270}{\joule}$ ab. \punkte{2}
+\item Die Schwerpunktgeschwindigkeit ist wie im ersten Versuch $v_S=\qty{+0.600}{\metre\per\second}$. Im Schwerpunktsystem sind die Impulse entgegengesetzt und gleich gross im Betrag. Bei der elastischen Kollision bleibt dieser Betrag erhalten, weil $K_S=p_S^2(1/m_1+1/m_2)/2$ mit $p_S$ als gemeinsamem Impulsbetrag gilt. Die Vorzeichen kehren sich um: Mit unveränderten Geschwindigkeiten würden die Wagen weiterhin aufeinander zulaufen statt sich zu trennen. Im Laborsystem ergibt die Umkehr $v_j'=2v_S-v_j$, also
+\[
+ v_1'=\qty{-0.300}{\metre\per\second},\qquad
+ v_2'=\qty{+1.20}{\metre\per\second}.
+\]
+Wagen 1 prallt zurück, Wagen 2 fährt vorwärts. \punkte{4}
+\end{enumerate}
+
+\textbf{Aufgabe 4. Rakete im freien Weltraum}
+\begin{enumerate}[label=\alph*)]
+\item Im ursprünglichen Inertialsystem trägt die Rakete vor dem Ausstoss den Impuls $mv$. Unmittelbar danach hat sie die Masse $m+\mathrm{d}m$ und Geschwindigkeit $v+\mathrm{d}v$; das ausgestossene Gas hat Masse $-\mathrm{d}m$ und Geschwindigkeit $v+\mathrm{d}v-u$. Impulserhaltung liefert
+\[
+ mv=(m+\mathrm{d}m)(v+\mathrm{d}v)+(-\mathrm{d}m)(v+\mathrm{d}v-u)
+    =mv+m\,\mathrm{d}v+u\,\mathrm{d}m .
+\]
+Somit $m\,\mathrm{d}v=-u\,\mathrm{d}m>0$. \punkte{3}
+\item Mit dem positiven Massenstrom $q=-\mathrm{d}m/\mathrm{d}t$ ist die Brenndauer $t_B=(m_0-m_f)/q=\qty{10.0}{\second}$. Aus $v(0)=0$ und $\mathrm{d}v=-u\,\mathrm{d}m/m$ folgt
+\[
+ v_f=-u\int_{m_0}^{m_f}\frac{\mathrm{d}m}{m}
+     =u\ln\!\left(\frac{m_0}{m_f}\right)\approx\qty{91.2}{\metre\per\second}.
+\]
+\punkte{3}
+\item $a=u q/m$, also $a_0\approx\qty{8.33}{\metre\per\second\squared}$ und $a_f=\qty{10.0}{\metre\per\second\squared}$ kurz vor dem Ende. Der Schub $u q$ bleibt konstant, aber die beschleunigte Masse nimmt ab. \punkte{2}
+\end{enumerate}
+\end{document}

@@ -1,0 +1,66 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{siunitx}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.45em}
+\setlist[enumerate]{leftmargin=*,itemsep=0.35em}
+\newcommand{\Punkte}[1]{\hfill\textcolor{gray}{(#1 Punkte)}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\begin{document}
+\begin{center}
+{\Large\bfseries Themeprüfung M3 -- Komplexe Zahlen und Polynome}\\
+Universität Basel, Mathematik \textbullet{} Arbeitszeit: \qty{45}{\minute} \textbullet{} Total: 20 Punkte
+\end{center}
+\textbf{Name:} \rule{7cm}{0.4pt}\hfill\textbf{Matrikelnummer:} \rule{3cm}{0.4pt}
+\begin{center}
+\begin{tabular}{c*{5}{c}c}
+\toprule
+Aufgabe & 1 & 2 & 3 & 4 & 5 & $\Sigma$ \\
+\midrule
+Punkte & 4 & 4 & 4 & 4 & 4 & 20 \\
+\bottomrule
+\end{tabular}
+\end{center}
+Begründen Sie Ihre Antworten und geben Sie die wesentlichen Rechenschritte an.
+
+\section*{Aufgabe 1: Kartesische Form, Konjugation und Betrag}
+Es sei $z=(3+i)/(1-2i)$.
+\begin{enumerate}[label=\alph*)]
+\item Schreiben Sie $z$ in der Form $a+bi$ mit $a,b\in\R$. \Punkte{2}
+\item Bestimmen Sie $\overline z$ und $|z|$. \Punkte{2}
+\end{enumerate}
+
+\section*{Aufgabe 2: Polarform und Potenzen}
+\begin{enumerate}[label=\alph*)]
+\item Geben Sie $1+i$ in der Polarform $re^{i\varphi}$ mit $r>0$ und $0\le\varphi<2\pi$ an. \Punkte{2}
+\item Berechnen Sie damit $(1+i)^{10}$ und geben Sie das Resultat in kartesischer Form an. \Punkte{2}
+\end{enumerate}
+
+\section*{Aufgabe 3: Komplexe Wurzeln}
+\begin{enumerate}[label=\alph*)]
+\item Lösen Sie $z^3=-8$ in $\C$. Geben Sie die Lösungen in Polarform mit Argumenten in $[0,2\pi)$ an und begründen Sie die Vollständigkeit. \Punkte{2}
+\item Schreiben Sie alle Lösungen in kartesischer Form. \Punkte{2}
+\end{enumerate}
+
+\section*{Aufgabe 4: Polynomdivision und Rest}
+Es sei $p(x)=x^3-2x^2+3x-4$.
+\begin{enumerate}[label=\alph*)]
+\item Dividieren Sie $p(x)$ durch $x-2$. Geben Sie Quotient und Rest an. \Punkte{2}
+\item Bestimmen Sie die Konstante $c\in\R$, für die $p(x)+c$ durch $x-2$ teilbar ist. Begründen Sie die Eindeutigkeit. \Punkte{2}
+\end{enumerate}
+
+\section*{Aufgabe 5: Faktorisierung und Vielfachheiten}
+Es sei $q(x)=x^5-3x^4+4x^3-4x+4$. Die Zahl $1+i$ ist eine Nullstelle mindestens der Vielfachheit zwei.
+\begin{enumerate}[label=\alph*)]
+\item Zerlegen Sie $q$ über $\R$ in normierte irreduzible Faktoren. Begründen Sie, wie Sie die gegebene Nullstelle nutzen. \Punkte{2}
+\item Zerlegen Sie $q$ über $\C$ in Linearfaktoren und geben Sie alle Nullstellen mit ihren genauen Vielfachheiten an. \Punkte{2}
+\end{enumerate}
+\newpage
+\end{document}

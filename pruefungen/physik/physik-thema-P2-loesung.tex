@@ -1,0 +1,61 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[ngerman]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage{siunitx}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\sisetup{locale=DE,per-mode=symbol,exponent-product=\cdot}
+\setlist[enumerate]{itemsep=0.3em,topsep=0.3em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.45em}
+\newcommand{\punkte}[1]{\hfill\textbf{(#1 Punkte)}}
+\begin{document}
+\begin{center}
+{\Large\bfseries Lösungen -- Themeprüfung P2}\par
+{\large Mechanik des Massenpunktes}
+\end{center}
+Die Punkte stehen bei den Teilaufgaben. Gleichwertige Begründungen und Rechenwege zählen ebenfalls.
+
+\textbf{Aufgabe 1. Waagrechter Wurf}
+\begin{enumerate}[label=\alph*)]
+\item Nur die vertikale Geschwindigkeit ändert sich, da $a_x=0$ und $a_y=-g$ gelten. Mit Start im Ursprung und $v_y(0)=0$ folgt $x(t)=v_0t$, $y(t)=-gt^2/2$. \punkte{2}
+\item Am Boden ist $y=-h$. Die positive Lösung ist $t_F=\sqrt{2h/g}\approx\qty{0.505}{\second}$. Die Wurfweite ist $x(t_F)=v_0t_F\approx\qty{1.21}{\metre}$. \punkte{2}
+\item $v_x=v_0=\qty{2.40}{\metre\per\second}$, $v_y=-gt_F\approx\qty{-4.95}{\metre\per\second}$. Der Betrag ist $\sqrt{v_x^2+v_y^2}\approx\qty{5.50}{\metre\per\second}$. \punkte{2}
+\end{enumerate}
+
+\textbf{Aufgabe 2. Zug auf einer Rampe}
+\begin{enumerate}[label=\alph*)]
+\item Gewichtskraft senkrecht nach unten, Normalkraft senkrecht von der Rampe weg, Zugkraft parallel zur Rampe bergauf, Gleitreibung parallel zur Rampe bergab (entgegen der momentanen Bewegung). \punkte{2}
+\item Senkrecht zur Rampe ist die Beschleunigung null, daher $N=mg\cos\theta\approx\qty{17.0}{\newton}$ für $\theta=\qty{30}{\degree}$. Parallel zur Rampe wirkt die Reibung $\mu N\approx\qty{3.40}{\newton}$ bergab, ebenso die Hangkomponente der Gewichtskraft. Somit
+\[
+ a_{\parallel}=\frac{F_Z-mg\sin\theta-\mu N}{m}
+ \approx\qty{+1.40}{\metre\per\second\squared}.
+\]
+\punkte{3}
+\item Der Klotz übt eine gleich grosse, entgegengesetzte Kraft auf das Seil aus. Sie greift nicht am Klotz an. \punkte{1}
+\end{enumerate}
+
+\textbf{Aufgabe 3. Arbeit, Energie und Leistung}
+\begin{enumerate}[label=\alph*)]
+\item $W_Z=\int_0^{x_1}(F_0+kx)\,\mathrm{d}x=F_0x_1+kx_1^2/2=\qty{10.0}{\joule}$. Die Reibung wirkt entgegen dem Weg: $W_R=-F_Rx_1=\qty{-2.00}{\joule}$. \punkte{2}
+\item Aus $m(v_1^2-v_0^2)/2=W_Z+W_R$ ergibt sich $v_1=\sqrt{v_0^2+2(W_Z+W_R)/m}=\qty{3.00}{\metre\per\second}$. \punkte{2}
+\item Die momentane Antriebsleistung ist das Skalarprodukt aus Antriebskraft und Geschwindigkeit: $P_Z=(F_0+kx_1)v_1=\qty{24.0}{\watt}$. \punkte{2}
+\end{enumerate}
+
+\textbf{Aufgabe 4. Konservative Kraft und Potential}
+\begin{enumerate}[label=\alph*)]
+\item $U(x,y)=kx^2/2+ky^2$ erfüllt $U(0,0)=0$. Es gilt $\partial U/\partial x=kx$ und $\partial U/\partial y=2ky$, also $\vec F=-\nabla U$ in der gesamten Ebene. Die Arbeit ist deswegen wegunabhängig. \punkte{3}
+\item $U(B)=k(x_B^2/2+y_B^2)=\qty{1.50}{\joule}$. Die Kraftarbeit ist $W_{0\to B}=U(0,0)-U(B)=\qty{-1.50}{\joule}$. \punkte{2}
+\item Die potentielle Energie hat am Anfang und Ende denselben Wert. Die beiden Arbeiten heben sich auf; insgesamt $W=\qty{0}{\joule}$. \punkte{1}
+\end{enumerate}
+
+\textbf{Aufgabe 5. Drehmoment und Drehimpuls}
+\begin{enumerate}[label=\alph*)]
+\item $\vec L=\vec r\times m\vec v=m(xv_y-yv_x)\vec e_z=\qty{0.550}{\kilo\gram\metre\squared\per\second}\,\vec e_z$. Der Drehimpuls zeigt in positive $z$-Richtung. \punkte{2}
+\item $\vec M=\vec r\times\vec F=(xF_y-yF_x)\vec e_z=\qty{0.700}{\newton\metre}\,\vec e_z$. Nach dem Drehimpulssatz gilt $\mathrm{d}\vec L/\mathrm{d}t=\vec M$ bezüglich des festen Ursprungs; momentan wächst $L_z$ mit dieser Rate. \punkte{2}
+\item Das Kreuzprodukt verschwindet, wenn $\vec F$ parallel oder antiparallel zu $\vec r$ steht. Ist das Drehmoment über das ganze Intervall null, bleibt der Drehimpulsvektor konstant. \punkte{2}
+\end{enumerate}
+\end{document}

@@ -1,0 +1,54 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{siunitx}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\sisetup{locale=DE,per-mode=symbol,exponent-product=\cdot}
+\setlist[enumerate]{itemsep=0.3em,topsep=0.3em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.45em}
+\newcommand{\punkte}[1]{\hfill\textbf{(#1 Punkte)}}
+\begin{document}
+\begin{center}
+{\Large\bfseries Lösungen -- Universität Basel -- Physik I}\par
+{\large Mechanik und Wärmelehre -- Themeprüfung P8}\par
+{\large Mechanische Eigenschaften von Flüssigkeiten}\par
+\end{center}
+
+\section*{Lösungsanhang}
+Die Lösungswege zeigen jeweils einen möglichen Ansatz. Gleichwertige, korrekt begründete Wege verdienen dieselbe Punktzahl. Insgesamt sind \textbf{30 Punkte} erreichbar.
+
+\subsection*{Aufgabe 1: Hydrostatik am Tank}
+\begin{enumerate}[label=\alph*)]
+\item Für eine horizontale Schicht der Fläche $A$ zwischen den Tiefen $h$ und $h+\mathrm{d}h$ gilt $[p(h+\mathrm{d}h)-p(h)]A=\rho gA\,\mathrm{d}h$: Die grössere Druckkraft unten trägt das Gewicht der Schicht. Integration mit $p(0)=p_0$ liefert $p(h)-p_0=\rho gh$. \punkte{2}
+\item $p(\qty{0.65}{\meter})-p_0=\rho g h=\qty{6376.5}{\pascal}\approx\qty{6.38}{\kilo\pascal}$. \punkte{2}
+\item Der Luftdruck fällt beim Bilden der Druckdifferenz weg. Für einen Querstreifen ist $\mathrm{d}F=\rho ghb\,\mathrm{d}h$. Daher ist
+\[
+F=\rho gb\int_{\qty{0.20}{\meter}}^{\qty{0.50}{\meter}}h\,\mathrm{d}h=\qty{412}{\newton}.
+\]
+Die Kraft wirkt senkrecht zur Klappe nach aussen. Wegen des linearen Druckprofils entspricht das Resultat dem Nettodruck auf halber Klappenhöhe mal Fläche. \punkte{4}
+\end{enumerate}
+
+\subsection*{Aufgabe 2: Oberflächenspannung}
+\begin{enumerate}[label=\alph*)]
+\item Die Oberflächenspannung zieht entlang des Umfangs. Damit gilt $2\pi r\gamma\cos\theta=\rho\pi r^2hg$. Für $\theta=0$ folgt $h=2\gamma/(\rho gr)=\qty{2.45}{\centi\meter}$. \punkte{3}
+\item Die Höhe halbiert sich: Die Zugkraft wächst proportional zu $r$, das Gewicht pro Höhe dagegen proportional zu $r^2$. \punkte{2}
+\item Der Tropfen hat eine Grenzfläche mit zwei gleichen Hauptkrümmungsradien: $p_{\mathrm{innen}}-p_{\mathrm{aussen}}=2\gamma/r=\qty{48}{\pascal}$. Die dünne Seifenhaut hat zwei Grenzflächen mit nahezu gleichem Radius; ihre Drucksprünge addieren sich zu etwa \qty{96}{\pascal}. \punkte{2}
+\end{enumerate}
+
+\subsection*{Aufgabe 3: Ideale Strömung in einer Verengung}
+\begin{enumerate}[label=\alph*)]
+\item Wegen Inkompressibilität bleibt $Av$ konstant. Da $A\propto d^2$, ist $v_2=v_1(d_1/d_2)^2=\qty{6.00}{\meter\per\second}$. \punkte{3}
+\item Aus Bernoulli folgt $p_1-p_2=\tfrac12\rho(v_2^2-v_1^2)+\rho g(z_2-z_1)=\qty{20.3}{\kilo\pascal}$. Beide Terme sind positiv: Pro Volumen nehmen sowohl kinetische als auch gravitative Lageenergie auf Kosten des statischen Drucks zu. \punkte{4}
+\end{enumerate}
+
+\subsection*{Aufgabe 4: Viskose Rohrströmung}
+\begin{enumerate}[label=\alph*)]
+\item Für eine voll entwickelte laminare Strömung gilt Hagen--Poiseuille: $Q=\pi r^4\Delta p/(8\eta L)=\qty{9.42e-8}{\meter\cubed\per\second}$. Daher $\bar v=Q/(\pi r^2)=\qty{0.0300}{\meter\per\second}$. \punkte{3}
+\item $\mathrm{Re}=\rho\bar v(2r)/\eta=60$. Der Wert liegt weit unter dem Richtwert; die Laminarannahme ist plausibel. \punkte{2}
+\item Es gilt $Q\propto r^4$, also wächst $Q$ um den Faktor 16. Die Druckkräfte liefern Leistung, die wegen viskoser Scherung dissipiert wird; es braucht deshalb einen Druckabfall auch ohne Änderung der mittleren Geschwindigkeit. \punkte{3}
+\end{enumerate}
+
+\end{document}

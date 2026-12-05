@@ -1,0 +1,55 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{siunitx}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\sisetup{locale=DE,per-mode=symbol,exponent-product=\cdot}
+\setlist[enumerate]{itemsep=0.3em,topsep=0.3em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.45em}
+\newcommand{\punkte}[1]{\hfill\textbf{(#1 Punkte)}}
+\begin{document}
+\begin{center}
+{\Large\bfseries Lösungen -- Universität Basel -- Physik I}\par
+{\large Themeprüfung P6 -- Mechanik des starren Körpers}\par
+\end{center}
+\section*{Lösungsanhang}
+Die Lösungswege zeigen jeweils einen möglichen Ansatz. Gleichwertige, korrekt begründete Wege verdienen dieselbe Punktzahl. Insgesamt sind 30 Punkte erreichbar.
+
+\subsection*{Aufgabe 1: Antrieb einer Vollscheibe}\punkte{8}
+\begin{enumerate}[label=\alph*)]
+\item \textbf{(3 P.)} Das Trägheitsmoment ist $I=MR^2/2=\qty{0.180}{\kilogram\meter\squared}$. Für die raumfeste Achse gilt $\tau_z=\mathrm{d}L_z/\mathrm{d}t=I\alpha$; somit $\alpha=\qty{3.33}{\radian\per\second\squared}$ in positiver Achsenrichtung.
+\item \textbf{(2 P.)} Aus der konstanten Winkelbeschleunigung folgt $\omega=\alpha t=\qty{10.0}{\radian\per\second}$. Die Drehimpulskomponente ist $L_z=I\omega=\tau_z t=\qty{1.80}{\kilogram\meter\squared\per\second}$, ebenfalls positiv.
+\item \textbf{(3 P.)} Der Winkel ist $\Delta\varphi=\alpha t^2/2=\qty{15.0}{\radian}$. Die Arbeit beträgt $W=\tau_z\Delta\varphi=\qty{9.00}{\joule}$. Die Scheibe war anfangs in Ruhe und gewinnt $\Delta E_\mathrm{kin}=I\omega^2/2=\qty{9.00}{\joule}$.
+\end{enumerate}
+
+\subsection*{Aufgabe 2: Trägheitsmomente und Achsenwahl}\punkte{7}
+\begin{enumerate}[label=\alph*)]
+\item \textbf{(3 P.)} Für die angegebenen Achsen gilt (Werte auf drei signifikante Stellen):
+\begin{align*}
+I_\mathrm{Scheibe}&=MR^2/2=\qty{0.113}{\kilogram\meter\squared},\\
+I_\mathrm{Stab,Mitte}&=ML^2/12=\qty{0.0750}{\kilogram\meter\squared},\\
+I_\mathrm{Kugel}&=2MR^2/5=\qty{0.0900}{\kilogram\meter\squared}.
+\end{align*}
+\item \textbf{(2 P.)} Der Satz von Steiner addiert $M(L/2)^2$ zur Schwerpunktachse. Daher $I_\mathrm{Stab,Ende}=ML^2/3=\qty{0.300}{\kilogram\meter\squared}=4I_\mathrm{Stab,Mitte}$.
+\item \textbf{(2 P.)} Bei gleichem Drehmoment ist $|\alpha|=|\tau|/I$. Die Kugel hat das kleinste $I$ und somit den grössten Betrag der Winkelbeschleunigung; der Stab mit Endachse hat das grösste $I$ und den kleinsten Betrag.
+\end{enumerate}
+
+\newpage
+
+\subsection*{Aufgabe 3: Rollende Vollkugel}\punkte{7}
+\begin{enumerate}[label=\alph*)]
+\item \textbf{(4 P.)} Die Abnahme der Lageenergie geht in Schwerpunktsbewegung und Rotation über. Mit $\omega=v/R$ beim Rollen und $I=2MR^2/5$ folgt \[Mgh=\tfrac12 Mv^2+\tfrac12 I(v/R)^2=\tfrac{7}{10}Mv^2.\] Daher $v=\sqrt{10gh/7}=\qty{3.13}{\meter\per\second}$ und $\omega=\qty{31.3}{\radian\per\second}$.
+\item \textbf{(2 P.)} Mit ungerundetem $v$ sind die Energien $E_\mathrm{trans}=Mv^2/2=\qty{9.81}{\joule}$ und $E_\mathrm{rot}=I\omega^2/2=\qty{3.92}{\joule}$. Ihre Summe entspricht bis auf Rundung $Mgh$.
+\item \textbf{(1 P.)} Der Kontaktpunkt ist relativ zur festen Rampe im betrachteten Augenblick in Ruhe. Die am Kontaktpunkt wirkende Haftreibung hat deshalb zu jedem Zeitpunkt die Leistung null.
+\end{enumerate}
+
+\subsection*{Aufgabe 4: Gleichgewicht eines Auslegers}\punkte{8}
+\begin{enumerate}[label=\alph*)]
+\item \textbf{(3 P.)} Mit $T$ als Seilkraft, $M$ als Balkenmasse, $m$ als Lastmasse, $L$ als Balkenlänge und $x$ als Abstand der Last gilt um das Gelenk $LT\sin 30^\circ-MgL/2-mgx=0$. Die horizontale Seilkomponente hat dort keinen Hebelarm. Daraus folgen $T_y=\qty{186}{\newton}$ nach oben und $T=\qty{373}{\newton}$ entlang des Seils nach links oben.
+\item \textbf{(3 P.)} Mit positiven Richtungen nach rechts und oben ergibt die Kräftebilanz $F_{\mathrm{G},x}=T\cos 30^\circ=\qty{323}{\newton}$ und $F_{\mathrm{G},y}=(M+m)g-T\sin 30^\circ=\qty{108}{\newton}$. Beide Komponenten sind positiv.
+\item \textbf{(2 P.)} Das Drehmoment der Last nimmt mit dem Hebelarm zu. Die vertikale Seilkomponente und bei festem Winkel auch die Seilkraft müssen steigen. Da sich das Gesamtgewicht nicht ändert, nimmt die vertikale Gelenkkraft ab.
+\end{enumerate}
+\end{document}

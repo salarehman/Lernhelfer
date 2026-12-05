@@ -1,0 +1,60 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{siunitx}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.45em}
+\setlist[enumerate]{leftmargin=*,itemsep=0.35em}
+\newcommand{\Punkte}[1]{\hfill\textcolor{gray}{(#1 Punkte)}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\begin{document}
+\begin{center}
+{\Large\bfseries Lösungen -- Themeprüfung M2 -- Funktionen und Grenzwerte}
+\end{center}
+Die Lösungswege sind knapp gehalten; gleichwertige Begründungen sind möglich.
+
+\textbf{Aufgabe 1.}
+\begin{enumerate}[label=\alph*)]
+\item Durch Erweitern mit dem konjugierten Ausdruck erhält man für $n\ge1$
+\[
+\sqrt{n^2+6n}-n=\frac{6n}{\sqrt{n^2+6n}+n}
+=\frac{6}{\sqrt{1+6/n}+1}\xrightarrow[n\to\infty]{}3.
+\]
+\item Es gilt $n/(2n+1)=1/(2+1/n)\to1/2$. Für gerade Indizes ist $(-1)^n=1$, für ungerade $(-1)^n=-1$. Somit gilt $b_{2k}\to1/2$ und $b_{2k+1}\to-1/2$ für $k\to\infty$. Die verschiedenen Teilfolgengrenzwerte schliessen Konvergenz aus.
+\end{enumerate}
+
+\textbf{Aufgabe 2.}
+\begin{enumerate}[label=\alph*)]
+\item Es ist $a_1=1\le3$. Aus $a_n\le3$ folgt $a_{n+1}\le\sqrt{6+3}=3$. Also gilt die obere Schranke für alle $n$. Ferner ist $a_2=\sqrt7>1=a_1$. Da $t\mapsto\sqrt{6+t}$ auf $[1,3]$ streng wächst und alle Folgenglieder mindestens $1$ sind ($a_1=1$ und $a_{n+1}\ge\sqrt7$ für $a_n\ge1$), folgt aus $a_n>a_{n-1}$ stets $a_{n+1}>a_n$.
+\item Als monoton wachsende und nach oben beschränkte Folge konvergiert $(a_n)$. Für den Grenzwert $L\in[1,3]$ liefert die Stetigkeit der Wurzel $L=\sqrt{6+L}$. Quadrieren ergibt $(L-3)(L+2)=0$. Von $3$ und $-2$ liegt nur $3$ in $[1,3]$; also gilt $a_n\to3$.
+\end{enumerate}
+
+\textbf{Aufgabe 3.}
+\begin{enumerate}[label=\alph*)]
+\item Da $2x$ ganz $\R$ durchläuft, nimmt $e^{2x}$ genau die Werte in $(0,\infty)$ an. Somit ist $f(\R)=(-3,\infty)$. Die strenge Monotonie von $f$ macht $f$ injektiv; auf die Wertemenge ist $f$ damit bijektiv.
+\item Aus $y=e^{2x}-3$ folgt $2x=\ln(y+3)$. Somit gilt $f^{-1}(y)=\tfrac12\ln(y+3)$ für $y>-3$. Die eindeutige Lösung von $f(x)=5$ ist $x=\tfrac12\ln8=\tfrac32\ln2$.
+\end{enumerate}
+
+\textbf{Aufgabe 4.}
+\begin{enumerate}[label=\alph*)]
+\item Weil $x-2=(\sqrt{x+2}-2)(\sqrt{x+2}+2)$, lässt sich der Quotient für $x\ne2$ nahe $2$ zu $(x+2)(\sqrt{x+2}+2)$ vereinfachen. Der Grenzwert ist daher $4\cdot4=16$.
+\item Für $x\ne0$ liefert die Zerlegung
+\[
+\frac{\sin(3x)}{e^{2x}-1}
+=\frac32\cdot\frac{\sin(3x)}{3x}\cdot\frac{2x}{e^{2x}-1}
+\]
+mit den beiden Standardgrenzwerten das Ergebnis $3/2$.
+\end{enumerate}
+
+\textbf{Aufgabe 5.}
+\begin{enumerate}[label=\alph*)]
+\item Links von $1$ vereinfacht sich der Quotient zu $x+1$, also ist der linksseitige Grenzwert $2$. Rechtsseitiger Grenzwert und $g(1)$ sind beide $a+b$. Die Bedingung lautet $a+b=2$.
+\item Bei $x=2$ muss zusätzlich $2a+b=\sqrt{2+7}=3$ gelten, da der rechte Ast dort stetig ist. Subtraktion der beiden Bedingungen ergibt $a=1$, danach $b=1$. Abseits der Übergänge sind die jeweiligen Äste stetig, daher genügt diese Wahl.
+\end{enumerate}
+\end{document}

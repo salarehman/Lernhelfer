@@ -1,0 +1,77 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{siunitx}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\sisetup{locale=DE,per-mode=symbol,exponent-product=\cdot}
+\setlist[enumerate]{itemsep=0.3em,topsep=0.3em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.45em}
+\newcommand{\punkte}[1]{\hfill\textbf{(#1 Punkte)}}
+\begin{document}
+\begin{center}
+{\Large\bfseries Universität Basel -- Physik I}\par
+{\large Thermodynamik und statistische Physik -- Themeprüfung P12}\par
+{\large Kinetische Gastheorie}\par
+\vspace{0.5em}
+Bearbeitungszeit: \qty{60}{\minute}\qquad Erreichbare Punktzahl: \textbf{30}
+\end{center}
+
+\textbf{Name:} \rule{7cm}{0.4pt}\hfill\textbf{Matrikelnummer:} \rule{3cm}{0.4pt}
+
+\textbf{Hinweise:} Begründen Sie Ihre Ansätze und geben Sie Zwischenschritte mit Einheiten an. Runden Sie erst das Endresultat sinnvoll. Verwenden Sie $R=\qty{8.314}{\joule\per\mole\per\kelvin}$ und $k_{\mathrm B}=\qty{1.381e-23}{\joule\per\kelvin}$.
+
+\begin{center}
+\begin{tabular}{c l c c}
+\toprule Nr. & Aufgabe & Erreichbar & Erreicht\\
+\midrule
+1 & Gasdruck und kinetische Temperatur & 7 & \\
+2 & Äquipartition im idealen Gas & 6 & \\
+3 & Maxwell--Boltzmann-Verteilung & 6 & \\
+4 & Mikroskopischer Transport & 6 & \\
+5 & Statistische Deutung der Entropie & 5 & \\
+\midrule
+ & Total & 30 & \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section*{Aufgabe 1: Gasdruck und kinetische Temperatur}\punkte{7}
+In einem würfelförmigen Gefäss der Kantenlänge $L$ befindet sich ein verdünntes Heliumgas. Die Teilchenmasse ist $m=\qty{6.64e-27}{\kilogram}$, die Teilchenzahldichte $n_{\mathrm V}=\qty{2.40e25}{\per\meter\cubed}$, die Temperatur $T=\qty{300}{\kelvin}$. Die Teilchenbewegung ist isotrop; Stösse mit den Wänden sind elastisch.
+\begin{enumerate}[label=\alph*)]
+\item Leiten Sie das mikroskopische Druckgesetz $p=\tfrac13 n_{\mathrm V}m\langle v^2\rangle$ her. Vernachlässigen Sie für die Herleitung Stösse zwischen den Teilchen und betrachten Sie zunächst die Impulsbilanz eines Teilchens. \punkte{4}
+\item Verknüpfen Sie den mikroskopischen Ausdruck mit $p=n_{\mathrm V}k_{\mathrm B}T$. Berechnen Sie den Druck und die quadratische Mittelgeschwindigkeit $v_{\mathrm{rms}}=\sqrt{\langle v^2\rangle}$. \punkte{3}
+\end{enumerate}
+
+\section*{Aufgabe 2: Äquipartition im idealen Gas}\punkte{6}
+Vergleichen Sie ein einatomiges ideales Gas mit einem zweiatomigen idealen Gas bei \qty{300}{\kelvin}. Beim zweiatomigen Gas seien zwei Rotationsfreiheitsgrade klassisch angeregt, die Molekülschwingungen aber nicht.
+\begin{enumerate}[label=\alph*)]
+\item Geben Sie die relevanten quadratischen Energiebeiträge an und bestimmen Sie die mittlere Energie pro Teilchen oberhalb eines temperaturunabhängigen Bezugswerts für beide Gase. \punkte{3}
+\item Um wie viel nimmt die innere Energie von \qty{0.500}{\mole} des zweiatomigen Gases bei einer Temperaturerhöhung um \qty{40.0}{\kelvin} zu, wenn dieselben Freiheitsgrade aktiv bleiben? Haben beide Gase bei gleicher Temperatur dieselbe mittlere kinetische Translationsenergie pro Teilchen? \punkte{3}
+\end{enumerate}
+
+\section*{Aufgabe 3: Maxwell--Boltzmann-Verteilung}\punkte{6}
+Die Verteilungsdichte des Geschwindigkeitsbetrags $v$ für Helium bei $T=\qty{300}{\kelvin}$ ist $f(v)=C v^2\exp[-mv^2/(2k_{\mathrm B}T)]$ für $v\ge0$, mit $m=\qty{6.64e-27}{\kilogram}$ und einer Normierungskonstanten $C>0$.
+\begin{enumerate}[label=\alph*)]
+\item Bestimmen Sie analytisch und numerisch den wahrscheinlichsten Geschwindigkeitsbetrag $v_{\mathrm{mp}}$ als Maximum von $f$. \punkte{3}
+\item Berechnen Sie das Verhältnis $f(2v_{\mathrm{mp}})/f(v_{\mathrm{mp}})$. Was bedeutet dieses Verhältnis für zwei gleich breite, sehr schmale Geschwindigkeitsintervalle um diese Werte? \punkte{3}
+\end{enumerate}
+
+\section*{Aufgabe 4: Mikroskopischer Transport}\punkte{6}
+Eine Gaskomponente diffundiert ohne makroskopische Strömung durch einen geraden Kanal mit Querschnitt $A=\qty{4.00e-4}{\meter\squared}$. Ihre Teilchenzahldichte fällt linear entlang $x$ von $\qty{5.00e22}{\per\meter\cubed}$ bei $x=0$ auf $\qty{2.00e22}{\per\meter\cubed}$ bei $x=\qty{2.00}{\centi\meter}$. Der Diffusionskoeffizient ist $D=\qty{1.80e-5}{\meter\squared\per\second}$.
+\begin{enumerate}[label=\alph*)]
+\item Berechnen Sie mit dem ersten Fickschen Gesetz die Teilchenstromdichte und den Teilchenstrom durch den Querschnitt. Geben Sie die Richtung an. \punkte{4}
+\item Welche physikalische Grösse wird bei Wärmeleitung und welche bei innerer Reibung durch die ungeordnete Teilchenbewegung übertragen? \punkte{2}
+\end{enumerate}
+
+\section*{Aufgabe 5: Statistische Deutung der Entropie}\punkte{5}
+Von einem Gas mit $N=12$ unabhängigen Teilchen werden nur deren Ortszuordnungen zu zwei gleich grossen Gefässhälften betrachtet. Anfangs ist die linke Hälfte allein zugänglich. Nach Entfernen der Trennwand sind bei der Gleichgewichtszählung alle Links-rechts-Zuordnungen gleich wahrscheinlich. Bewegungszustände zählen für den Vergleich auf beiden Seiten gleich und können weggelassen werden.
+\begin{enumerate}[label=\alph*)]
+\item Bestimmen Sie die Zahl zugänglicher Zuordnungen vor und nach dem Öffnen und berechnen Sie die statistische Entropiezunahme aus $S=k_{\mathrm B}\ln\Omega$. \punkte{3}
+\item Wie wahrscheinlich ist es, bei einer einzelnen Gleichgewichtsmessung wieder alle Teilchen links zu finden? Warum beobachtet man das bei makroskopisch vielen Teilchen praktisch nie? \punkte{2}
+\end{enumerate}
+
+\clearpage
+\end{document}

@@ -1,0 +1,73 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{siunitx}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\sisetup{locale=DE,per-mode=symbol,exponent-product=\cdot}
+\setlist[enumerate]{itemsep=0.3em,topsep=0.3em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.45em}
+\newcommand{\punkte}[1]{\hfill\textbf{(#1 Punkte)}}
+\begin{document}
+\begin{center}
+{\Large\bfseries Universität Basel -- Physik I}\par
+{\large Thermodynamik und statistische Physik -- Themeprüfung P11}\par
+{\large Einführung in die Wärmelehre}\par
+\vspace{0.5em}
+Bearbeitungszeit: \qty{60}{\minute}\qquad Erreichbare Punktzahl: \textbf{30}
+\end{center}
+
+\textbf{Name:} \rule{7cm}{0.4pt}\hfill\textbf{Matrikelnummer:} \rule{3cm}{0.4pt}
+
+\textbf{Hinweise:} Begründen Sie Ihre Ansätze und geben Sie Zwischenschritte mit Einheiten an. Runden Sie erst das Endresultat sinnvoll. Verwenden Sie $R=\qty{8.314}{\joule\per\mole\per\kelvin}$ und $N_{\mathrm A}=\qty{6.022e23}{\per\mole}$.
+
+\begin{center}
+\begin{tabular}{c l c c}
+\toprule Nr. & Aufgabe & Erreichbar & Erreicht\\
+\midrule
+1 & Temperatur und Gleichgewicht & 6 & \\
+2 & Kalibrierung eines Widerstandsthermometers & 8 & \\
+3 & Ideales Gas im starren Gefäss & 8 & \\
+4 & Zwei verbundene Gasgefässe & 8 & \\
+\midrule
+ & Total & 30 & \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section*{Aufgabe 1: Temperatur und Gleichgewicht}\punkte{6}
+Drei Körper A, B und C können paarweise über eine wärmeleitende Wand in Kontakt gebracht werden. A ist zunächst mit B und danach auch mit C im thermischen Gleichgewicht; die Temperatur von A bleibt dabei unverändert.
+\begin{enumerate}[label=\alph*)]
+\item Was bedeutet thermisches Gleichgewicht hinsichtlich des Nettoenergieaustauschs durch Wärme? \punkte{2}
+\item Was geschieht beim direkten thermischen Kontakt zwischen B und C, wenn beide ihren Zustand behalten haben? Nennen Sie das zugrunde liegende Prinzip und seine Bedeutung für Thermometer. \punkte{2}
+\item Ein Metallblock ist bei \qty{20.0}{\degreeCelsius}, ein zweiter bei \qty{35.0}{\degreeCelsius}. Bestimmen Sie die Temperaturdifferenz in Kelvin und die anfängliche Richtung des Wärmetransports nach dem Kontakt. \punkte{2}
+\end{enumerate}
+
+\section*{Aufgabe 2: Kalibrierung eines Widerstandsthermometers}\punkte{8}
+Der elektrische Widerstand $R_{\mathrm{el}}$ eines Sensors hängt im betrachteten Bereich linear von der Celsiustemperatur $\vartheta$ ab. In zwei Referenzbädern werden $R_{\mathrm{el}}=\qty{100.00}{\ohm}$ bei \qty{0.00}{\degreeCelsius} und $R_{\mathrm{el}}=\qty{138.50}{\ohm}$ bei \qty{100.00}{\degreeCelsius} gemessen. Die Kalibrierung gilt für den Widerstand des Sensors allein.
+\begin{enumerate}[label=\alph*)]
+\item Bestimmen Sie die lineare Kalibrierbeziehung $R_{\mathrm{el}}(\vartheta)$ und geben Sie die Empfindlichkeit in \unit{\ohm\per\kelvin} an. \punkte{3}
+\item Der Sensor misst in einem unbekannten Bad \qty{119.25}{\ohm}. Bestimmen Sie die Temperatur in Grad Celsius und in Kelvin. \punkte{2}
+\item Bei einem zweiten Bad beträgt der angezeigte Gesamtwiderstand \qty{129.00}{\ohm}. Darin ist ein zusätzlicher Leitungswiderstand von \qty{2.00}{\ohm} in Serie enthalten. Bestimmen Sie die korrigierte Temperatur und begründen Sie die Richtung des Fehlers, wenn keine Korrektur vorgenommen wird. \punkte{3}
+\end{enumerate}
+
+\section*{Aufgabe 3: Ideales Gas im starren Gefäss}\punkte{8}
+Ein starres, dichtes Gefäss des Volumens $V=\qty{4.00}{\litre}$ enthält ein ideales Gas. Bei \qty{20.00}{\degreeCelsius} misst man den absoluten Druck $p_1=\qty{98.0}{\kilo\pascal}$. Anschliessend wird das Gefäss in ein wärmeres Bad gestellt. Im neuen thermischen Gleichgewicht beträgt der absolute Druck $p_2=\qty{125}{\kilo\pascal}$.
+\begin{enumerate}[label=\alph*)]
+\item Berechnen Sie aus dem Anfangszustand die Stoffmenge und die Zahl der Gasteilchen. \punkte{3}
+\item Bestimmen Sie die Temperatur des wärmeren Bades in Kelvin und in Grad Celsius. \punkte{3}
+\item Warum dürfen in der Verhältnisgleichung weder Celsiuswerte noch Drücke relativ zur Umgebung verwendet werden? \punkte{2}
+\end{enumerate}
+
+\section*{Aufgabe 4: Zwei verbundene Gasgefässe}\punkte{8}
+Zwei starre Gefässe sind durch ein zunächst geschlossenes Ventil verbunden. Gefäss 1 hat $V_1=\qty{2.00}{\litre}$ und $p_1=\qty{180}{\kilo\pascal}$, Gefäss 2 hat $V_2=\qty{4.00}{\litre}$ und $p_2=\qty{90.0}{\kilo\pascal}$ (absolute Drücke). Beide enthalten dasselbe ideale Gas und befinden sich vor und nach dem Druckausgleich in einem Bad bei $T=\qty{300}{\kelvin}$. Das Ventilvolumen ist vernachlässigbar; es entweicht kein Gas nach aussen.
+\begin{enumerate}[label=\alph*)]
+\item Leiten Sie aus der Erhaltung der Stoffmenge den gemeinsamen Enddruck her und berechnen Sie ihn. \punkte{3}
+\item Berechnen Sie die Nettostoffmenge, die durch das Ventil übertritt, und geben Sie die Richtung an. \punkte{3}
+\item Wie gross ist der Anteil der gesamten Stoffmenge, der sich am Ende in Gefäss 1 befindet? Begründen Sie ohne erneutes Berechnen der Stoffmengen. \punkte{2}
+\end{enumerate}
+
+\clearpage
+\end{document}

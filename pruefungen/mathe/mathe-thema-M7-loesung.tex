@@ -1,0 +1,75 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{enumitem}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.45em}
+\setlist[enumerate]{leftmargin=*,itemsep=0.35em,label=\alph*)}
+\newcommand{\R}{\mathbb{R}}
+\begin{document}
+\begin{center}
+{\Large\bfseries Lösungen -- Themeprüfung M7 -- Lineare Algebra}
+\end{center}
+Die Lösungswege sind knapp gehalten. Gleichwertige Begründungen sind möglich.
+
+\textbf{Aufgabe 1.}
+\begin{enumerate}
+\item Wir ziehen zweimal die erste Zeile von der zweiten und einmal die erste von der dritten ab. Danach ziehen wir die neue zweite von der dritten Zeile ab:
+\[
+ \left(\begin{array}{ccc|c}1&1&1&2\\2&3&1&3\\1&2&a&b\end{array}\right)
+ \longrightarrow
+ \left(\begin{array}{ccc|c}1&1&1&2\\0&1&-1&-1\\0&0&a&b-1\end{array}\right).
+\]
+Für $a\ne0$ gibt es drei Pivots und damit genau eine Lösung für jedes $b$. Für $a=0$ und $b\ne1$ widerspricht die letzte Zeile der Gleichung $0=b-1$. Für $a=0$ und $b=1$ ist die letzte Gleichung redundant und $z$ frei; es gibt unendlich viele Lösungen.
+\item Die letzte Zeile ergibt $2z=4$, also $z=2$. Rückwärtseinsetzen ergibt $y=z-1=1$ und $x=2-y-z=-1$. Die Lösung ist $(-1,1,2)^{\mathsf T}$.
+\item Mit $z=t\in\R$ ergeben die ersten beiden Zeilen $y=t-1$ und $x=3-2t$. Die Lösungsmenge ist
+\[
+ \left\{\begin{pmatrix}3\\-1\\0\end{pmatrix}+t\begin{pmatrix}-2\\1\\1\end{pmatrix}:t\in\R\right\}.
+\]
+\end{enumerate}
+
+\textbf{Aufgabe 2.}
+\begin{enumerate}
+\item Zeilen-mal-Spalten-Multiplikation liefert
+\[
+ BC=\begin{pmatrix}2&3\\3&5\end{pmatrix},\qquad
+ CB=\begin{pmatrix}5&3\\3&2\end{pmatrix}.
+\]
+Wegen $BC\ne CB$ kommutieren die Matrizen nicht.
+\item Es gilt $\det B=2\cdot2-1\cdot3=1\ne0$. Mit der Inversenformel für eine $2\times2$-Matrix folgt
+\[
+ B^{-1}=\frac{1}{\det B}\begin{pmatrix}2&-1\\-3&2\end{pmatrix}
+ =\begin{pmatrix}2&-1\\-3&2\end{pmatrix}.
+\]
+\end{enumerate}
+
+\newpage
+\textbf{Aufgabe 3.}
+\begin{enumerate}
+\item $U$ ist der Kern der linearen Abbildung $L\colon\R^3\to\R$ mit $L(x,y,z)=x+y-z$. Der Nullvektor liegt im Kern, und jede Linearkombination von Kernvektoren wird wieder auf $0$ abgebildet.
+\item Aus $z=x+y$ folgt $(x,y,z)^{\mathsf T}=xu_1+yu_2$. Beide Vektoren liegen in $U$, und die ersten beiden Komponenten einer Gleichung $\alpha u_1+\beta u_2=0$ erzwingen $\alpha=\beta=0$. Somit ist $(u_1,u_2)$ eine Basis und $\dim U=2$.
+\item Es gilt $u_3=2u_1-u_2$. Daher ist $-2u_1+u_2+u_3=0$ eine nichttriviale Relation.
+\end{enumerate}
+
+\textbf{Aufgabe 4.}
+\begin{enumerate}
+\item Die Einträge sind nichtnegativ und die Spaltensummen sind $3/4+1/4=1$ bzw. $1/2+1/2=1$. Also ist $P$ spaltenstochastisch. Es gilt
+\[
+ p_1=Pp_0=\begin{pmatrix}1/2\\1/2\end{pmatrix},\qquad
+ p_2=Pp_1=\begin{pmatrix}5/8\\3/8\end{pmatrix}.
+\]
+\item Für $p_*=(s,1-s)^{\mathsf T}$ lautet die Gleichung für die erste Komponente
+\[
+ s=\tfrac34 s+\tfrac12(1-s)=\tfrac12+\tfrac14s,
+ \qquad \text{also }s=\tfrac23.
+\]
+Da $P$ die Komponentensumme erhält, ist die zweite Gleichung damit erfüllt. Die eindeutige stationäre Verteilung ist $p_*=(2/3,1/3)^{\mathsf T}$.
+\item Subtrahiert man die Gleichung für den stationären Wert von $s_{n+1}=\tfrac12+\tfrac14s_n$, erhält man
+\[
+ s_{n+1}-\tfrac23=\tfrac14\bigl(s_n-\tfrac23\bigr).
+\]
+Die Abweichung wird pro Schritt mit dem Faktor $1/4$ multipliziert.
+\end{enumerate}
+\end{document}

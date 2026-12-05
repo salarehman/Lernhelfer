@@ -1,0 +1,56 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{siunitx}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\sisetup{locale=DE,per-mode=symbol,exponent-product=\cdot}
+\setlist[enumerate]{itemsep=0.3em,topsep=0.3em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.45em}
+\newcommand{\punkte}[1]{\hfill\textbf{(#1 Punkte)}}
+\begin{document}
+\begin{center}
+{\Large\bfseries Lösungen -- Universität Basel -- Physik I}\par
+{\large Mechanik und Wärmelehre -- Themeprüfung P10}\par
+{\large Wellen}\par
+\end{center}
+
+\section*{Lösungsanhang}
+Die Lösungswege zeigen jeweils einen möglichen Ansatz. Gleichwertige, korrekt begründete Wege verdienen dieselbe Punktzahl. Insgesamt sind \textbf{30 Punkte} erreichbar.
+
+\subsection*{Aufgabe 1: Transversale Seilwelle}
+\begin{enumerate}[label=\alph*)]
+\item Die vertikalen Zugkraftanteile an den Enden haben entgegengesetzte Vorzeichen; für kleine Steigungen ist die Nettokraft $F[y_x(x+\Delta x,t)-y_x(x,t)]\approx F y_{xx}\Delta x$. Die Masse des Stücks ist $\mu\Delta x$. Newton liefert somit
+\[
+\partial_t^2y=(F/\mu)\,\partial_x^2y.
+\] \punkte{4}
+\item Vergleich mit $y_{tt}=v^2y_{xx}$ ergibt $v=\sqrt{F/\mu}=\qty{60.0}{\meter\per\second}$. Verdopplung von $F$ erhöht $v$ um den Faktor $\sqrt 2$ bei gleichem $\mu$. \punkte{2}
+\item Nein. Im Modell bewegt sich der markierte Punkt quer zum Seil mit der lokalen, zeitabhängigen Geschwindigkeit $\partial_t y$. $v$ beschreibt dagegen, wie schnell eine feste Phase oder ein Puls entlang des Seils wandert. \punkte{2}
+\end{enumerate}
+
+\subsection*{Aufgabe 2: Harmonische Wanderwelle}
+\begin{enumerate}[label=\alph*)]
+\item Es gilt $\lambda=v/f=\qty{4.00}{\meter}$, $k=2\pi/\lambda\approx\qty{1.57}{\radian\per\meter}$ und $\omega=2\pi f$. Die Funktion $y=A\cos(kx-\omega t)$ erfüllt die Anfangsphase und läuft wegen $kx-\omega t=\mathrm{const}$ nach rechts. \punkte{3}
+\item Aus $\partial_t y=A\omega\sin(kx-\omega t)$ folgt $|\partial_t y|_{\max}=2\pi f A=\qty{1.41}{\meter\per\second}$. Der weiter rechts liegende Punkt hat im gewählten Argument die um $k\lambda/4=\pi/2$ grössere Phase, modulo $2\pi$. \punkte{3}
+\end{enumerate}
+
+\subsection*{Aufgabe 3: Energietransport}
+\begin{enumerate}[label=\alph*)]
+\item Es gilt $\partial_x y=-kA\sin(kx-\omega t)$ und $\partial_t y=\omega A\sin(kx-\omega t)$. Mit dem Mittelwert $1/2$ von $\sin^2$ sowie $k=\omega/v$ und $F=\mu v^2$ folgt
+\[
+\overline P=\tfrac12 Fk\omega A^2=\tfrac12\mu v\omega^2A^2=\qty{1.20}{\watt}.
+\] \punkte{4}
+\item Das Intervall enthält $f\Delta t=45$ volle Perioden. Daher ist das Integral exakt $E=\overline P\Delta t\approx\qty{3.60}{\joule}$. \punkte{2}
+\item Die Leistung vervierfacht sich auf etwa \qty{4.80}{\watt}, denn sowohl die Steigung als auch die Quergeschwindigkeit wachsen linear mit $A$. \punkte{2}
+\end{enumerate}
+
+\subsection*{Aufgabe 4: Dispersion und Wellenpaket}
+\begin{enumerate}[label=\alph*)]
+\item $v_{\mathrm{ph}}=\omega(k_0)/k_0=\alpha k_0=\qty{6.00}{\meter\per\second}$, während $v_{\mathrm g}=\omega'(k_0)=2\alpha k_0=\qty{12.0}{\meter\per\second}$. Die Hüllkurve bewegt sich in der schmalbandigen Näherung mit $v_{\mathrm g}$. \punkte{3}
+\item Das Paketmaximum erreicht den Ort nach $\Delta x/v_{\mathrm g}=\qty{1.50}{\second}$, die bei $t=0$ am Ursprung markierte Trägerphase nach $\Delta x/v_{\mathrm{ph}}=\qty{3.00}{\second}$. Die zweite Zeit verfolgt nur die Phase, nicht die Hüllkurve. \punkte{2}
+\item Im dispersiven Medium hängt $\omega'(k)=2\alpha k$ von $k$ ab: Benachbarte Frequenzgruppen trennen sich bei der Ausbreitung, weil $\omega''=2\alpha\ne0$. Auf dem idealen Seil gilt $\omega=vk$ und jede rechtslaufende Fourierkomponente wird um denselben Weg $vt$ verschoben; das Profil bleibt erhalten. \punkte{3}
+\end{enumerate}
+
+\end{document}

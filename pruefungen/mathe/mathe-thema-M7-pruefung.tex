@@ -1,0 +1,76 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{siunitx}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.45em}
+\setlist[enumerate]{leftmargin=*,itemsep=0.35em,label=\alph*)}
+\newcommand{\Punkte}[1]{\hfill\textcolor{gray}{(#1 Punkte)}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\begin{document}
+\begin{center}
+{\Large\bfseries Themeprüfung M7 -- Lineare Algebra}\\
+Universität Basel, Mathematik \hspace{0.25em}\textbullet\hspace{0.25em} Arbeitszeit: \qty{45}{\minute} \hspace{0.25em}\textbullet\hspace{0.25em} Total: 20 Punkte
+\end{center}
+\textbf{Name:} \rule{7cm}{0.4pt}\hfill\textbf{Matrikelnummer:} \rule{3cm}{0.4pt}
+\begin{center}
+\begin{tabular}{c*{4}{c}c}\toprule
+Aufgabe & 1 & 2 & 3 & 4 & $\Sigma$\\\midrule
+Punkte & 6 & 4 & 5 & 5 & 20\\\bottomrule
+\end{tabular}
+\end{center}
+Begründen Sie Ihre Antworten und geben Sie die wesentlichen Rechenschritte an.
+
+\section*{Aufgabe 1: Lineares Gleichungssystem mit Parametern}
+Für $a,b\in\R$ sei das Gleichungssystem gegeben durch
+\[
+ \begin{pmatrix}1&1&1\\2&3&1\\1&2&a\end{pmatrix}
+ \begin{pmatrix}x\\y\\z\end{pmatrix}=\begin{pmatrix}2\\3\\b\end{pmatrix}.
+\]
+\begin{enumerate}
+\item Untersuchen Sie durch Zeilenumformungen, für welche Paare $(a,b)$ das System genau eine, keine oder unendlich viele Lösungen hat. \Punkte{3}
+\item Bestimmen Sie die Lösung für $a=2$ und $b=5$. \Punkte{1}
+\item Geben Sie für $a=0$ und $b=1$ die vollständige Lösungsmenge in Parameterform an. \Punkte{2}
+\end{enumerate}
+
+\section*{Aufgabe 2: Matrizen und Determinanten}
+Gegeben seien $B=\begin{pmatrix}2&1\\3&2\end{pmatrix}$ und $C=\begin{pmatrix}1&1\\0&1\end{pmatrix}$.
+\begin{enumerate}
+\item Berechnen Sie $BC$ und $CB$. Kommutieren $B$ und $C$? \Punkte{2}
+\item Berechnen Sie $\det B$ und bestimmen Sie mithilfe der Determinante die inverse Matrix $B^{-1}$. \Punkte{2}
+\end{enumerate}
+
+\newpage
+\section*{Aufgabe 3: Vektorraum, lineare Abhängigkeit und Basis}
+In $\R^3$ seien
+\[
+ U=\{(x,y,z)^{\mathsf T}\in\R^3:x+y-z=0\},\qquad
+ u_1=\begin{pmatrix}1\\0\\1\end{pmatrix},\quad
+ u_2=\begin{pmatrix}0\\1\\1\end{pmatrix},\quad
+ u_3=\begin{pmatrix}2\\-1\\1\end{pmatrix}.
+\]
+\begin{enumerate}
+\item Begründen Sie, dass $U$ ein Unterraum von $\R^3$ ist. \Punkte{1}
+\item Bestimmen Sie eine Basis und die Dimension von $U$. Begründen Sie sowohl das Erzeugen von $U$ als auch die lineare Unabhängigkeit Ihrer Basisvektoren. \Punkte{3}
+\item Zeigen Sie die lineare Abhängigkeit von $u_1,u_2,u_3$ durch eine nichttriviale lineare Relation. \Punkte{1}
+\end{enumerate}
+
+\section*{Aufgabe 4: Stochastische Matrix}
+Ein System mit zwei Zuständen wird durch die Matrix
+\[
+ P=\begin{pmatrix}\tfrac34&\tfrac12\\[2pt]\tfrac14&\tfrac12\end{pmatrix}
+\]
+beschrieben. Die Verteilungen sind Spaltenvektoren mit nichtnegativen Einträgen und Eintragssumme $1$. Sie entwickeln sich gemäss $p_{n+1}=Pp_n$.
+\begin{enumerate}
+\item Prüfen Sie, ob $P$ spaltenstochastisch ist, und berechnen Sie $p_2$ für $p_0=(0,1)^{\mathsf T}$. \Punkte{2}
+\item Bestimmen Sie die stationäre Verteilung, also eine Verteilung $p_*$ mit $Pp_*=p_*$. \Punkte{2}
+\item Setzen Sie $p_n=(s_n,1-s_n)^{\mathsf T}$. Um welchen Faktor ändert sich die Abweichung der ersten Komponente von ihrem stationären Wert pro Schritt? Begründen Sie Ihre Antwort. \Punkte{1}
+\end{enumerate}
+\newpage
+\end{document}

@@ -1,0 +1,74 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{siunitx}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.45em}
+\setlist[enumerate]{leftmargin=*,itemsep=0.35em}
+\newcommand{\Punkte}[1]{\hfill\textcolor{gray}{(#1 Punkte)}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\begin{document}
+\begin{center}
+{\Large\bfseries Themeprüfung M2 -- Funktionen und Grenzwerte}\\
+Universität Basel, Mathematik \textbullet{} Arbeitszeit: \qty{45}{\minute} \textbullet{} Total: 20 Punkte
+\end{center}
+\textbf{Name:} \rule{7cm}{0.4pt}\hfill\textbf{Matrikelnummer:} \rule{3cm}{0.4pt}
+\begin{center}
+\begin{tabular}{c*{5}{c}c}
+\toprule
+Aufgabe & 1 & 2 & 3 & 4 & 5 & $\Sigma$ \\
+\midrule
+Punkte & 4 & 4 & 4 & 4 & 4 & 20 \\
+\bottomrule
+\end{tabular}
+\end{center}
+Begründen Sie Ihre Antworten und geben Sie die wesentlichen Rechenschritte an.
+
+\section*{Aufgabe 1: Folgen und Grenzwerte}
+\begin{enumerate}[label=\alph*)]
+\item Berechnen Sie $\displaystyle\lim_{n\to\infty}\bigl(\sqrt{n^2+6n}-n\bigr)$. \Punkte{2}
+\item Untersuchen Sie $b_n=(-1)^n n/(2n+1)$ auf Konvergenz. Geben Sie die Grenzwerte der geraden und der ungeraden Teilfolge an. \Punkte{2}
+\end{enumerate}
+
+\section*{Aufgabe 2: Rekursive Folge}
+Es sei $a_1=1$ und $a_{n+1}=\sqrt{6+a_n}$ für $n\ge1$.
+\begin{enumerate}[label=\alph*)]
+\item Zeigen Sie, dass die Folge monoton wächst und nach oben durch $3$ beschränkt ist. \Punkte{2}
+\item Begründen Sie die Konvergenz und bestimmen Sie den Grenzwert. \Punkte{2}
+\end{enumerate}
+
+\section*{Aufgabe 3: Exponentialfunktion und Umkehrfunktion}
+Es sei $f(x)=e^{2x}-3$ für $x\in\R$.
+\begin{enumerate}[label=\alph*)]
+\item Bestimmen Sie die Wertemenge $f(\R)$ und begründen Sie, warum $f$ auf dieser Wertemenge eine Umkehrfunktion besitzt. \Punkte{2}
+\item Bestimmen Sie $f^{-1}$ und lösen Sie damit $f(x)=5$. \Punkte{2}
+\end{enumerate}
+
+\section*{Aufgabe 4: Grenzwerte von Funktionen}
+Berechnen Sie ohne die Regel von de l'Hôpital:
+\begin{enumerate}[label=\alph*)]
+\item $\displaystyle\lim_{x\to2}\frac{x^2-4}{\sqrt{x+2}-2}$. \Punkte{2}
+\item $\displaystyle\lim_{x\to0}\frac{\sin(3x)}{e^{2x}-1}$. Die Standardgrenzwerte $\lim_{t\to0}\sin(t)/t=1$ und $\lim_{t\to0}(e^t-1)/t=1$ dürfen Sie verwenden. \Punkte{2}
+\end{enumerate}
+
+\section*{Aufgabe 5: Stetigkeit}
+Für $a,b\in\R$ sei
+\[
+g(x)=\begin{cases}
+(x^2-1)/(x-1), & x<1,\\
+ax+b, & 1\le x<2,\\
+\sqrt{x+7}, & x\ge2.
+\end{cases}
+\]
+\begin{enumerate}[label=\alph*)]
+\item Bestimmen Sie die Bedingung an $a,b$, unter der $g$ bei $x=1$ stetig ist. \Punkte{2}
+\item Bestimmen Sie $a,b$ so, dass $g$ auf ganz $\R$ stetig ist. \Punkte{2}
+\end{enumerate}
+\newpage
+\end{document}

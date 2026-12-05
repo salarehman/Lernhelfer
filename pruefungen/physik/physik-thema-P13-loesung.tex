@@ -1,0 +1,76 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{siunitx}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\sisetup{locale=DE,per-mode=symbol,exponent-product=\cdot}
+\setlist[enumerate]{itemsep=0.3em,topsep=0.3em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.45em}
+\newcommand{\punkte}[1]{\hfill\textbf{(#1 Punkte)}}
+\begin{document}
+\begin{center}
+{\Large\bfseries Lösungen -- Universität Basel -- Physik I}\par
+{\large Thermodynamik und statistische Physik -- Themeprüfung P13}\par
+{\large Phänomenologische Thermodynamik}
+\end{center}
+\section*{Lösungsanhang}
+Gleichwertige, korrekt begründete Wege verdienen dieselbe Punktzahl. Total: \textbf{30 Punkte}. Es gilt $\Delta U=Q+W$ mit $W>0$ für Arbeit am System und $R=\qty{8.314}{\joule\per\mole\per\kelvin}$.
+
+\subsection*{Aufgabe 1: Systeme und Zustandsgrössen}\punkte{5}
+\begin{enumerate}[label=\alph*)]
+\item (i) Isoliert: Weder Materie noch Energie überschreiten die Systemgrenze. (ii) Geschlossen, aber nicht isoliert: Es tritt kein Gas aus, doch die Wand erlaubt Wärmeaustausch und der Kolben Volumenarbeit. (iii) Offen: Gas und die von ihm mitgeführte Energie verlassen das System. \punkte{3}
+\item $p$ und $T$ sind intensiv; $V$ und $n$ sind extensiv. Im Gleichgewicht gilt $pV=nRT$. Bei festem $n$ legt beispielsweise die Angabe von $V$ und $T$ den Druck eindeutig fest. \punkte{2}
+\end{enumerate}
+
+\subsection*{Aufgabe 2: Isotherme und adiabatische Expansion}\punkte{8}
+\begin{enumerate}[label=\alph*)]
+\item Mit $p=nRT/V$ und $\qty{10.0}{\litre}=\qty{0.0100}{\meter\cubed}$ ergibt sich im Anfangszustand $p_1=\qty{125}{\kilo\pascal}$ (gerundet). Auf der Isotherme ist $p_2=(V_1/V_2)p_1\simeq\qty{62.4}{\kilo\pascal}$. \punkte{2}
+\item Bei reversibler Volumenarbeit ist der äussere Druck im Grenzfall gleich dem Gasdruck. Daher
+\[
+W=-\int_{V_1}^{V_2}p\,\mathrm dV=-nRT_1\ln(V_2/V_1)=\qty{-864}{\joule}.
+\]
+Beim idealen Gas hängt $U$ bei festem $n$ nur von $T$ ab; also ist $\Delta U=0$ und $Q=-W=\qty{864}{\joule}$. Die zugeführte Wärme ersetzt die als Arbeit abgegebene Energie. \punkte{3}
+\item Auf der reversiblen Adiabate gilt $TV^{\gamma-1}=\mathrm{const}$, somit
+\[
+T_2=T_1(V_1/V_2)^{\gamma-1}=\qty{189}{\kelvin}.
+\]
+Es gilt $Q=0$ und damit $W=\Delta U=n(3R/2)(T_2-T_1)\simeq\qty{-692}{\joule}$. Die abgegebene Arbeit geht zulasten der inneren Energie; das Gas kühlt ab. \punkte{3}
+\end{enumerate}
+
+\subsection*{Aufgabe 3: Carnot-Maschine}\punkte{7}
+\begin{enumerate}[label=\alph*)]
+\item Isotherme Expansion bei $T_{\mathrm h}$; adiabatische Expansion bis $T_{\mathrm k}$; isotherme Kompression bei $T_{\mathrm k}$; adiabatische Kompression zurück zum Anfangszustand bei $T_{\mathrm h}$. \punkte{2}
+\item Für den reversiblen Carnot-Zyklus gilt $\eta=1-T_{\mathrm k}/T_{\mathrm h}=\qty{40.0}{\percent}$. Damit ist $W_{\mathrm{ab}}=\eta Q_{\mathrm h}=\qty{0.600}{\kilo\joule}$. Weil $\Delta U=0$ über den Zyklus, gilt $Q_{\mathrm k}=Q_{\mathrm h}-W_{\mathrm{ab}}=\qty{0.900}{\kilo\joule}$. \punkte{3}
+\item Das heisse Reservoir verliert Wärme: $\Delta S_{\mathrm h}=-Q_{\mathrm h}/T_{\mathrm h}=\qty{-3.00}{\joule\per\kelvin}$. Das kalte Reservoir gewinnt Wärme: $\Delta S_{\mathrm k}=Q_{\mathrm k}/T_{\mathrm k}=\qty{3.00}{\joule\per\kelvin}$. Die Änderungen heben sich auf. Auch $\Delta S_{\mathrm{Gas}}=0$, da Entropie eine Zustandsgrösse ist und das Gas zum Ausgangszustand zurückkehrt. \punkte{2}
+\end{enumerate}
+
+\subsection*{Aufgabe 4: Entropie und zweiter Hauptsatz}\punkte{5}
+\begin{enumerate}[label=\alph*)]
+\item Bei jedem Reservoir kann die Entropieänderung aus seiner Wärmebilanz bei konstanter Temperatur bestimmt werden, auch wenn der direkte Kontakt insgesamt irreversibel ist:
+\[
+\Delta S_{\mathrm h}=\frac{\qty{-1500}{\joule}}{\qty{500}{\kelvin}}=\qty{-3.00}{\joule\per\kelvin},\qquad
+\Delta S_{\mathrm k}=\frac{\qty{1500}{\joule}}{\qty{300}{\kelvin}}=\qty{5.00}{\joule\per\kelvin}.
+\]
+Die Gesamtänderung ist $\Delta S_{\mathrm{ges}}=\qty{2.00}{\joule\per\kelvin}>0$. \punkte{3}
+\item Nein. Die reine Energiebilanz wäre auch in Gegenrichtung erfüllt, denn die Energieabgabe des einen wäre gleich der Aufnahme des anderen. Dann wäre aber $\Delta S_{\mathrm{ges}}=\qty{-2.00}{\joule\per\kelvin}<0$. Der zweite Hauptsatz verbietet dies für die isolierte Anordnung. \punkte{2}
+\end{enumerate}
+
+\subsection*{Aufgabe 5: Wärmeleitung und Ausdehnung}\punkte{5}
+\begin{enumerate}[label=\alph*)]
+\item Ohne seitliche Verluste ist der Wärmestrom stationär ortsunabhängig. Bei konstanter Leitfähigkeit und konstantem Querschnitt ist das Temperaturprofil linear. Mit $A=\qty{2.00e-4}{\meter\squared}$ gilt
+\[
+\dot Q_x=-\lambda A\frac{\mathrm dT}{\mathrm dx}
+=\lambda A\frac{\qty{40}{\kelvin}}{\qty{0.500}{\meter}}
+=\qty{0.256}{\watt}.
+\]
+Der Strom fliesst in positiver $x$-Richtung vom warmen zum kalten Ende. \punkte{3}
+\item Für die freie Längenausdehnung gilt in linearer Näherung
+\[
+\Delta L=\alpha L_0\Delta T=\qty{3.40e-4}{\meter}=\qty{0.340}{\milli\meter}.
+\]
+Die Temperaturdifferenz beträgt \qty{40}{\kelvin}; die positive Änderung bedeutet eine Verlängerung. \punkte{2}
+\end{enumerate}
+\end{document}

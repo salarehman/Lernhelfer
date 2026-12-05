@@ -1,0 +1,74 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{siunitx}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\sisetup{locale=DE,per-mode=symbol,exponent-product=\cdot}
+\setlist[enumerate]{itemsep=0.3em,topsep=0.3em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.45em}
+\newcommand{\punkte}[1]{\hfill\textbf{(#1 Punkte)}}
+\begin{document}
+\begin{center}
+{\Large\bfseries Universität Basel -- Physik I}\par
+{\large Themeprüfung P7 -- Elastizität fester Körper}\par
+\vspace{0.5em}
+Bearbeitungszeit: \qty{60}{\minute}\qquad Erreichbare Punktzahl: \textbf{30}
+\end{center}
+\textbf{Name:} \rule{7cm}{0.4pt}\hfill\textbf{Matrikelnummer:} \rule{3cm}{0.4pt}
+
+\textbf{Hinweise:} Begründen Sie Ihre Ansätze; geben Sie bei Zahlenresultaten die Einheiten und bei Vektoren die Richtungen an. Rechnen Sie auf separaten Blättern.
+Alle Materialien seien homogen und isotrop; Verformungen seien klein und linear-elastisch. Zugspannungen sind positiv, ebenso der Betrag eines äusseren Drucks.
+\begin{center}
+\begin{tabular}{c l c c}
+\toprule
+Nr. & Aufgabe & Erreichbar & Erreicht\\
+\midrule
+1 & Zugversuch an einem Stab & 7 & \\
+2 & Einfache Scherung & 7 & \\
+3 & Allseitige Kompression & 8 & \\
+4 & Zusammenhang der elastischen Konstanten & 8 & \\
+\midrule
+ & Total & 30 & \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section*{Aufgabe 1: Zugversuch an einem Stab}\punkte{7}
+Ein Stahlstab der Länge $L_0=\qty{1.20}{\meter}$ mit Querschnitt $A_0=\qty{60.0}{\milli\meter\squared}$ und Elastizitätsmodul $E=\qty{210}{\giga\pascal}$ wird axial mit $F=\qty{12.0}{\kilo\newton}$ gezogen. Die Seitenflächen sind unbelastet; Randeffekte werden vernachlässigt.
+\begin{enumerate}[label=\alph*)]
+\item Berechnen Sie die Normalspannung bezogen auf den Anfangsquerschnitt und geben Sie ihr Vorzeichen an. \textbf{(2 P.)}
+\item Bestimmen Sie die Längsdehnung und die Verlängerung des Stabes. \textbf{(3 P.)}
+\item Bei einem Stab aus einer hochfesten Aluminiumlegierung mit $E=\qty{70.0}{\giga\pascal}$ bleiben Geometrie und Zugkraft gleich. Vergleichen Sie seine Normalspannung mit der des Stahlstabs und berechnen Sie seine Verlängerung. \textbf{(2 P.)}
+\end{enumerate}
+
+\section*{Aufgabe 2: Einfache Scherung}\punkte{7}
+Ein Aluminiumwürfel mit Kantenlänge $a=\qty{40.0}{\milli\meter}$ besitzt den Schubmodul $G=\qty{26.0}{\giga\pascal}$. Seine Unterseite ist fest, die Oberseite wird parallel zur Unterseite mit der Tangentialkraft $F=\qty{3.20}{\kilo\newton}$ belastet. Nehmen Sie im Modell eine homogene einfache Scherung an.
+\begin{enumerate}[label=\alph*)]
+\item Berechnen Sie den Betrag der Schubspannung auf der Oberseite. Warum ist dies keine Normalspannung? \textbf{(2 P.)}
+\item Bestimmen Sie die technische Scherdehnung $\gamma$ und die horizontale Verschiebung der Oberseite relativ zur Unterseite. \textbf{(3 P.)}
+\item Wie ändert sich die Verschiebung, wenn bei konstanter belasteter Fläche, gleichem Material und gleicher Kraft der Abstand der Flächen verdoppelt wird? Begründen Sie. \textbf{(2 P.)}
+\end{enumerate}
+
+\newpage
+
+\section*{Aufgabe 3: Allseitige Kompression}\punkte{8}
+Ein Kupferwürfel hat die Kantenlänge $a=\qty{80.0}{\milli\meter}$ und den Kompressionsmodul $K=\qty{140}{\giga\pascal}$. Der auf allen Flächen gleich wirkende äussere Druck wird um $\Delta p=\qty{35.0}{\mega\pascal}$ erhöht.
+\begin{enumerate}[label=\alph*)]
+\item Formulieren Sie den linearen Zusammenhang zwischen Druckzunahme und relativer Volumenänderung. Berechnen Sie die relative und die absolute Volumenänderung. \textbf{(3 P.)}
+\item Berechnen Sie die Änderung einer Kantenlänge und erläutern Sie, weshalb alle drei Kantenlängen dieselbe relative Änderung erfahren. \textbf{(3 P.)}
+\item Wirkt auf einer der Würfelflächen eine Schubspannung? Geben Sie die Änderung der Normalspannung auf dieser Fläche mit Vorzeichen an. \textbf{(2 P.)}
+\end{enumerate}
+
+\section*{Aufgabe 4: Zusammenhang der elastischen Konstanten}\punkte{8}
+Bei einer Stahlprobe wurden $E=\qty{210}{\giga\pascal}$ und die Querkontraktionszahl $\nu=\num{0.300}$ bestimmt.
+\begin{enumerate}[label=\alph*)]
+\item Wie ist $\nu$ im einachsigen Zugversuch definiert? Wie gross ist der Schubmodul $G$? \textbf{(2 P.)}
+\item Leiten Sie den Zusammenhang $K(E,\nu)$ aus der Überlagerung dreier orthogonaler einachsiger Druckbelastungen her. Berechnen Sie $K$ für diese Probe. \textbf{(4 P.)}
+\item Wie verhält sich $K$ bei festem $E$, wenn $\nu$ von unten gegen $1/2$ geht? Was bedeutet das für die Volumenänderung bei einer vorgegebenen kleinen Druckzunahme? \textbf{(2 P.)}
+\end{enumerate}
+
+\clearpage
+\end{document}

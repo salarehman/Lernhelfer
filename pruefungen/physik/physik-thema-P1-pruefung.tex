@@ -1,0 +1,81 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[ngerman]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage{siunitx}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\sisetup{locale=DE,per-mode=symbol,exponent-product=\cdot}
+\setlist[enumerate]{itemsep=0.3em,topsep=0.3em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.45em}
+\newcommand{\punkte}[1]{\hfill\textbf{(#1 Punkte)}}
+\begin{document}
+\begin{center}
+{\Large\bfseries Universität Basel -- Physik I}\par
+{\large Themeprüfung P1 -- Methoden der Physik}\par
+\vspace{0.5em}
+Bearbeitungszeit: \qty{60}{\minute}\qquad Erreichbare Punktzahl: \textbf{30}
+\end{center}
+\textbf{Name:} \rule{7cm}{0.4pt}\hfill\textbf{Matrikelnummer:} \rule{3cm}{0.4pt}
+
+\textbf{Hinweise:} Begründen Sie Ihre Ansätze, notieren Sie Zwischenschritte mit Einheiten und runden Sie Endresultate sinnvoll. Schreiben Sie Ihre Lösungen auf separate Blätter.
+\begin{center}
+\begin{tabular}{c l c c}
+\toprule
+Nr. & Aufgabe & Erreichbar & Erreicht\\
+\midrule
+1 & Grössen, Dimensionen und Einheiten & 6 & \\
+2 & Dimensionsanalyse & 7 & \\
+3 & Differenzmessung und Nullpunktfehler & 8 & \\
+4 & Dichte eines Zylinders & 9 & \\
+\midrule
+ & Total & 30 & \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section*{Aufgabe 1: Grössen, Dimensionen und Einheiten}
+\punkte{6}
+
+Ein Prüfkörper hat die Masse $m=\qty{8.10}{\gram}$ und das Volumen $V=\qty{3.00}{\centi\metre\cubed}$. Seine Dichte ist $\rho=m/V$.
+\begin{enumerate}[label=\alph*)]
+\item Erklären Sie am Beispiel der Masse den Unterschied zwischen physikalischer Grösse, Zahlenwert und Einheit. \punkte{2}
+\item Geben Sie die Dimension der Dichte in den Basisdimensionen Masse, Länge und Zeit an. Ist die Dichte eine Basisgrösse oder eine abgeleitete Grösse? \punkte{2}
+\item Berechnen Sie die Dichte in \unit{\kilo\gram\per\metre\cubed}. Zeigen Sie die Einheitenumrechnung. \punkte{2}
+\end{enumerate}
+
+\section*{Aufgabe 2: Dimensionsanalyse}
+\punkte{7}
+
+Die Geschwindigkeit $c$ eines Signals in einem Material soll nur vom Materialparameter $E$ und der Dichte $\rho$ abhängen. $E$ hat die Einheit Pascal, wobei $\unit{\pascal}=\unit{\newton\per\metre\squared}$ gilt. Nehmen Sie $c=C E^a\rho^b$ mit dimensionslosem $C$ an.
+\begin{enumerate}[label=\alph*)]
+\item Drücken Sie die Dimensionen von $c$, $E$ und $\rho$ durch die Basisdimensionen aus. \punkte{2}
+\item Bestimmen Sie $a$ und $b$ durch Exponentenvergleich. \punkte{3}
+\item Was kann die Dimensionsanalyse über $C$ aussagen? Könnte stattdessen $c=C E/\rho$ gelten, wenn $C$ dimensionslos bleibt? Begründen Sie. \punkte{2}
+\end{enumerate}
+
+\newpage
+\section*{Aufgabe 3: Differenzmessung und Nullpunktfehler}
+\punkte{8}
+
+Für die Breite eines Spalts werden die rechte und die linke Kantenposition auf derselben Skala abgelesen: $x_R=\qty{125.4}{\milli\metre}$ und $x_L=\qty{78.2}{\milli\metre}$. Die zufälligen Standardunsicherheiten der Ablesungen betragen $\sigma_R=\qty{0.3}{\milli\metre}$ und $\sigma_L=\qty{0.4}{\milli\metre}$ und sind voneinander unabhängig. Zunächst wird angenommen, dass die Skala korrekt kalibriert ist.
+\begin{enumerate}[label=\alph*)]
+\item Bestimmen Sie die Breite samt zufälliger Standardunsicherheit. \punkte{3}
+\item Bei einer Kontrolle zeigt sich, dass die Skala bei jeder Ablesung um \qty{0.6}{\milli\metre} zu viel anzeigt. Wie lautet die korrigierte rechte Position? Was ändert sich an der ermittelten Breite? \punkte{3}
+\item Ordnen Sie die Streuung der Ablesungen und die Nullpunktverschiebung den Fehlerarten zu. Würde häufigeres Ablesen die Nullpunktverschiebung beseitigen? \punkte{2}
+\end{enumerate}
+
+\section*{Aufgabe 4: Dichte eines Zylinders}
+\punkte{9}
+
+Für einen massiven Zylinder werden Masse $m=\qty{42.40}{\gram}$, Durchmesser $d=\qty{2.00}{\centi\metre}$ und Höhe $h=\qty{5.00}{\centi\metre}$ bestimmt. Die statistisch unabhängigen Standardunsicherheiten sind $\sigma_m=\qty{0.05}{\gram}$, $\sigma_d=\qty{0.02}{\centi\metre}$ und $\sigma_h=\qty{0.03}{\centi\metre}$. Es gilt $V=\pi d^2 h/4$.
+\begin{enumerate}[label=\alph*)]
+\item Bestimmen Sie den Zentralwert der Dichte in \unit{\gram\per\centi\metre\cubed}. \punkte{2}
+\item Leiten Sie mit der linearen Gauss'schen Fehlerfortpflanzung einen Ausdruck für die relative Standardunsicherheit der Dichte her. \punkte{3}
+\item Geben Sie die Dichte mit ihrer absoluten Standardunsicherheit an, beide Werte auf Hundertstel in der angegebenen Einheit gerundet. Welche Eingangsgrösse liefert den grössten Beitrag zur Unsicherheit? Begründen Sie anhand der relativen Beiträge. \punkte{4}
+\end{enumerate}
+\clearpage
+\end{document}

@@ -1,0 +1,93 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[ngerman]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage{siunitx}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\sisetup{locale=DE,per-mode=symbol,exponent-product=\cdot}
+\setlist[enumerate]{itemsep=0.3em,topsep=0.3em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.45em}
+\newcommand{\punkte}[1]{\hfill\textbf{(#1 Punkte)}}
+\begin{document}
+\begin{center}
+{\Large\bfseries Universität Basel -- Physik I}\par
+{\large Themeprüfung P2 -- Mechanik des Massenpunktes}\par
+\vspace{0.5em}
+Bearbeitungszeit: \qty{60}{\minute}\qquad Erreichbare Punktzahl: \textbf{30}
+\end{center}
+\textbf{Name:} \rule{7cm}{0.4pt}\hfill\textbf{Matrikelnummer:} \rule{3cm}{0.4pt}
+
+\textbf{Hinweise:} Begründen Sie Ihre Ansätze, notieren Sie Zwischenschritte mit Einheiten und runden Sie Endresultate sinnvoll. Schreiben Sie Ihre Lösungen auf separate Blätter.
+Für alle Aufgaben dieser Prüfung gilt $g=\qty{9.81}{\metre\per\second\squared}$.
+\begin{center}
+\begin{tabular}{c l c c}
+\toprule
+Nr. & Aufgabe & Erreichbar & Erreicht\\
+\midrule
+1 & Waagrechter Wurf & 6 & \\
+2 & Zug auf einer Rampe & 6 & \\
+3 & Arbeit, Energie und Leistung & 6 & \\
+4 & Konservative Kraft und Potential & 6 & \\
+5 & Drehmoment und Drehimpuls & 6 & \\
+\midrule
+ & Total & 30 & \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section*{Aufgabe 1: Waagrechter Wurf}
+\punkte{6}
+
+Eine Kugel verlässt einen Tisch in der Höhe $h=\qty{1.25}{\metre}$ mit waagrechter Anfangsgeschwindigkeit $v_0=\qty{2.40}{\metre\per\second}$. Der Luftwiderstand ist vernachlässigbar. Der Ursprung liegt an der Tischkante; $x$ zeigt in Wurfrichtung, $y$ nach oben.
+\begin{enumerate}[label=\alph*)]
+\item Geben Sie die Ortsfunktionen $x(t)$ und $y(t)$ an. \punkte{2}
+\item Berechnen Sie Flugzeit und horizontale Wurfweite. \punkte{2}
+\item Bestimmen Sie die beiden Geschwindigkeitskomponenten und den Geschwindigkeitsbetrag unmittelbar vor dem Auftreffen. \punkte{2}
+\end{enumerate}
+
+\section*{Aufgabe 2: Zug auf einer Rampe}
+\punkte{6}
+
+Ein Klotz der Masse $m=\qty{2.00}{\kilo\gram}$ gleitet auf einer um \qty{30}{\degree} geneigten Rampe bergauf. Ein leichtes Seil zieht parallel zur Rampe mit $F_Z=\qty{16.0}{\newton}$ nach oben. Der Gleitreibungskoeffizient ist $\mu=0{,}200$.
+\begin{enumerate}[label=\alph*)]
+\item Nennen Sie alle auf den Klotz wirkenden Kräfte mit ihren Richtungen. \punkte{2}
+\item Bestimmen Sie Normalkraft und Beschleunigung (bergauf positiv). \punkte{3}
+\item Welche Kraft ist nach dem dritten Newton'schen Gesetz die Gegenkraft zur Zugkraft des Seils auf den Klotz? \punkte{1}
+\end{enumerate}
+
+\newpage
+\section*{Aufgabe 3: Arbeit, Energie und Leistung}
+\punkte{6}
+
+Ein Gleiter der Masse $m=\qty{2.00}{\kilo\gram}$ bewegt sich waagrecht in positiver $x$-Richtung. Bei $x=0$ hat er die Geschwindigkeit $v_0=\qty{1.00}{\metre\per\second}$. Ein Antrieb übt die Kraft $F_x(x)=F_0+kx$ mit $F_0=\qty{2.00}{\newton}$ und $k=\qty{3.00}{\newton\per\metre}$ aus. Die Reibungskraft hat konstant den Betrag $F_R=\qty{1.00}{\newton}$; alle vertikalen Kräfte verrichten keine Arbeit.
+\begin{enumerate}[label=\alph*)]
+\item Berechnen Sie die Arbeit des Antriebs und die Arbeit der Reibung bis $x_1=\qty{2.00}{\metre}$. \punkte{2}
+\item Berechnen Sie die Geschwindigkeit bei $x_1$ mit dem Arbeitssatz. \punkte{2}
+\item Berechnen Sie die momentane Leistung des Antriebs bei $x_1$. \punkte{2}
+\end{enumerate}
+
+\section*{Aufgabe 4: Konservative Kraft und Potential}
+\punkte{6}
+
+In der $xy$-Ebene wirkt die Kraft $\vec F(x,y)=-k x\,\vec e_x-2k y\,\vec e_y$ mit $k=\qty{8.00}{\newton\per\metre}$.
+\begin{enumerate}[label=\alph*)]
+\item Geben Sie ein Potential $U(x,y)$ mit $U(0,0)=0$ an und zeigen Sie anhand des Gradienten, dass die Kraft konservativ ist. \punkte{3}
+\item Berechnen Sie die Arbeit der Kraft vom Ursprung zum Punkt $B$ mit $x_B=\qty{0.500}{\metre}$ und $y_B=\qty{0.250}{\metre}$. \punkte{2}
+\item Was ist die Arbeit dieser Kraft auf dem geschlossenen Weg vom Ursprung nach $B$ und auf einem anderen Weg zurück? Begründen Sie. \punkte{1}
+\end{enumerate}
+
+\section*{Aufgabe 5: Drehmoment und Drehimpuls}
+\punkte{6}
+
+Zu einem bestimmten Zeitpunkt hat ein Massenpunkt der Masse $m=\qty{0.500}{\kilo\gram}$ relativ zum Ursprung den Ort $\vec r=\qty{0.400}{\metre}\,\vec e_x+\qty{0.300}{\metre}\,\vec e_y$ und die Geschwindigkeit $\vec v=\qty{-1.00}{\metre\per\second}\,\vec e_x+\qty{2.00}{\metre\per\second}\,\vec e_y$. Seine resultierende Kraft ist $\vec F=\qty{3.00}{\newton}\,\vec e_x+\qty{4.00}{\newton}\,\vec e_y$. Das Koordinatensystem ist rechtshändig.
+\begin{enumerate}[label=\alph*)]
+\item Bestimmen Sie den Drehimpuls bezüglich des Ursprungs (Betrag und Richtung). \punkte{2}
+\item Berechnen Sie das Drehmoment bezüglich des Ursprungs. Was folgt daraus für $\mathrm{d}\vec L/\mathrm{d}t$? \punkte{2}
+\item Unter welcher Bedingung an die Richtung einer von null verschiedenen resultierenden Kraft bleibt bei $\vec r\ne 0$ das Drehmoment um den Ursprung null? Was folgt für den Drehimpuls, wenn diese Bedingung während eines ganzen Zeitintervalls gilt? \punkte{2}
+\end{enumerate}
+\clearpage
+\end{document}

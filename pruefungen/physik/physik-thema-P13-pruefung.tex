@@ -1,0 +1,79 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{siunitx}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\sisetup{locale=DE,per-mode=symbol,exponent-product=\cdot}
+\setlist[enumerate]{itemsep=0.3em,topsep=0.3em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.45em}
+\newcommand{\punkte}[1]{\hfill\textbf{(#1 Punkte)}}
+\begin{document}
+\begin{center}
+{\Large\bfseries Universität Basel -- Physik I}\par
+{\large Thermodynamik und statistische Physik -- Themeprüfung P13}\par
+{\large Phänomenologische Thermodynamik}\par
+\vspace{0.5em}
+Bearbeitungszeit: \qty{60}{\minute}\qquad Erreichbare Punktzahl: \textbf{30}
+\end{center}
+\textbf{Name:} \rule{7cm}{0.4pt}\hfill\textbf{Matrikelnummer:} \rule{3cm}{0.4pt}
+
+\textbf{Hinweise:} Begründen Sie Ihre Antworten, zeigen Sie den Rechenweg und geben Sie Einheiten an. Es gilt $\Delta U=Q+W$: $Q>0$ bei Wärmezufuhr, $W>0$ bei Arbeit am System. Verwenden Sie $R=\qty{8.314}{\joule\per\mole\per\kelvin}$, $k_{\mathrm B}=\qty{1.381e-23}{\joule\per\kelvin}$ und $N_{\mathrm A}=\qty{6.022e23}{\per\mole}$.
+
+\begin{center}
+\begin{tabular}{clcc}
+\toprule
+Aufgabe & Thema & Maximum & Erreicht \\
+\midrule
+1 & Systeme und Zustandsgrössen & 5 & \\
+2 & Isotherme und adiabatische Expansion & 8 & \\
+3 & Carnot-Maschine & 7 & \\
+4 & Entropie und zweiter Hauptsatz & 5 & \\
+5 & Wärmeleitung und Ausdehnung & 5 & \\
+\midrule
+ & Total & 30 & \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section*{Aufgabe 1: Systeme und Zustandsgrössen}\punkte{5}
+Jeweils das Gas im Inneren ist das System. Betrachten Sie (i) einen starren, wärmeisolierten und gasdichten Behälter ohne weitere Energieübertragung, (ii) einen gasdichten Zylinder mit wärmedurchlässiger Wand und beweglichem Kolben sowie (iii) einen Behälter, aus dem durch ein Ventil Gas austritt.
+\begin{enumerate}[label=\alph*)]
+\item Ordnen Sie die Systeme als isoliert, geschlossen, aber nicht isoliert, oder offen ein. Begründen Sie die Zuordnung mit den möglichen Austauschvorgängen. \punkte{3}
+\item Ordnen Sie $p,V,T,n$ als intensive oder extensive Grössen ein. Geben Sie die ideale Gasgleichung an und erklären Sie, weshalb bei festem $n$ nur zwei der drei Grössen $p,V,T$ unabhängig gewählt werden können. \punkte{2}
+\end{enumerate}
+
+\section*{Aufgabe 2: Isotherme und adiabatische Expansion}\punkte{8}
+Ein Zylinder enthält $n=\qty{0.500}{\mole}$ eines einatomigen idealen Gases bei $T_1=\qty{300}{\kelvin}$ und $V_1=\qty{10.0}{\litre}$. Das Gas expandiert reversibel auf $V_2=\qty{20.0}{\litre}$. Für das Gas gelten die molare Wärmekapazität $C_{V,\mathrm m}=3R/2$ und der Adiabatenexponent $\gamma=5/3$. Es wird nur Volumenarbeit verrichtet.
+\begin{enumerate}[label=\alph*)]
+\item Berechnen Sie den Anfangsdruck und den Enddruck bei isothermer Expansion. \punkte{2}
+\item Berechnen Sie für die isotherme Expansion $W$, $\Delta U$ und $Q$. \punkte{3}
+\item Bestimmen Sie für eine reversible adiabatische Expansion aus demselben Anfangszustand die Endtemperatur und die Energiebilanz ($Q$, $\Delta U$, $W$). \punkte{3}
+\end{enumerate}
+
+\newpage
+\section*{Aufgabe 3: Carnot-Maschine}\punkte{7}
+Eine reversible Carnot-Wärmekraftmaschine arbeitet zwischen zwei Reservoiren bei $T_{\mathrm h}=\qty{500}{\kelvin}$ und $T_{\mathrm k}=\qty{300}{\kelvin}$. Das Arbeitsgas nimmt pro Zyklus aus dem heissen Reservoir die Wärme $Q_{\mathrm h}=\qty{1.50}{\kilo\joule}$ auf. Bezeichnen Sie mit $Q_{\mathrm k}>0$ den Betrag der abgegebenen Wärme und mit $W_{\mathrm{ab}}>0$ die abgegebene Nettoarbeit.
+\begin{enumerate}[label=\alph*)]
+\item Geben Sie, beginnend mit der Expansion bei $T_{\mathrm h}$, die vier Teilprozesse in der richtigen Reihenfolge an. \punkte{2}
+\item Berechnen Sie den Wirkungsgrad, $W_{\mathrm{ab}}$ und $Q_{\mathrm k}$. \punkte{3}
+\item Berechnen Sie die Entropieänderungen beider Reservoire und begründen Sie mit der Entropie des Arbeitsgases, weshalb die Gesamtentropie pro Zyklus unverändert bleibt. \punkte{2}
+\end{enumerate}
+
+\section*{Aufgabe 4: Entropie und zweiter Hauptsatz}\punkte{5}
+Dieselben zwei Reservoire bei \qty{500}{\kelvin} und \qty{300}{\kelvin} werden nun ohne Maschine thermisch miteinander verbunden. Es fliesst die Wärmemenge \qty{1.50}{\kilo\joule} direkt vom heissen zum kalten Reservoir. Die Temperaturen bleiben konstant. Nur die beiden Reservoire ändern ihren Zustand; nach aussen ist die Anordnung isoliert.
+\begin{enumerate}[label=\alph*)]
+\item Berechnen Sie die Entropieänderung jedes Reservoirs und die gesamte Entropieänderung. \punkte{3}
+\item Könnte dieselbe Wärmemenge unter diesen Bedingungen spontan in Gegenrichtung fliessen? Begründen Sie Ihre Antwort mit dem ersten und dem zweiten Hauptsatz. \punkte{2}
+\end{enumerate}
+
+\section*{Aufgabe 5: Wärmeleitung und Ausdehnung}\punkte{5}
+Ein homogener Metallstab der Länge $L_0=\qty{0.500}{\meter}$ bei \qty{20}{\degreeCelsius} und der Querschnittsfläche $A=\qty{2.00}{\centi\meter\squared}$ besitzt die Wärmeleitfähigkeit $\lambda=\qty{16.0}{\watt\per\meter\per\kelvin}$ und den linearen Ausdehnungskoeffizienten $\alpha=\qty{17.0e-6}{\per\kelvin}$. Beide Koeffizienten seien konstant.
+\begin{enumerate}[label=\alph*)]
+\item Das Ende bei $x=0$ wird auf \qty{60}{\degreeCelsius}, das Ende bei $x=L_0$ auf \qty{20}{\degreeCelsius} gehalten. Die Mantelfläche ist wärmeisoliert. Berechnen Sie im stationären Zustand mit dem Fourier-Gesetz den Wärmestrom und geben Sie seine Richtung an. Vernachlässigen Sie dabei die Ausdehnung. \punkte{3}
+\item In einem separaten Versuch wird der mechanisch unbelastete Stab gleichmässig von \qty{20}{\degreeCelsius} auf \qty{60}{\degreeCelsius} erwärmt. Bestimmen Sie die Längenänderung in Millimetern. \punkte{2}
+\end{enumerate}
+\clearpage
+\end{document}

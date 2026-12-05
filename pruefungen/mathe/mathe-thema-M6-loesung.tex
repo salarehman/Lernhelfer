@@ -1,0 +1,86 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{enumitem}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.45em}
+\setlist[enumerate]{leftmargin=*,itemsep=0.35em,label=\alph*)}
+\newcommand{\R}{\mathbb{R}}
+\begin{document}
+\begin{center}
+{\Large\bfseries Lösungen -- Themeprüfung M6 -- Fouriertheorie}
+\end{center}
+Die Lösungswege sind knapp gehalten. Gleichwertige Begründungen sind möglich.
+
+\textbf{Aufgabe 1.}
+\begin{enumerate}
+\item Nur die positive Intervallhälfte trägt zum Integral bei. Daher gilt
+\[
+ a_0=\frac{1}{\pi}\int_0^\pi x\,\mathrm{d}x=\frac{\pi}{2},
+ \qquad \frac{a_0}{2}=\frac{\pi}{4}.
+\]
+\item Partielle Integration liefert für $n\ge 1$
+\begin{align*}
+ a_n&=\frac1\pi\int_0^\pi x\cos(nx)\,\mathrm{d}x
+ =\frac1\pi\left[\frac{x\sin(nx)}{n}+\frac{\cos(nx)}{n^2}\right]_0^\pi
+ =\frac{(-1)^n-1}{\pi n^2},\\
+ b_n&=\frac1\pi\int_0^\pi x\sin(nx)\,\mathrm{d}x
+ =\frac1\pi\left[-\frac{x\cos(nx)}{n}+\frac{\sin(nx)}{n^2}\right]_0^\pi
+ =\frac{(-1)^{n+1}}{n}.
+\end{align*}
+Damit lautet die Fourierreihe
+\[
+ \frac{\pi}{4}+\sum_{n=1}^{\infty}
+ \left(\frac{(-1)^n-1}{\pi n^2}\cos(nx)
+ +\frac{(-1)^{n+1}}{n}\sin(nx)\right).
+\]
+\end{enumerate}
+
+\textbf{Aufgabe 2.}
+\begin{enumerate}
+\item Da $f$ stückweise glatt ist, konvergiert die Fourierreihe gegen den Mittelwert der beiden einseitigen Grenzwerte. Bei $0$ sind beide $0$, also stimmt der Reihenwert mit $f(0)=0$ überein. Bei $\pi$ sind die Grenzwerte $\pi$ von links und $0$ von rechts. Der Reihenwert $\pi/2$ unterscheidet sich somit von $f(\pi)=f(-\pi)=0$.
+\item Bei $x=0$ verschwinden die Sinusterme, und $\cos(n\cdot 0)=1$. Die geraden $n$ liefern keinen Beitrag zu den Kosinustermen. Damit folgt
+\[
+ 0=\frac{\pi}{4}-\frac{2}{\pi}\sum_{k=0}^\infty\frac{1}{(2k+1)^2},
+ \qquad \sum_{k=0}^\infty\frac{1}{(2k+1)^2}=\frac{\pi^2}{8}.
+\]
+\end{enumerate}
+
+\newpage
+\textbf{Aufgabe 3.}
+\begin{enumerate}
+\item Für $\omega\ne 0$ integrieren wir auf dem Intervall, auf dem $g=1$ ist:
+\[
+ \widehat g(\omega)=\int_{-1}^1 e^{-\mathrm{i}\omega x}\,\mathrm{d}x
+ =\left[\frac{e^{-\mathrm{i}\omega x}}{-\mathrm{i}\omega}\right]_{-1}^1
+ =\frac{2\sin\omega}{\omega}.
+\]
+Für $\omega=0$ ist das Integral die Intervalllänge, also $\widehat g(0)=2$.
+\item Mit $t=2(x-3)$ gilt $x=3+t/2$ und $\mathrm{d}x=\mathrm{d}t/2$. Somit
+\[
+ \widehat h(\omega)=\tfrac12 e^{-3\mathrm{i}\omega}\widehat g(\omega/2)
+ =\frac{2e^{-3\mathrm{i}\omega}\sin(\omega/2)}{\omega}
+ \quad (\omega\ne0),
+ \qquad \widehat h(0)=1.
+\]
+\end{enumerate}
+
+\textbf{Aufgabe 4.}
+\begin{enumerate}
+\item Auf der negativen Halbachse setzen wir $t=-x$, sodass beide Teilintegrale über die positive Halbachse laufen. Die Exponenten haben negativen Realteil, deshalb verschwinden die Randterme bei unendlich:
+\begin{align*}
+ \widehat u(\omega)
+ &=\int_0^\infty e^{-(2-\mathrm{i}\omega)t}\,\mathrm{d}t
+ +\int_0^\infty e^{-(2+\mathrm{i}\omega)t}\,\mathrm{d}t\\
+ &=\frac{1}{2-\mathrm{i}\omega}+\frac{1}{2+\mathrm{i}\omega}
+ =\frac{4}{4+\omega^2}.
+\end{align*}
+\item Die Darstellung $\cos(3x)=(e^{3\mathrm{i}x}+e^{-3\mathrm{i}x})/2$ zeigt, dass sich im Fourierkern $\omega$ zu $\omega-3$ bzw. $\omega+3$ verschiebt. Durch Linearität folgt
+\[
+ \widehat v(\omega)=\tfrac12\bigl(\widehat u(\omega-3)+\widehat u(\omega+3)\bigr)
+ =\frac{2}{4+(\omega-3)^2}+\frac{2}{4+(\omega+3)^2}.
+\]
+\end{enumerate}
+\end{document}

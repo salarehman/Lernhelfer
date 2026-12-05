@@ -1,0 +1,102 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{siunitx}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\sisetup{locale=DE,per-mode=symbol,exponent-product=\cdot}
+\setlist[enumerate]{itemsep=0.3em,topsep=0.3em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.45em}
+\newcommand{\punkte}[1]{\hfill\textbf{(#1 Punkte)}}
+\begin{document}
+\begin{center}
+{\Large\bfseries Lösungen -- Universität Basel -- Physik I}\par
+{\large Thermodynamik und statistische Physik -- Themeprüfung P14}\par
+{\large Reale Gase und Phasenübergänge}
+\end{center}
+\section*{Lösungsanhang}
+Gleichwertige, korrekt begründete Wege verdienen dieselbe Punktzahl. Total: \textbf{30 Punkte}. Es gelten $v=V/n$ und $R=\qty{8.314}{\joule\per\mole\per\kelvin}$.
+
+\subsection*{Aufgabe 1: Isothermen realer Gase}\punkte{5}
+\begin{enumerate}[label=\alph*)]
+\item Vor der Kondensation steigt der Druck bei abnehmendem $v$. Zwischen gesättigtem Dampf und gesättigter Flüssigkeit bleibt $p=p_{\mathrm s}(T)$: Bei festem $T$ hat die Koexistenz einen festen Druck, und die Kompression erhöht nur den Flüssigkeitsanteil. Nach vollständiger Kondensation steigt der Druck bei kleiner weiterer Volumenabnahme steil an, da die Flüssigkeit wenig kompressibel ist. \punkte{3}
+\item Oberhalb von $T_{\mathrm c}$ gibt es im Fluidbereich weder ein Koexistenzplateau noch einen sprunghaften Gas-Flüssigkeits-Übergang. Das Fluid verdichtet sich stetig. \punkte{2}
+\end{enumerate}
+
+\subsection*{Aufgabe 2: Van-der-Waals-Gas und kritischer Punkt}\punkte{8}
+\begin{enumerate}[label=\alph*)]
+\item Die Anziehung zwischen den Molekülen senkt den Druck gegenüber dem Term $RT/(v-b)$ um $a/v^2$. Wegen der endlichen Molekülgrösse steht weniger Volumen für die Bewegung zur Verfügung; das Kovolumen $b$ verkleinert das verfügbare molare Volumen von $v$ auf $v-b$. \punkte{2}
+\item Die kritische Isotherme besitzt bei $v_{\mathrm c}$ einen waagrechten Wendepunkt. Die Bedingungen lauten
+\begin{align*}
+0=\left(\frac{\partial p}{\partial v}\right)_{T,\mathrm c}
+ &= -\frac{RT_{\mathrm c}}{(v_{\mathrm c}-b)^2}+\frac{2a}{v_{\mathrm c}^3},\\
+0=\left(\frac{\partial^2 p}{\partial v^2}\right)_{T,\mathrm c}
+ &= \frac{2RT_{\mathrm c}}{(v_{\mathrm c}-b)^3}-\frac{6a}{v_{\mathrm c}^4}.
+\end{align*}
+Die erste Gleichung liefert $RT_{\mathrm c}=2a(v_{\mathrm c}-b)^2/v_{\mathrm c}^3$. Einsetzen in die zweite ergibt $4v_{\mathrm c}=6(v_{\mathrm c}-b)$ und damit
+\[
+v_{\mathrm c}=3b,\qquad T_{\mathrm c}=\frac{8a}{27Rb},\qquad
+p_{\mathrm c}=\frac{RT_{\mathrm c}}{2b}-\frac{a}{9b^2}=\frac{a}{27b^2}.
+\]
+\punkte{4}
+\item Einsetzen ergibt $v_{\mathrm c}=\qty{1.281e-4}{\meter\cubed\per\mole}\simeq\qty{0.128}{\litre\per\mole}$, $T_{\mathrm c}\simeq\qty{304}{\kelvin}$ und $p_{\mathrm c}\simeq\qty{7.39}{\mega\pascal}$. \punkte{2}
+\end{enumerate}
+
+\subsection*{Aufgabe 3: Koexistenz und Maxwell-Konstruktion}\punkte{6}
+\begin{enumerate}[label=\alph*)]
+\item Bei positiver Steigung wäre die isotherme Kompressibilität $\kappa_T=-(1/v)(\partial v/\partial p)_T$ negativ. Eine lokale Verdichtung würde den Druck senken, wodurch die benachbarte Materie die Verdichtung noch verstärken könnte, statt ihr entgegenzuwirken. \punkte{2}
+\item An den Koexistenzvolumina gilt $p(T,v_\ell)=p(T,v_{\mathrm g})=p_{\mathrm s}$. Zusätzlich gilt
+\[
+\int_{v_\ell}^{v_{\mathrm g}}\bigl[p(T,v)-p_{\mathrm s}\bigr]\,\mathrm dv=0.
+\]
+Die Flächen zwischen Isotherme und Horizontaler oberhalb und unterhalb der Linie sind gleich gross. \punkte{2}
+\item Das Volumen ist die Summe der beiden Phasenvolumina: $nv=(n-n_{\mathrm g})v_\ell+n_{\mathrm g}v_{\mathrm g}$. Daraus folgt
+\[
+ n_{\mathrm g}=n\frac{v-v_\ell}{v_{\mathrm g}-v_\ell}=\qty{0.100}{\mole}.
+\]
+Das Gemisch liegt in der Mitte des Koexistenzintervalls; folglich befindet sich die Hälfte der Stoffmenge im Dampf. \punkte{2}
+\end{enumerate}
+
+\subsection*{Aufgabe 4: Verdampfungswärme und Dampfdruck}\punkte{7}
+\begin{enumerate}[label=\alph*)]
+\item Die Steigung ist $\mathrm dp_{\mathrm s}/\mathrm dT=L_{\mathrm v}/[T(v_{\mathrm g}-v_\ell)]$. Da Verdampfung Wärmezufuhr erfordert und das molare Volumen zunimmt, sind $L_{\mathrm v}$ und $v_{\mathrm g}-v_\ell$ positiv. Daher wächst $p_{\mathrm s}$ mit $T$. \punkte{2}
+\item Mit $v_{\mathrm g}-v_\ell\simeq v_{\mathrm g}=RT/p_{\mathrm s}$ erhält man $\frac{1}{p_{\mathrm s}}\frac{\mathrm dp_{\mathrm s}}{\mathrm dT}=\frac{L_{\mathrm v}}{RT^2}$. Die Integration von $T_0$ bis $T$ ergibt
+\[
+\ln\!\left(\frac{p_{\mathrm s}(T)}{p_0}\right)
+=\frac{L_{\mathrm v}}{R}\left(\frac{1}{T_0}-\frac{1}{T}\right).
+\]
+Nach Exponentiation ergibt sich bei \qty{353.15}{\kelvin} der Druck $p_{\mathrm s}\simeq\qty{48.2}{\kilo\pascal}$. Er ist erwartungsgemäss kleiner als $p_0$. \punkte{3}
+\item Bei reversibler, isothermer Verdampfung wird pro Mol die Wärme $L_{\mathrm v}$ aufgenommen. Also gilt $\Delta s_{\mathrm v}=L_{\mathrm v}/T_0\simeq\qty{109}{\joule\per\mole\per\kelvin}$. \punkte{2}
+\end{enumerate}
+
+\subsection*{Aufgabe 5: Phasendiagramm}\punkte{4}
+\begin{enumerate}[label=\alph*)]
+\item Schematisch, nicht massstäblich:
+\begin{center}
+\setlength{\unitlength}{0.85mm}
+\begin{picture}(127,55)
+\put(8,5){\vector(1,0){114}}
+\put(8,5){\vector(0,1){48}}
+\put(123,3){$T$}
+\put(5,51){$p$}
+\qbezier(11,8)(27,10)(48,20)
+\qbezier(48,20)(52,35)(58,52)
+\qbezier(48,20)(76,26)(98,44)
+\put(48,20){\circle*{2}}
+\put(98,44){\circle*{2}}
+\put(9,15){\scriptsize Sublimationslinie}
+\put(20,37){\scriptsize Schmelzlinie}
+\put(62,24){\scriptsize Verdampfungslinie}
+\put(43,13){\scriptsize Tripelpunkt}
+\put(99,45){\scriptsize kritischer Punkt}
+\put(18,46){fest}
+\put(63,38){flüssig}
+\put(90,13){gasförmig}
+\end{picture}
+\end{center}
+Am Tripelpunkt koexistieren alle drei Phasen; am kritischen Punkt endet die Flüssig-Dampf-Linie. \punkte{3}
+\item Die Fest-Gas-Grenze (Sublimationslinie) wird überschritten: Der Festkörper sublimiert direkt, ohne vorher zu schmelzen. \punkte{1}
+\end{enumerate}
+\end{document}

@@ -1,0 +1,92 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[ngerman]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage{siunitx}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\sisetup{locale=DE,per-mode=symbol,exponent-product=\cdot}
+\setlist[enumerate]{itemsep=0.3em,topsep=0.3em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.45em}
+\newcommand{\punkte}[1]{\hfill\textbf{(#1 Punkte)}}
+\begin{document}
+\begin{center}
+{\Large\bfseries Universität Basel -- Physik I}\par
+{\large Themeprüfung P3 -- Mechanik eines Systems von Massenpunkten}\par
+\vspace{0.5em}
+Bearbeitungszeit: \qty{60}{\minute}\qquad Erreichbare Punktzahl: \textbf{30}
+\end{center}
+\textbf{Name:} \rule{7cm}{0.4pt}\hfill\textbf{Matrikelnummer:} \rule{3cm}{0.4pt}
+
+\textbf{Hinweise:} Begründen Sie Ihre Ansätze, notieren Sie Zwischenschritte mit Einheiten und runden Sie Endresultate sinnvoll. Schreiben Sie Ihre Lösungen auf separate Blätter.
+\begin{center}
+\begin{tabular}{c l c c}
+\toprule
+Nr. & Aufgabe & Erreichbar & Erreicht\\
+\midrule
+1 & Schwerpunkt und innere Kräfte & 7 & \\
+2 & Schwerpunktsatz und Impulserhaltung & 7 & \\
+3 & Zwei Stossversuche & 8 & \\
+4 & Rakete im freien Weltraum & 8 & \\
+\midrule
+ & Total & 30 & \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section*{Aufgabe 1: Schwerpunkt und innere Kräfte}
+\punkte{7}
+
+Drei frei bewegliche Gleiter auf einem waagrechten Luftkissentisch werden als Massenpunkte betrachtet. Vertikale Kräfte sind ausgeglichen, und in der Ebene wirken keine äusseren Kräfte. Anfangs ruht das System. Die Ausgangsdaten lauten:
+\begin{center}
+\begin{tabular}{c c c c}
+\toprule
+Gleiter & Masse & $x$ & $y$\\
+\midrule
+1 & \qty{0.20}{\kilo\gram} & \qty{0.00}{\metre} & \qty{0.00}{\metre}\\
+2 & \qty{0.30}{\kilo\gram} & \qty{0.60}{\metre} & \qty{0.00}{\metre}\\
+3 & \qty{0.50}{\kilo\gram} & \qty{0.20}{\metre} & \qty{0.80}{\metre}\\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{enumerate}[label=\alph*)]
+\item Berechnen Sie beide Koordinaten des Schwerpunkts. \punkte{3}
+\item Die Gleiter üben danach Kräfte aufeinander aus. Warum können diese Kräfte die Einzelbewegungen, aber nicht die Schwerpunktbewegung ändern? \punkte{2}
+\item Eine Aufnahme soll einen späteren Zustand zeigen: Die ersten beiden Gleiter sind an ihren Ausgangsorten, der dritte befindet sich bei $x_3=\qty{0.20}{\metre}$ und $y_3=\qty{0.40}{\metre}$. Prüfen Sie rechnerisch, ob dieser Zustand ohne äussere Kräfte möglich ist. \punkte{2}
+\end{enumerate}
+
+\section*{Aufgabe 2: Schwerpunktsatz und Impulserhaltung}
+\punkte{7}
+
+Zwei Wagen bewegen sich auf einer reibungsfreien geraden Schiene. Ihre Massen sind $m_1=\qty{0.60}{\kilo\gram}$ und $m_2=\qty{0.40}{\kilo\gram}$. Zum Zeitpunkt $t=0$ betragen ihre Geschwindigkeiten $v_1=\qty{+0.50}{\metre\per\second}$ und $v_2=\qty{-0.25}{\metre\per\second}$. Ab $t=0$ wirkt für $\Delta t=\qty{0.40}{\second}$ eine konstante äussere Kraft $F_\mathrm{ext}=\qty{+1.50}{\newton}$ auf Wagen 1. Andere äussere Kräfte in Schienenrichtung gibt es nicht.
+\begin{enumerate}[label=\alph*)]
+\item Bestimmen Sie den anfänglichen Gesamtimpuls des Systems aus beiden Wagen. \punkte{2}
+\item Berechnen Sie den Gesamtimpuls und die Schwerpunktgeschwindigkeit am Ende des Kraftintervalls. \punkte{3}
+\item Wie bewegt sich der Schwerpunkt nach dem Abschalten der Kraft? Gilt Ihre Antwort auch, wenn die Wagen danach zusammenstossen? Begründen Sie. \punkte{2}
+\end{enumerate}
+
+\newpage
+\section*{Aufgabe 3: Zwei Stossversuche}
+\punkte{8}
+
+Bei zwei unabhängigen Versuchen auf einer reibungsfreien geraden Schiene fährt Wagen 1 ($m_1=\qty{0.400}{\kilo\gram}$) mit $v_1=\qty{+1.50}{\metre\per\second}$ von links auf den ruhenden Wagen 2 ($m_2=\qty{0.600}{\kilo\gram}$) zu. Im ersten Versuch bleiben die Wagen aneinander hängen; im zweiten ist der Stoss vollkommen elastisch.
+\begin{enumerate}[label=\alph*)]
+\item Bestimmen Sie die gemeinsame Geschwindigkeit nach dem ersten Stoss. \punkte{2}
+\item Berechnen Sie, um wie viel die kinetische Energie beim ersten Stoss abnimmt. \punkte{2}
+\item Bestimmen Sie beide Geschwindigkeiten nach dem elastischen Stoss mit Vorzeichen. Begründen Sie, warum die Lösung, bei der sich die beiden Geschwindigkeiten nicht ändern, nicht den Zustand nach dem Stoss beschreibt. \punkte{4}
+\end{enumerate}
+
+\section*{Aufgabe 4: Rakete im freien Weltraum}
+\punkte{8}
+
+Eine zunächst ruhende Forschungsrakete im freien Weltraum hat einschliesslich Treibstoff die Masse $m_0=\qty{120}{\kilo\gram}$. Sie stösst Gas geradlinig nach hinten mit konstanter Relativgeschwindigkeit vom Betrag $u=\qty{500}{\metre\per\second}$ gegenüber der Rakete aus. Pro Sekunde verliert sie konstant \qty{2.00}{\kilo\gram} an Masse, bis ihre Masse $m_f=\qty{100}{\kilo\gram}$ beträgt. Äussere Kräfte sind vernachlässigbar; positiv ist die Richtung entgegen dem Gasausstoss.
+\begin{enumerate}[label=\alph*)]
+\item Begründen Sie mit der Impulsbilanz der Rakete und der gerade ausgestossenen Gasmasse die Beziehung $m\,\mathrm{d}v=-u\,\mathrm{d}m$ für $\mathrm{d}m<0$. \punkte{3}
+\item Berechnen Sie Brenndauer und Endgeschwindigkeit im ursprünglichen Ruhesystem der Rakete. \punkte{3}
+\item Berechnen Sie die Beschleunigung unmittelbar nach Brennbeginn und unmittelbar vor Brennschluss. Erklären Sie, warum die beiden Werte verschieden sind. \punkte{2}
+\end{enumerate}
+\clearpage
+\end{document}

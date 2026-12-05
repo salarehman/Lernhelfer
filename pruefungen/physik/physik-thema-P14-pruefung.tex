@@ -1,0 +1,85 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{siunitx}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\sisetup{locale=DE,per-mode=symbol,exponent-product=\cdot}
+\setlist[enumerate]{itemsep=0.3em,topsep=0.3em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.45em}
+\newcommand{\punkte}[1]{\hfill\textbf{(#1 Punkte)}}
+\begin{document}
+\begin{center}
+{\Large\bfseries Universität Basel -- Physik I}\par
+{\large Thermodynamik und statistische Physik -- Themeprüfung P14}\par
+{\large Reale Gase und Phasenübergänge}\par
+\vspace{0.5em}
+Bearbeitungszeit: \qty{60}{\minute}\qquad Erreichbare Punktzahl: \textbf{30}
+\end{center}
+\textbf{Name:} \rule{7cm}{0.4pt}\hfill\textbf{Matrikelnummer:} \rule{3cm}{0.4pt}
+
+\textbf{Hinweise:} Begründen Sie Ihre Antworten, zeigen Sie den Rechenweg und geben Sie Einheiten an. Verwenden Sie $R=\qty{8.314}{\joule\per\mole\per\kelvin}$, $k_{\mathrm B}=\qty{1.381e-23}{\joule\per\kelvin}$ und $N_{\mathrm A}=\qty{6.022e23}{\per\mole}$. $v=V/n$ bezeichnet das molare Volumen. Die Aufgaben sind unabhängig voneinander.
+
+\begin{center}
+\begin{tabular}{clcc}
+\toprule
+Aufgabe & Thema & Maximum & Erreicht \\
+\midrule
+1 & Isothermen realer Gase & 5 & \\
+2 & Van-der-Waals-Gas und kritischer Punkt & 8 & \\
+3 & Koexistenz und Maxwell-Konstruktion & 6 & \\
+4 & Verdampfungswärme und Dampfdruck & 7 & \\
+5 & Phasendiagramm & 4 & \\
+\midrule
+ & Total & 30 & \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section*{Aufgabe 1: Isothermen realer Gase}\punkte{5}
+Eine reine Substanz befindet sich zunächst in der Gasphase und wird bei konstanter Temperatur langsam im Gleichgewicht komprimiert. Die Temperatur liegt oberhalb der Tripeltemperatur, aber unterhalb der kritischen Temperatur. Die Kompression endet kurz nach vollständiger Verflüssigung.
+\begin{enumerate}[label=\alph*)]
+\item Beschreiben Sie den Verlauf von $p(v)$ qualitativ: vor Beginn der Kondensation, während der Kondensation und unmittelbar danach. Begründen Sie den Verlauf während der Kondensation. \punkte{3}
+\item Was ändert sich, wenn derselbe Stoff ausgehend vom verdünnten Gas bei einer Temperatur oberhalb der kritischen Temperatur komprimiert wird? Betrachten Sie nur den Fluidbereich. \punkte{2}
+\end{enumerate}
+
+\section*{Aufgabe 2: Van-der-Waals-Gas und kritischer Punkt}\punkte{8}
+Für ein Modellgas gilt
+\[
+p(T,v)=\frac{RT}{v-b}-\frac{a}{v^2},\qquad
+ a=\qty{0.364}{\pascal\meter\tothe{6}\per\mole\squared},\qquad
+ b=\qty{4.27e-5}{\meter\cubed\per\mole}.
+\]
+\begin{enumerate}[label=\alph*)]
+\item Erklären Sie die physikalische Bedeutung der Korrekturen durch $a$ und $b$. \punkte{2}
+\item Formulieren Sie die Bedingungen an die erste und zweite Ableitung von $p$ nach $v$ am kritischen Punkt. Leiten Sie daraus $v_{\mathrm c}$, $T_{\mathrm c}$ und $p_{\mathrm c}$ in Abhängigkeit von $a,b,R$ her. \punkte{4}
+\item Berechnen Sie $v_{\mathrm c}$ in \unit{\litre\per\mole}, $T_{\mathrm c}$ in \unit{\kelvin} und $p_{\mathrm c}$ in \unit{\mega\pascal}. \punkte{2}
+\end{enumerate}
+
+\newpage
+\section*{Aufgabe 3: Koexistenz und Maxwell-Konstruktion}\punkte{6}
+Unterhalb der kritischen Temperatur zeigt die van-der-Waals-Isotherme $p(T,v)$ eine Schleife. Die Maxwell-Konstruktion ersetzt sie im Koexistenzbereich durch eine horizontale Linie bei $p_{\mathrm s}$ zwischen $v_\ell$ (gesättigte Flüssigkeit) und $v_{\mathrm g}$ (gesättigter Dampf). Oberflächenbeiträge werden vernachlässigt.
+\begin{enumerate}[label=\alph*)]
+\item Warum ist der homogene Zustand auf dem Teil der Schleife mit $(\partial p/\partial v)_T>0$ mechanisch instabil? \punkte{2}
+\item Formulieren Sie für $p_{\mathrm s}$ die Bedingungen an den beiden Endpunkten und die Maxwell-Bedingung als Integral. Was bedeutet die Integralbedingung geometrisch? \punkte{2}
+\item Bei einem anderen Modellstoff betragen bei der betrachteten Temperatur $v_\ell=\qty{0.100}{\litre\per\mole}$ und $v_{\mathrm g}=\qty{1.400}{\litre\per\mole}$. Ein Gleichgewichtsgemisch hat $n=\qty{0.200}{\mole}$ und $v=\qty{0.750}{\litre\per\mole}$. Bestimmen Sie die Stoffmenge der Dampfphase anhand der Volumenbilanz. \punkte{2}
+\end{enumerate}
+
+\section*{Aufgabe 4: Verdampfungswärme und Dampfdruck}\punkte{7}
+Wasser siedet bei $T_0=\qty{373.15}{\kelvin}$ und $p_0=\qty{101.3}{\kilo\pascal}$. Für die Rechnung sei die molare Verdampfungswärme konstant, $L_{\mathrm v}=\qty{40.7}{\kilo\joule\per\mole}$. Nehmen Sie für den Dampf ideales Gasverhalten an und vernachlässigen Sie das molare Flüssigkeitsvolumen gegenüber dem des Dampfes.
+\begin{enumerate}[label=\alph*)]
+\item Geben Sie die Clausius-Clapeyron-Gleichung für die Steigung der Flüssig-Dampf-Koexistenzkurve mit $L_{\mathrm v}$, $T$ und der molaren Volumenänderung an. Begründen Sie das Vorzeichen der Steigung. \punkte{2}
+\item Leiten Sie unter den genannten Annahmen einen Ausdruck für $\ln[p_{\mathrm s}(T)/p_0]$ her und berechnen Sie den Sättigungsdampfdruck bei $T=\qty{353.15}{\kelvin}$. \punkte{3}
+\item Berechnen Sie die molare Entropieänderung des Wassers bei reversibler Verdampfung am Zustand $(T_0,p_0)$. \punkte{2}
+\end{enumerate}
+
+\section*{Aufgabe 5: Phasendiagramm}\punkte{4}
+Betrachten Sie eine reine Substanz mit nur einer festen Phase und positiver Steigung der Schmelzlinie.
+\begin{enumerate}[label=\alph*)]
+\item Skizzieren Sie das $p$-$T$-Phasendiagramm. Beschriften Sie beide Achsen, die drei Phasenbereiche, die drei Koexistenzlinien, den Tripelpunkt und den kritischen Punkt. \punkte{3}
+\item Welche Phasengrenze wird beim Erwärmen eines Festkörpers bei konstantem Druck unterhalb des Tripelpunktdrucks überschritten? Nennen Sie den Vorgang. \punkte{1}
+\end{enumerate}
+\clearpage
+\end{document}

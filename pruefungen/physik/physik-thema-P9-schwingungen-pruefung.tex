@@ -1,0 +1,73 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{siunitx}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\sisetup{locale=DE,per-mode=symbol,exponent-product=\cdot}
+\setlist[enumerate]{itemsep=0.3em,topsep=0.3em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.45em}
+\newcommand{\punkte}[1]{\hfill\textbf{(#1 Punkte)}}
+\begin{document}
+\begin{center}
+{\Large\bfseries Universität Basel -- Physik I}\par
+{\large Mechanik und Wärmelehre -- Themeprüfung P9}\par
+{\large Schwingungen}\par
+\vspace{0.5em}
+Bearbeitungszeit: \qty{60}{\minute}\qquad Erreichbare Punktzahl: \textbf{30}
+\end{center}
+
+\textbf{Name:} \rule{7cm}{0.4pt}\hfill\textbf{Matrikelnummer:} \rule{3cm}{0.4pt}
+
+\textbf{Hinweise:} Begründen Sie Ihre Ansätze und geben Sie Zwischenschritte mit Einheiten an. Runden Sie erst das Endresultat sinnvoll.
+
+\begin{center}
+\begin{tabular}{c l c c}
+\toprule Nr. & Aufgabe & Erreichbar & Erreicht\\
+\midrule
+1 & Freie gedämpfte Schwingung & 8 & \\
+2 & Periodisch getriebener Oszillator & 8 & \\
+3 & Gekoppelte Oszillatoren & 7 & \\
+4 & Überlagerung und Spektralanalyse & 7 & \\
+\midrule
+ & Total & 30 & \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section*{Aufgabe 1: Freie gedämpfte Schwingung}\punkte{8}
+Ein Körper der Masse $m=\qty{0.50}{\kilogram}$ ist an einer Feder der Federkonstante $K=\qty{18.0}{\newton\per\meter}$ befestigt. Die Dämpfungskraft ist $-b\dot x$ mit $b=\qty{2.00}{\kilogram\per\second}$. Die Auslenkung wird relativ zur Gleichgewichtslage gemessen. Zum Zeitpunkt $t=0$ wird die Masse bei $x=\qty{4.00}{\centi\meter}$ aus der Ruhe losgelassen.
+\begin{enumerate}[label=\alph*)]
+\item Stellen Sie die Bewegungsgleichung auf. Bestimmen Sie die Dämpfungsrate und die ungedämpfte Kreisfrequenz und klassifizieren Sie die Bewegung. \punkte{3}
+\item Bestimmen Sie die gedämpfte Kreisfrequenz, die Periodendauer und die Auslenkung nach genau einer Periode. \punkte{3}
+\item Zeigen Sie mit der Bewegungsgleichung, wie sich die mechanische Energie $E=\tfrac12 m\dot x^2+\tfrac12 Kx^2$ zeitlich ändert. \punkte{2}
+\end{enumerate}
+
+\section*{Aufgabe 2: Periodisch getriebener Oszillator}\punkte{8}
+Dasselbe System wird zusätzlich durch $F(t)=F_0\cos(\omega t)$ mit $F_0=\qty{1.00}{\newton}$ und $\omega=\qty{5.00}{\radian\per\second}$ angetrieben. Betrachten Sie nur den eingeschwungenen Zustand $x(t)=A\cos(\omega t-\delta)$ mit $0\leq\delta\leq\pi$.
+\begin{enumerate}[label=\alph*)]
+\item Leiten Sie aus der Bewegungsgleichung einen Ausdruck für die stationäre Amplitude $A(\omega)$ her. \punkte{3}
+\item Berechnen Sie $A$ und den Phasenrückstand $\delta$ bei der angegebenen Antriebsfrequenz. \punkte{3}
+\item Bestimmen Sie die Antriebskreisfrequenz, bei der die Auslenkungsamplitude maximal ist. \punkte{2}
+\end{enumerate}
+
+\section*{Aufgabe 3: Gekoppelte Oszillatoren}\punkte{7}
+Zwei gleiche Massen $m=\qty{0.50}{\kilogram}$ können sich auf einer reibungsfreien Geraden bewegen. Jede ist über eine eigene Feder mit $K_0=\qty{8.00}{\newton\per\meter}$ an einer festen Wand befestigt. Eine dritte Feder mit $K_{\mathrm c}=\qty{5.00}{\newton\per\meter}$ verbindet die Massen. Die beiden Auslenkungen $x_1,x_2$ zählen in dieselbe Richtung, relativ zur jeweiligen Gleichgewichtslage.
+\begin{enumerate}[label=\alph*)]
+\item Stellen Sie die beiden gekoppelten Bewegungsgleichungen auf. \punkte{2}
+\item Geben Sie das Bewegungsmuster beider Normalmoden an und berechnen Sie deren Kreisfrequenzen. \punkte{3}
+\item Anfangs ist nur Masse 1 um $a$ ausgelenkt; beide Massen sind in Ruhe. Drücken Sie $x_1(t)$ und $x_2(t)$ als Überlagerung der Normalmoden aus. \punkte{2}
+\end{enumerate}
+
+\section*{Aufgabe 4: Überlagerung und Spektralanalyse}\punkte{7}
+Ein gemessenes Signal ist $x(t)=A\cos(\omega_1 t)+A\cos(\omega_2 t)$ mit $A>0$, $\omega_1=\qty{24}{\radian\per\second}$ und $\omega_2=\qty{26}{\radian\per\second}$.
+\begin{enumerate}[label=\alph*)]
+\item Schreiben Sie das Signal als Produkt einer Trägerschwingung und eines langsam variierenden Faktors. Geben Sie die Trägerfrequenz in Hertz und die maximale Amplitude an. \punkte{3}
+\item Bestimmen Sie die Schwebungsfrequenz, definiert als Kehrwert des Zeitabstands zweier aufeinanderfolgender Maxima der Betragseinhüllenden. \punkte{2}
+\item Wo liegen die Linien bei positiven Kreisfrequenzen im idealen Amplitudenspektrum von $x(t)$? Gibt es eine Linie bei der Trägerfrequenz? \punkte{2}
+\end{enumerate}
+
+\clearpage
+\end{document}

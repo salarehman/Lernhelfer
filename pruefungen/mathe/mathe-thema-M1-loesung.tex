@@ -1,0 +1,71 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{siunitx}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.45em}
+\setlist[enumerate]{leftmargin=*,itemsep=0.35em}
+\newcommand{\Punkte}[1]{\hfill\textcolor{gray}{(#1 Punkte)}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\begin{document}
+\begin{center}
+{\Large\bfseries Lösungen -- Themeprüfung M1 -- Mathematisches Handwerkszeug}
+\end{center}
+Die Lösungswege sind knapp gehalten; gleichwertige Begründungen sind möglich.
+
+\textbf{Aufgabe 1.}
+\begin{enumerate}[label=\alph*)]
+\item Mit $\mathrm{W}$ für wahr und $\mathrm{F}$ für falsch ergibt sich:
+\begin{center}
+\begin{tabular}{cc|cc}
+\toprule
+$P$ & $Q$ & $P\Rightarrow Q$ & $\neg P\lor Q$ \\
+\midrule
+$\mathrm{W}$ & $\mathrm{W}$ & $\mathrm{W}$ & $\mathrm{W}$ \\
+$\mathrm{W}$ & $\mathrm{F}$ & $\mathrm{F}$ & $\mathrm{F}$ \\
+$\mathrm{F}$ & $\mathrm{W}$ & $\mathrm{W}$ & $\mathrm{W}$ \\
+$\mathrm{F}$ & $\mathrm{F}$ & $\mathrm{W}$ & $\mathrm{W}$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+Die letzten beiden Spalten stimmen überein; die Aussagen sind logisch äquivalent.
+\item Die Negation lautet $\exists x\in\R\;\forall y\in\R:\ y^2\ne x$.
+Sie ist wahr: Für $x=-1$ gilt $y^2\ge0>-1$ für alle $y\in\R$. Die ursprüngliche Aussage ist daher falsch.
+\end{enumerate}
+
+\textbf{Aufgabe 2.}
+\begin{enumerate}[label=\alph*)]
+\item Ist $n$ nicht durch $3$ teilbar, so gilt $n\equiv1$ oder $n\equiv2\pmod 3$. In beiden Fällen folgt $n^2\equiv1\pmod 3$, also ist $n^2$ nicht durch $3$ teilbar. Damit ist die Kontraposition und somit die ursprüngliche Implikation bewiesen.
+\item Die Umkehrung lautet: Ist $n$ durch $3$ teilbar, so ist $n^2$ durch $3$ teilbar. Aus $n=3m$ mit $m\in\mathbb Z$ folgt $n^2=3(3m^2)$.
+\end{enumerate}
+
+\textbf{Aufgabe 3.}
+\begin{enumerate}[label=\alph*)]
+\item Für $n=1$ ergibt die linke Seite $1\cdot2^1=2$, die rechte Seite $0\cdot2^2+2=2$.
+\item Gelte die Formel für ein $n\ge1$. Dann folgt aus der Induktionsannahme
+\[
+\sum_{k=1}^{n+1}k2^k
+ = (n-1)2^{n+1}+2+(n+1)2^{n+1}
+ = n2^{n+2}+2.
+\]
+Das ist die rechte Seite für $n+1$. Damit gilt die Formel für alle $n\ge1$.
+\end{enumerate}
+
+\textbf{Aufgabe 4.}
+\begin{enumerate}[label=\alph*)]
+\item Wählt man unabhängig aus beiden Gruppen je zwei Personen, erhält man $\binom62\binom52=15\cdot10=150$ Teams.
+\item Von allen Teams zieht man die Teams ab, die nur aus Gruppe A oder nur aus Gruppe B stammen: $\binom{11}4-\binom64-\binom54=330-15-5=310$ Teams.
+\end{enumerate}
+
+\textbf{Aufgabe 5.}
+\begin{enumerate}[label=\alph*)]
+\item Den Term mit $x^3$ liefert die Wahl von drei Faktoren $-x$ und drei Faktoren $2$. Sein Koeffizient ist $\binom63 2^3(-1)^3=-160$.
+\item Der Summand mit $j$ Faktoren $-2/x$ lautet $\binom6j(-2)^j x^{12-3j}$. Nur bei $j=4$ verschwindet der Exponent. Der konstante Term ist somit $\binom64(-2)^4=15\cdot16=240$.
+\end{enumerate}
+\end{document}

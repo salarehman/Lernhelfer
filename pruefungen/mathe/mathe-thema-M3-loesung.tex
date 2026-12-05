@@ -1,0 +1,62 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{siunitx}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.45em}
+\setlist[enumerate]{leftmargin=*,itemsep=0.35em}
+\newcommand{\Punkte}[1]{\hfill\textcolor{gray}{(#1 Punkte)}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\begin{document}
+\begin{center}
+{\Large\bfseries Lösungen -- Themeprüfung M3 -- Komplexe Zahlen und Polynome}
+\end{center}
+Die Lösungswege sind knapp gehalten; gleichwertige Begründungen sind möglich.
+
+\textbf{Aufgabe 1.}
+\begin{enumerate}[label=\alph*)]
+\item Erweitern mit dem konjugierten Nenner ergibt
+\[
+z=\frac{(3+i)(1+2i)}{(1-2i)(1+2i)}=\frac{1+7i}{5}=\frac15+\frac75i.
+\]
+\item Es gilt $\overline z=\frac15-\frac75i$ und $|z|=\sqrt{1+49}/5=\sqrt{2}$.
+\end{enumerate}
+
+\textbf{Aufgabe 2.}
+\begin{enumerate}[label=\alph*)]
+\item Der Punkt $(1,1)$ liegt auf der Winkelhalbierenden des ersten Quadranten und hat Abstand $\sqrt2$ vom Ursprung. Also gilt $1+i=\sqrt2 e^{i\pi/4}$.
+\item Potenzieren liefert $(1+i)^{10}=(\sqrt2)^{10}e^{i10\pi/4}=32e^{i\pi/2}=32i$, da sich die beiden Winkel um $2\pi$ unterscheiden.
+\end{enumerate}
+
+\textbf{Aufgabe 3.}
+\begin{enumerate}[label=\alph*)]
+\item Für $z=re^{i\varphi}$ muss $r^3=8$, also $r=2$, und $3\varphi\equiv\pi\pmod{2\pi}$ gelten. Für $0\le\varphi<2\pi$ sind das genau die Winkel $\pi/3$, $\pi$ und $5\pi/3$. Die Lösungen sind daher $2e^{i\pi/3}$, $2e^{i\pi}$ und $2e^{5i\pi/3}$. Jede erfüllt beide Bedingungen, und $z=0$ ist keine Lösung.
+\item Aus $2e^{i\varphi}=2\cos\varphi+2i\sin\varphi$ ergeben sich in derselben Reihenfolge $1+i\sqrt3$, $-2$ und $1-i\sqrt3$.
+\end{enumerate}
+
+\textbf{Aufgabe 4.}
+\begin{enumerate}[label=\alph*)]
+\item Nach Abzug von $x^2(x-2)$ bleibt $3x-4$, nach weiterem Abzug von $3(x-2)$ bleibt $2$. Somit gilt $p(x)=(x-2)(x^2+3)+2$; der Quotient ist $x^2+3$, der Rest $2$.
+\item Der Rest von $p(x)+c$ bei Division durch $x-2$ ist $2+c$. Er verschwindet genau für $c=-2$, womit die Eindeutigkeit folgt.
+\end{enumerate}
+
+\textbf{Aufgabe 5.}
+\begin{enumerate}[label=\alph*)]
+\item Da $q$ reelle Koeffizienten hat, tritt $1-i$ mit derselben Vielfachheit wie $1+i$ auf: Konjugieren überführt den einen Linearfaktor samt seiner Potenz in den anderen. Das Produkt der beiden Linearfaktoren ist $(x-1)^2+1=x^2-2x+2$. Sein Quadrat teilt $q$. Der normierte lineare Quotient ist $x+1$, wie der Vergleich des Koeffizienten von $x^4$ zeigt: In $(x^2-2x+2)^2(x+d)$ ist er $d-4=-3$. Folglich
+\[
+q(x)=(x^2-2x+2)^2(x+1).
+\]
+Der quadratische Faktor ist über $\R$ irreduzibel, da $(x-1)^2+1>0$ für alle $x\in\R$ gilt.
+\item Über $\C$ erhält man
+\[
+q(x)=(x-1-i)^2(x-1+i)^2(x+1).
+\]
+Die drei Nullstellen sind verschieden: $1+i$ und $1-i$ haben jeweils Vielfachheit $2$, $-1$ hat Vielfachheit $1$.
+\end{enumerate}
+\end{document}

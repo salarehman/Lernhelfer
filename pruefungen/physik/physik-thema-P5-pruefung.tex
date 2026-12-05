@@ -1,0 +1,74 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{siunitx}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\sisetup{locale=DE,per-mode=symbol,exponent-product=\cdot}
+\setlist[enumerate]{itemsep=0.3em,topsep=0.3em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.45em}
+\newcommand{\punkte}[1]{\hfill\textbf{(#1 Punkte)}}
+\begin{document}
+\begin{center}
+{\Large\bfseries Universität Basel -- Physik I}\par
+{\large Themeprüfung P5 -- Beschleunigte Bezugssysteme und Trägheitskräfte}\par
+\vspace{0.5em}
+Bearbeitungszeit: \qty{60}{\minute}\qquad Erreichbare Punktzahl: \textbf{30}
+\end{center}
+\textbf{Name:} \rule{7cm}{0.4pt}\hfill\textbf{Matrikelnummer:} \rule{3cm}{0.4pt}
+
+\textbf{Hinweise:} Begründen Sie Ihre Ansätze; geben Sie bei Zahlenresultaten die Einheiten und bei Vektoren die Richtungen an. Rechnen Sie auf separaten Blättern.
+$g=\qty{9.81}{\meter\per\second\squared}$. Luftwiderstand wird vernachlässigt.
+\begin{center}
+\begin{tabular}{c l c c}
+\toprule
+Nr. & Aufgabe & Erreichbar & Erreicht\\
+\midrule
+1 & Pendel im beschleunigten Wagen & 8 & \\
+2 & Waage im Aufzug & 7 & \\
+3 & Messkörper auf einer Drehscheibe & 8 & \\
+4 & Radiale Führung auf einer Drehscheibe & 7 & \\
+\midrule
+ & Total & 30 & \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section*{Aufgabe 1: Pendel im beschleunigten Wagen}\punkte{8}
+Ein Wagen beschleunigt geradlinig und konstant mit $a_0=\qty{2.40}{\meter\per\second\squared}$ nach rechts. Eine Masse $m=\qty{0.750}{\kilogram}$ hängt an einem leichten Faden und ist relativ zum Wagen in Ruhe.
+\begin{enumerate}[label=\alph*)]
+\item Geben Sie alle im Wagonsystem anzusetzenden Kräfte samt Richtungen an. Unterscheiden Sie reale Kräfte und Trägheitskraft. \textbf{(3 P.)}
+\item Berechnen Sie den Winkel des Fadens zur Vertikalen und die Fadenspannkraft. \textbf{(3 P.)}
+\item Welche Beschleunigung (Betrag und Richtung) hat die Masse unmittelbar nach dem Durchtrennen des Fadens im Wagen- und im Bodensystem? Geben Sie die Vektoren in Komponenten an. \textbf{(2 P.)}
+\end{enumerate}
+
+\section*{Aufgabe 2: Waage im Aufzug}\punkte{7}
+Eine Person der Masse $\qty{65.0}{\kilogram}$ steht auf einer Kraftmessplatte im Aufzug. Der Aufzug fährt nach oben: Zuerst beschleunigt er mit $\qty{1.60}{\meter\per\second\squared}$, dann fährt er konstant und zuletzt bremst er mit dem gleichen Beschleunigungsbetrag. Die Person bleibt auf der Platte.
+\begin{enumerate}[label=\alph*)]
+\item Stellen Sie im Aufzugssystem die vertikale Kräftebilanz für eine beliebige vorzeichenbehaftete Aufzugsbeschleunigung $a_z$ auf; $z$ zeigt nach oben. \textbf{(2 P.)}
+\item Welche Kraft zeigt die Messplatte in jeder der drei Phasen an? \textbf{(3 P.)}
+\item Was würde die Platte beim freien Fall des Aufzugs anzeigen? Warum ist die Person dann nicht kräftefrei? \textbf{(2 P.)}
+\end{enumerate}
+
+\newpage
+
+\section*{Aufgabe 3: Messkörper auf einer Drehscheibe}\punkte{8}
+Eine horizontale Scheibe dreht sich gleichförmig mit $\Omega=\qty{2.00}{\radian\per\second}$, von oben gesehen gegen den Uhrzeigersinn. Ein Körper mit $m=\qty{0.500}{\kilogram}$ wird im Abstand $r=\qty{0.800}{\meter}$ durch einen leichten horizontalen Faden zur Achse gehalten und ruht relativ zur Scheibe. Die Oberfläche ist reibungsfrei.
+\begin{enumerate}[label=\alph*)]
+\item Zeichnen oder beschreiben Sie die horizontale Kräftebilanz im Scheibensystem. Bestimmen Sie die Fadenspannkraft. \textbf{(3 P.)}
+\item Beim Durchtrennen des Fadens: Welche Geschwindigkeit und welche Beschleunigung hat der Körper unmittelbar danach im Laborsystem? \textbf{(3 P.)}
+\item Welche horizontale Beschleunigung hat er unmittelbar danach im Scheibensystem? Begründen Sie insbesondere, ob zu diesem Zeitpunkt eine Corioliskraft wirkt. \textbf{(2 P.)}
+\end{enumerate}
+
+\section*{Aufgabe 4: Radiale Führung auf einer Drehscheibe}\punkte{7}
+Eine horizontale Plattform rotiert gleichförmig mit $\Omega=\qty{1.50}{\radian\per\second}$ von oben gesehen gegen den Uhrzeigersinn. Ein Gleiter der Masse $\qty{0.400}{\kilogram}$ liegt in einer radialen, reibungsfreien Nut. Ein radial wirkender Antrieb hält seine Geschwindigkeit relativ zur Plattform bei $u=\qty{0.300}{\meter\per\second}$ nach aussen. Betrachten Sie $r=\qty{0.600}{\meter}$.
+\begin{enumerate}[label=\alph*)]
+\item Bestimmen Sie Betrag und Richtung der Corioliskraft im Plattformbezugssystem. \textbf{(2 P.)}
+\item Bestimmen Sie Betrag und Richtung der horizontalen Nutkraft und der radialen Antriebskraft. Begründen Sie Ihre Bilanz im Plattformbezugssystem. \textbf{(3 P.)}
+\item Wie ändern sich die Nutkraft und die Antriebskraft, wenn der Antrieb den Gleiter stattdessen mit demselben Geschwindigkeitsbetrag nach innen bewegt (bei gleichem $r$)? \textbf{(2 P.)}
+\end{enumerate}
+
+\clearpage
+\end{document}

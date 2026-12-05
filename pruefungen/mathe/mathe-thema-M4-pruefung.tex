@@ -1,0 +1,57 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{siunitx}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.45em}
+\setlist[enumerate]{leftmargin=*,itemsep=0.35em}
+\newcommand{\Punkte}[1]{\hfill\textcolor{gray}{(#1 Punkte)}}
+\newcommand{\R}{\mathbb{R}}
+\begin{document}
+\begin{center}
+{\Large\bfseries Themeprüfung M4 -- Differentialrechnung}\\
+Universität Basel, Mathematik \enspace\textbullet\enspace Arbeitszeit: \qty{45}{\minute} \enspace\textbullet\enspace Total: 20 Punkte
+\end{center}
+\textbf{Name:} \rule{7cm}{0.4pt}\hfill\textbf{Matrikelnummer:} \rule{3cm}{0.4pt}
+\begin{center}
+\begin{tabular}{c*{4}{c}c}
+\toprule Aufgabe & 1 & 2 & 3 & 4 & $\Sigma$ \\
+\midrule Punkte & 5 & 5 & 5 & 5 & 20 \\
+\bottomrule
+\end{tabular}
+\end{center}
+Begründen Sie Ihre Antworten.
+
+\section*{Aufgabe 1: Differenzierbarkeit}
+Für $a,b\in\R$ sei $f(x)=x+x^2$ für $x<0$, $f(0)=b$ und $f(x)=ax-x^2$ für $x>0$.
+\begin{enumerate}[label=\alph*)]
+\item Für welche $a,b$ ist $f$ in $0$ stetig? \Punkte{2}
+\item Für welche $a,b$ ist $f$ in $0$ differenzierbar? Verwenden Sie die einseitigen Differenzenquotienten und geben Sie gegebenenfalls $f'(0)$ an. \Punkte{3}
+\end{enumerate}
+
+\section*{Aufgabe 2: Lokale Extrema und Mittelwertsatz}
+Sei $g(x)=x^3-3x$ für $x\in\R$.
+\begin{enumerate}[label=\alph*)]
+\item Bestimmen und klassifizieren Sie alle lokalen Extremstellen von $g$. Geben Sie die zugehörigen Funktionswerte an. \Punkte{3}
+\item Prüfen Sie die Voraussetzungen des Mittelwertsatzes auf $[-2,2]$ und bestimmen Sie alle Stellen, die seine Schlussfolgerung erfüllen. \Punkte{2}
+\end{enumerate}
+
+\section*{Aufgabe 3: Höhere Ableitungen und Konvexität}
+Sei $h(x)=x^4-6x^2$ für $x\in\R$.
+\begin{enumerate}[label=\alph*)]
+\item Berechnen Sie $h''$ und $h'''$. \Punkte{2}
+\item Bestimmen Sie die maximalen offenen Intervalle strikter Konvexität bzw. strikter Konkavität sowie alle Wendepunkte. \Punkte{3}
+\end{enumerate}
+
+\section*{Aufgabe 4: Newtonverfahren}
+Zur Näherung von $\sqrt{5}$ wird das Newtonverfahren auf $q(x)=x^2-5$ mit $x_0=3$ angewandt.
+\begin{enumerate}[label=\alph*)]
+\item Leiten Sie die Iterationsformel her und berechnen Sie $x_1$ und $x_2$ exakt. \Punkte{2}
+\item Zeigen Sie, dass $\sqrt{5}\le x_{n+1}\le x_n$ gilt, wenn $x_n\ge\sqrt{5}$. Folgern Sie, dass $(x_n)$ gegen $\sqrt{5}$ konvergiert. \Punkte{3}
+\end{enumerate}
+\newpage
+\end{document}

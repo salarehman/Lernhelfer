@@ -1,0 +1,72 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{siunitx}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\sisetup{locale=DE,per-mode=symbol,exponent-product=\cdot}
+\setlist[enumerate]{itemsep=0.3em,topsep=0.3em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.45em}
+\newcommand{\punkte}[1]{\hfill\textbf{(#1 Punkte)}}
+\begin{document}
+\begin{center}
+{\Large\bfseries Universität Basel -- Physik I}\par
+{\large Mechanik und Wärmelehre -- Themeprüfung P10}\par
+{\large Wellen}\par
+\vspace{0.5em}
+Bearbeitungszeit: \qty{60}{\minute}\qquad Erreichbare Punktzahl: \textbf{30}
+\end{center}
+
+\textbf{Name:} \rule{7cm}{0.4pt}\hfill\textbf{Matrikelnummer:} \rule{3cm}{0.4pt}
+
+\textbf{Hinweise:} Begründen Sie Ihre Ansätze und geben Sie Zwischenschritte mit Einheiten an. Runden Sie erst das Endresultat sinnvoll.
+
+\begin{center}
+\begin{tabular}{c l c c}
+\toprule Nr. & Aufgabe & Erreichbar & Erreicht\\
+\midrule
+1 & Transversale Seilwelle & 8 & \\
+2 & Harmonische Wanderwelle & 6 & \\
+3 & Energietransport & 8 & \\
+4 & Dispersion und Wellenpaket & 8 & \\
+\midrule
+ & Total & 30 & \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section*{Aufgabe 1: Transversale Seilwelle}\punkte{8}
+Ein langes homogenes Seil der linearen Massendichte $\mu=\qty{0.020}{\kilogram\per\meter}$ steht unter der konstanten Zugkraft $F=\qty{72.0}{\newton}$. Die Querauslenkung ist $y(x,t)$; die Seilsteigung ist klein.
+\begin{enumerate}[label=\alph*)]
+\item Leiten Sie aus der vertikalen Kraftbilanz für ein kurzes Seilstück die Wellengleichung in der Klein-Auslenkungs-Näherung her. \punkte{4}
+\item Berechnen Sie die Ausbreitungsgeschwindigkeit und bestimmen Sie, wie sie sich bei verdoppelter Zugkraft ändert. \punkte{2}
+\item Bewegt sich ein markierter Seilpunkt mit dieser Geschwindigkeit in Ausbreitungsrichtung? Erklären Sie den Unterschied zur Bewegung des Wellenmusters. \punkte{2}
+\end{enumerate}
+
+\section*{Aufgabe 2: Harmonische Wanderwelle}\punkte{6}
+Auf dem Seil aus Aufgabe 1 läuft ohne Reflexion eine harmonische Welle in positiver $x$-Richtung. Ihre Frequenz ist $f=\qty{15.0}{\hertz}$ und ihre Amplitude $A=\qty{1.50}{\centi\meter}$. Bei $x=0$, $t=0$ ist die Auslenkung maximal und positiv.
+\begin{enumerate}[label=\alph*)]
+\item Bestimmen Sie die Wellenlänge und die Wellenzahl und geben Sie eine passende Funktion $y(x,t)$ an. \punkte{3}
+\item Bestimmen Sie die maximale Quergeschwindigkeit eines Seilpunkts. Welche Phasenbeziehung besteht zwischen zwei Punkten im Abstand $\lambda/4$ bei festem Zeitpunkt? \punkte{3}
+\end{enumerate}
+
+\section*{Aufgabe 3: Energietransport}\punkte{8}
+Betrachten Sie dieselbe rechtslaufende Welle wie in Aufgabe 2. Die Leistung über einen Seilquerschnitt in positiver $x$-Richtung ist im linearen Seilmodell $P(x,t)=-F\,\partial_x y\,\partial_t y$.
+\begin{enumerate}[label=\alph*)]
+\item Leiten Sie aus diesem Ausdruck die zeitlich gemittelte Leistung $\overline P$ her und berechnen Sie sie. \punkte{4}
+\item Welche Energie passiert den Querschnitt während $\Delta t=\qty{3.00}{\second}$? Begründen Sie die Verwendung des zeitlichen Mittels. \punkte{2}
+\item Wie ändert sich die mittlere Leistung, wenn nur die Amplitude verdoppelt wird? Begründen Sie anhand der Leistungsformel. \punkte{2}
+\end{enumerate}
+
+\section*{Aufgabe 4: Dispersion und Wellenpaket}\punkte{8}
+In einem anderen Medium haben rechtslaufende Wellen die Dispersionsrelation $\omega(k)=\alpha k^2$ für $k>0$, mit $\alpha=\qty{1.50}{\meter\squared\per\second}$. Ein schmalbandiges Wellenpaket ist um $k_0=\qty{4.00}{\radian\per\meter}$ zentriert.
+\begin{enumerate}[label=\alph*)]
+\item Bestimmen Sie die Phasen- und Gruppengeschwindigkeit bei $k_0$. Welche gehört zur Hüllkurve? \punkte{3}
+\item Zum Zeitpunkt $t=0$ liegt das Hüllkurvenmaximum bei $x=0$, und dort befindet sich auch ein Trägerwellenberg. Wann erreicht das Paketmaximum $x=\qty{18.0}{\meter}$ und wann erreicht dieselbe Trägerphase diesen Ort im Trägermodell? \punkte{2}
+\item Erklären Sie, warum ein Paket endlicher Bandbreite in diesem Medium seine Form ändern kann, auf dem idealen Seil aus Aufgabe 1 dagegen nicht (jeweils nur rechtslaufende Komponenten). \punkte{3}
+\end{enumerate}
+
+\clearpage
+\end{document}

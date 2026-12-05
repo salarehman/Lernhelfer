@@ -1,0 +1,74 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{siunitx}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\sisetup{locale=DE,per-mode=symbol,exponent-product=\cdot}
+\setlist[enumerate]{itemsep=0.3em,topsep=0.3em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.45em}
+\newcommand{\punkte}[1]{\hfill\textbf{(#1 Punkte)}}
+\begin{document}
+\begin{center}
+{\Large\bfseries Universität Basel -- Physik I}\par
+{\large Themeprüfung P4 -- Gravitation}\par
+\vspace{0.5em}
+Bearbeitungszeit: \qty{60}{\minute}\qquad Erreichbare Punktzahl: \textbf{30}
+\end{center}
+\textbf{Name:} \rule{7cm}{0.4pt}\hfill\textbf{Matrikelnummer:} \rule{3cm}{0.4pt}
+
+\textbf{Hinweise:} Begründen Sie Ihre Ansätze; geben Sie bei Zahlenresultaten die Einheiten und bei Vektoren die Richtungen an. Rechnen Sie auf separaten Blättern.
+$G=\qty{6.674e-11}{\newton\meter\squared\per\kilogram\squared}$. Für das Potential gilt $\Phi(\infty)=0$.
+\begin{center}
+\begin{tabular}{c l c c}
+\toprule
+Nr. & Aufgabe & Erreichbar & Erreicht\\
+\midrule
+1 & Feld und Potential eines Asteroiden & 7 & \\
+2 & Homogene Kugel & 8 & \\
+3 & Elliptische Planetenbahn & 8 & \\
+4 & Gezeiten entlang der Erde--Mond-Achse & 7 & \\
+\midrule
+ & Total & 30 & \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section*{Aufgabe 1: Feld und Potential eines Asteroiden}\punkte{7}
+Ein kugelsymmetrischer Asteroid mit Masse $M=\qty{8.00e20}{\kilogram}$ und Radius $\qty{1.00e6}{\meter}$ befindet sich isoliert im All. Eine Sonde der Masse $m=\qty{120}{\kilogram}$ wird quasistatisch von $r_1=\qty{2.00e6}{\meter}$ nach $r_2=\qty{4.00e6}{\meter}$ gebracht; $r$ bezeichnet den Abstand vom Mittelpunkt.
+\begin{enumerate}[label=\alph*)]
+\item Geben Sie das Gravitationsfeld $\vec g(r)$ ausserhalb des Asteroiden an und berechnen Sie dessen Betrag bei $r_1$. \textbf{(2 P.)}
+\item Leiten Sie $\Phi(r)$ aus $\vec g(r)$ her und bestimmen Sie das Potential bei $r_1$ und $r_2$. \textbf{(3 P.)}
+\item Berechnen Sie die Arbeit der äusseren Kraft beim Transport. Ist die Arbeit der Gravitation positiv oder negativ? \textbf{(2 P.)}
+\end{enumerate}
+
+\section*{Aufgabe 2: Homogene Kugel}\punkte{8}
+Eine homogene Vollkugel hat Masse $M$ und Radius $R$. Antworten Sie symbolisch. Der Newtonsche Kugelsatz darf verwendet werden.
+\begin{enumerate}[label=\alph*)]
+\item Leiten Sie die radiale Feldkomponente $g_r=\vec g\cdot\hat r$ innerhalb und ausserhalb der Kugel her. Ist das Feld an der Oberfläche stetig? \textbf{(3 P.)}
+\item Bestimmen Sie $\Phi(r)$ für $0\le r\le R$ durch Anschluss an das äussere Potential. \textbf{(3 P.)}
+\item Wie viel Energie pro Masseneinheit muss mindestens zugeführt werden, um eine anfangs ruhende Testmasse vom Kugelmittelpunkt bis ins Unendliche zu bringen? Vergleichen Sie mit einem Start an der Oberfläche. \textbf{(2 P.)}
+\end{enumerate}
+
+\newpage
+
+\section*{Aufgabe 3: Elliptische Planetenbahn}\punkte{8}
+Ein Planet vernachlässigbarer Masse umläuft einen Stern der Masse $M=\qty{1.50e30}{\kilogram}$. Die grosse Halbachse seiner Bahn beträgt $a=\qty{1.20e11}{\meter}$, die Exzentrizität $e=\num{0.250}$.
+\begin{enumerate}[label=\alph*)]
+\item Berechnen Sie den kleinsten und den grössten Abstand vom Stern ($r_\mathrm{p}$ und $r_\mathrm{a}$). \textbf{(2 P.)}
+\item Berechnen Sie die Umlaufzeit in Sekunden und in Tagen ($\qty{1}{\day}=\qty{86400}{\second}$). \textbf{(2 P.)}
+\item Begründen Sie mit der Drehimpulserhaltung, wie sich die Bahngeschwindigkeiten an diesen beiden Punkten verhalten. Berechnen Sie beide Beträge mithilfe der Energieerhaltung. \textbf{(4 P.)}
+\end{enumerate}
+
+\section*{Aufgabe 4: Gezeiten entlang der Erde--Mond-Achse}\punkte{7}
+Der Mond habe die Masse $M_\mathrm{M}=\qty{7.35e22}{\kilogram}$ und sei $d=\qty{3.84e8}{\meter}$ vom Erdmittelpunkt entfernt. Der Erdradius ist $R_\mathrm{E}=\qty{6.37e6}{\meter}$. Betrachten Sie nur den Mondbeitrag in einem mit dem Erdmittelpunkt frei fallenden, nicht mitrotierenden Bezugssystem. Positive $x$-Richtung ist vom Erdmittelpunkt zum Mond.
+\begin{enumerate}[label=\alph*)]
+\item Stellen Sie die exakte relative Beschleunigung $a_\mathrm{rel}(x)$ für die Punkte zwischen $x=-R_\mathrm{E}$ und $x=+R_\mathrm{E}$ auf. Geben Sie die Richtungen an beiden Endpunkten an. \textbf{(3 P.)}
+\item Entwickeln Sie das Ergebnis bis zur ersten Ordnung in $x/d$ und berechnen Sie den Betrag der Gezeitenbeschleunigung an der Oberfläche in dieser Näherung. \textbf{(3 P.)}
+\item Um welchen Faktor ändert sich dieser Betrag in der Näherung erster Ordnung bei doppeltem Mondabstand? \textbf{(1 P.)}
+\end{enumerate}
+
+\clearpage
+\end{document}
