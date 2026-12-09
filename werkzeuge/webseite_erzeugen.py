@@ -74,6 +74,9 @@ def pruefung_titel(fach: str, pruefung_stem: str, tex_pfad: Path | None, notizbu
 
     typ = typ_label(pruefung_stem)
 
+    def norm(s: str) -> str:
+        return s.replace("Themeprüfung", "Themenprüfung")
+
     if tex_pfad and tex_pfad.exists() and not notizbuch:
         txt = tex_pfad.read_text(encoding="utf-8", errors="replace")
         m = re.search(r"\\begin\{center\}(.*?)\\end\{center\}", txt, re.S)
@@ -90,9 +93,9 @@ def pruefung_titel(fach: str, pruefung_stem: str, tex_pfad: Path | None, notizbu
         if zeilen:
             letzte = zeilen[-1]
             if marker.search(letzte):
-                return letzte
-            return f"{typ} · {letzte}"
-    return typ
+                return norm(letzte)
+            return norm(f"{typ} · {letzte}")
+    return norm(typ)
 
 
 def blatt_themen(fach: str, nummer: int) -> str:
