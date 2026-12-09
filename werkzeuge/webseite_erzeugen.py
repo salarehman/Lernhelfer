@@ -1,16 +1,13 @@
 #!/usr/bin/env python3
 """webseite_erzeugen.py — erzeugt index.html (Landing-Page) für die Lernhelfer-PDFs.
 
-Die Seite listet jede Fach/Blatt-Kombination als grossen, antippbaren Eintrag,
-der die fertige PDF direkt im Browser öffnet — bewusst ohne git, ohne Ordner,
-ohne Fachsprache: Eine einzige URL, zum Teilen mit Kommilitonen.
+Redesign: beschreibende Titel statt wiederholter Button-Texte ("Prüfung öffnen" / "als PDF öffnen"),
+weniger Button-Gewusel:
+  - Blätter  -> eine Karte pro Blatt, Untertitel = Themen aus aufgaben/`% titel:`-Metadaten.
+  - Prüfungen -> EINE Karte pro Prüfung (Prüfung + Lösungen gruppiert), Titel aus der
+    `.tex`-Datei, zwei kleine Aktionen "Prüfung" / "Lösungen".
 
-Aufruf (Repo-Wurzelverzeichnis):
-    python3 werkzeuge/webseite_erzeugen.py   # schreibt / überschreibt index.html
-
-Danach baut eine GitHub-Action diesen Inhalt als Pages-Site (Quelle: main,
-Ordner: /), sodass https://<user>.github.io/Lernhelfer/ die aktuelle Indexseite
-plus alle out/<fach>/<blatt>-lernhelfer.pdf direkt ausliefert.
+Aufruf (Repo-Wurzel): python3 werkzeuge/webseite_erzeugen.py   # überschreibt index.html
 """
 
 from __future__ import annotations
@@ -21,77 +18,184 @@ from pathlib import Path
 
 WURZEL = Path(__file__).resolve().parent.parent
 OUT = WURZEL / "out"
+AUFGABEN = WURZEL / "aufgaben"
+PRUF_DIR = WURZEL / "pruefungen"
 
-FACH_NAME = {"mathe": "Mathematik", "physik": "Physik", "chemie": "Chemie"}
+FACH_NAME = {
+    "mathe": "Mathematik",
+    "physik": "Physik",
+    "chemie": "Chemie",
+    "programmierung": "Programmierung (GdP)",
+}
 FACH_BESCHR = {
     "mathe": "Mathematische Methoden I",
     "physik": "Physik I",
     "chemie": "Chemie",
-}
-PRUF = {
-    "mathe": ("Mathematik", "Übungsklausuren (ganzer Stoff, mit Lösungsanhang)"),
-    "chemie": ("Chemie", "Übungsklausuren (ganzer Stoff, mit Lösungsanhang)"),
-    "physik": ("Physik", "Übungsklausuren (ganzer Stoff, mit Lösungsanhang)"),
-    "programmierung": ("Programmierung (GdP)", "Probeprüfungen als Jupyter-Notebooks (Java-Stoff in Python)"),
+    "programmierung": "Probeprüfungen als Jupyter-Notebooks (Java-Stoff in Python)",
 }
 
+_META = re.compile(
+    r"Universität|Universitaet|Basel|Arbeitszeit|Bearbeitungszeit|"
+    r"Matrikelnummer|Name:|Punkte|Total:|Datum",
+    re.I,
+)
 
-def pruefung_pfade() -> dict[str, list[str]]:
-    """pruefungen/<fach> -> relativ angeordnete Pfade: Prüfungen zuerst, dann Lösungen, dann Notebooks."""
-    erg = {}
-    pdir = WURZEL / "pruefungen"
-    if not pdir.is_dir():
-        return erg
-    for sub in sorted(pdir.iterdir()):
-        if not sub.is_dir():
+
+def _berabeite_center_zeile(zeile: str) -> str:
+    """Bereinigt eine zentrierte Titelzeile: entfernt \\, \\[3pt], \\par, {}-Klammern und Grössen-Makros."""
+    z = re.sub(r"\\\\\[[^]]*\]?$", "", zeile)   # angehängtes \\[3pt]
+    z = re.sub(r"\\\\\*?$", "", z)              # angehängtes \\
+    z = re.sub(r"\\par\s*$", "", z)             # angehängtes \par
+    z = re.sub(r"\[[0-9.]+\s*(?:pt|em|cm|ex)\]", "", z)  # optionale Spacing-Werte
+    z = re.sub(r"[{}]", "", z)
+    z = re.sub(r"\\(?:Large|LARGE|large|textbf|bfseries|itshape|small|\s*)", "", z)
+    z = z.replace("--", "–").strip()
+    return z
+
+
+def pruefung_titel(fach: str, pruefung_stem: str, tex_pfad: Path | None, notizbuch: bool) -> str:
+    """Beschreibender Titel für eine Prüfungs-Gruppe (Prüfung oder Notebook).
+
+    Bevorzugt den letzten nicht-Metadaten-Titel aus der zugehörigen `.tex`-Datei.
+    Wenn dieser keinen Prüfungs-Marker enthält (z. B. nur ein Thema), wird der
+    Typ aus dem Dateinamen ausgelesen und vorangestellt ("Themeprüfung P11 · …").
+    """
+    marker = re.compile(r"Prüfung|Pruefung|Klausur|Aussichtspruefung|Aussichtsprüfung", re.I)
+
+    def typ_label(stem: str) -> str:
+        m = re.search(r"thema[-_]?[MP]\d+", stem)
+        if m:
+            return "Themeprüfung " + m.group(0).split("thema")[-1].lstrip("-").upper()
+        m = re.search(r"(?:pruefung|aussichtspruefung)[_-]?(\d+)", stem)
+        if m:
+            kurz = "Aussichtsprüfung" if "aussichts" in stem.lower() else "Übungsprüfung"
+            return f"{kurz} {int(m.group(1))}"
+        return FACH_NAME.get(fach, fach.capitalize())
+
+    typ = typ_label(pruefung_stem)
+
+    if tex_pfad and tex_pfad.exists() and not notizbuch:
+        txt = tex_pfad.read_text(encoding="utf-8", errors="replace")
+        m = re.search(r"\\begin\{center\}(.*?)\\end\{center\}", txt, re.S)
+        block = m.group(1) if m else ""
+        zeilen = []
+        for roh in block.splitlines():
+            z = _berabeite_center_zeile(roh)
+            if not z or z.startswith(("vspace", "medskip", "hspace", "bigskip", "smallskip")) \
+                    or _META.search(z):
+                continue
+            if z.startswith("Einführung in") and len(zeilen) >= 1:
+                continue
+            zeilen.append(z)
+        if zeilen:
+            letzte = zeilen[-1]
+            if marker.search(letzte):
+                return letzte
+            return f"{typ} · {letzte}"
+    return typ
+
+
+def blatt_themen(fach: str, nummer: int) -> str:
+    """Sammelt die Themen eines Blatts aus den aufgaben/ `% titel:`-Metadaten."""
+    base = AUFGABEN / fach / f"blatt{nummer:02d}"
+    if not base.is_dir():
+        return ""
+    themen = []
+    for tf in sorted(base.glob("*/theorie.tex")):
+        erste = Path(tf).read_text(encoding="utf-8", errors="replace").splitlines() or [""]
+        zeile = erste[0].strip()
+        if not zeile.startswith("%"):
             continue
-        pdfs = sorted(sub.glob("*.pdf"))
-        exams = [p for p in pdfs if "pruefung" in p.name]
-        loesungen = [p for p in pdfs if "loesung" in p.name]
-        nbs = sorted(sub.glob("*.ipynb"))
-        files = exams + loesungen + nbs
-        if files:
-            erg[sub.name] = [p.relative_to(WURZEL).as_posix() for p in files]
+        wert = zeile.lstrip("%").strip()
+        # "Blatt 1, A1: Messgenauigkeit ..." -> nur das Thema
+        wert = re.sub(r"^titel:\s*", "", wert, flags=re.I)
+        wert = re.sub(r"^Blatt\s+\d+,\s*A\S*\s*:?\s*", "", wert, flags=re.I)
+        wert = re.sub(r"^A\d+\s*/\s*A\d+\s*:\s*", "", wert, flags=re.I)
+        wert = re.sub(r"^A\d+\s*:\s*", "", wert, flags=re.I)
+        wert = wert.strip().rstrip(",")
+        if wert and wert not in themen:
+            themen.append(wert)
+        if len(themen) >= 6:
+            themen.append("…")
+            break
+    sep = " · " if fach in ("physik",) else " · "
+    return sep.join(themen)
+
+
+def pruefung_gruppen() -> dict[str, list[dict]]:
+    """fach -> gruppierte Prüfungen/Notizbücher (Prüfung+Lösung in eine Gruppe)."""
+    erg: dict[str, list[dict]] = {}
+    if not PRUF_DIR.is_dir():
+        return erg
+    gruppen: dict[tuple, dict] = {}
+    for q in sorted(PRUF_DIR.rglob("*")):
+        if not q.is_file() or q.suffix.lower() not in (".pdf", ".ipynb"):
+            continue
+        fach = q.parent.name
+        stem = q.stem
+        kind = "loesung" if "-loesung" in q.name else "pruefung"
+        # Basis ohne das Suffix -pruefung/-loesung, aber MIT der laufenden Nummer:
+        #  chemie-pruefung-01 -> chemie-01   |  mathe-thema-M1-pruefung -> mathe-thema-M1
+        base = re.sub(r"-(?:pruefung|loesung)(-\d+)?$", lambda m: m.group(1) or "", stem)
+        schluessel = (fach, base)
+        g = gruppen.setdefault(schluessel, {"fach": fach, "base": base, "kind": set()})
+        if q.suffix.lower() == ".pdf":
+            g.setdefault("pdfs", []).append((kind, q.relative_to(WURZEL).as_posix()))
+        else:
+            g.setdefault("nbs", []).append((kind, q.relative_to(WURZEL).as_posix()))
+    for (fach, base), g in gruppen.items():
+        erg.setdefault(fach, []).append(g)
     return erg
 
 
-def _pruefungen_html(pruefungen: dict[str, list[str]]) -> str:
-    if not pruefungen:
+def _pruefaktion_label(kind: str, notizbuch: bool) -> str:
+    if kind == "loesung":
+        return "Lösung" if notizbuch else "Lösungen"
+    return "Notebook" if notizbuch else "Prüfung"
+
+
+def _pruefungen_html(gruppen: dict[str, list[dict]]) -> str:
+    if not gruppen:
         return ""
     secs = []
-    for sub in sorted(pruefungen):
-        name, beschr = PRUF.get(sub, (sub.capitalize(), ""))
-        eintr = ""
-        for path in pruefungen[sub]:
-            if path.endswith(".pdf"):
-                ist_loesung = "loesung" in path.lower()
-                label = "Lösungen" if ist_loesung else "Prüfung"
-                eintr += (
-                    f'<a class="blatt" href="{html.escape(path)}" target="_blank" rel="noopener">'
-                    f'{label} öffnen<small>{html.escape(Path(path).name)}</small></a>\n'
-                )
-            else:
-                blob = f"https://github.com/salarehman/Lernhelfer/blob/main/{path}"
-                eintr += (
-                    f'<a class="blatt" href="{blob}" target="_blank" rel="noopener">'
-                    f'Notebook ansehen<small>in GitHub rendern</small></a>\n'
-                    f'<a class="blatt" href="{html.escape(path)}" download>'
-                    f'Notebook laden<small>{html.escape(Path(path).name)}</small></a>\n'
-                )
-        title = f'<h2><span class="badge">{html.escape(name)}</span></h2>'
+    for fach in sorted(gruppen):
+        name = FACH_NAME.get(fach, fach.capitalize())
+        karten = []
+        for g in gruppen[fach]:
+            notizbuch = bool(g.get("nbs")) and not g.get("pdfs")
+            quellen = g.get("nbs") if notizbuch else g.get("pdfs", [])
+            pruefung = next((p for k, p in quellen if k == "pruefung"), None)
+            loesung = next((p for k, p in quellen if k == "loesung"), None)
+            pruefung_stem = Path(pruefung).stem if pruefung else g["base"]
+            tex = PRUF_DIR / fach / (pruefung_stem + ".tex")
+            titel = pruefung_titel(fach, pruefung_stem, tex, notizbuch)
+            href = html.escape(pruefung or "")
+            # Prüfung zuerst, dann Lösungen (stabile Reihenfolge)
+            geordnet = [p for k, p in quellen if k == "pruefung"] + [p for k, p in quellen if k == "loesung"]
+            aktionen = "".join(
+                f'<a class="pill" href="{html.escape(pfad)}" target="_blank" rel="noopener">'
+                f'{_pruefaktion_label("loesung" if "loesung" in pfad else "pruefung", notizbuch)}</a>'
+                for pfad in geordnet
+            )
+            karten.append(
+                f'<article class="pruef-card">'
+                f'<a class="pruef-title" href="{href}" target="_blank" rel="noopener">{html.escape(titel)}</a>'
+                f'<div class="pruef-actions">{aktionen}</div>'
+                f'</article>'
+            )
+        beschr = FACH_BESCHR.get(fach, "")
         beschr_html = f'<p class="beschr">{html.escape(beschr)}</p>' if beschr else ""
         secs.append(
-            f'<section class="fach pruefung">{title}{beschr_html}'
-            f'<div class="blatt-list">{eintr}</div></section>'
+            f'<section class="fach pruefung"><h2><span class="badge">{html.escape(name)}</span>'
+            f'<span class="anz">{len(karten)}</span></h2>{beschr_html}'
+            f'<div class="pruef-list">{"".join(karten)}</div></section>'
         )
-    return ('<section id="pruefungen">'
-            '<h2 class="meta-title">Prüfungen &amp; Probeprüfungen</h2>'
+    return ('<section id="pruefungen"><h2 class="meta-title">Prüfungen &amp; Probeprüfungen</h2>'
             + "".join(secs) + "</section>")
 
 
 def blatt_sammlung() -> dict[str, dict[int, str]]:
-    """fach -> {blattnummer: relativer PDF-Pfad}."""
-    erg = {}
+    erg: dict[str, dict[int, str]] = {}
     if not OUT.is_dir():
         return erg
     for f in sorted(OUT.iterdir()):
@@ -107,27 +211,27 @@ def blatt_sammlung() -> dict[str, dict[int, str]]:
     return erg
 
 
-def baue(blätter, pruefungen) -> str:
+def baue(blaetter, pruefungen) -> str:
     fach_html = []
-    for fach, subs in blätter.items():
+    for fach, subs in blaetter.items():
         name = FACH_NAME.get(fach, fach)
         beschr = FACH_BESCHR.get(fach, "")
         eintraege = ""
         for num in sorted(subs):
             href = html.escape(subs[num])
+            themen = blatt_themen(fach, num)
+            sub = f'<span class="card-sub">{html.escape(themen)}</span>' if themen else ""
             eintraege += (
                 f'<a class="blatt" href="{href}" target="_blank" rel="noopener">'
-                f"Blatt {num}<small>als PDF öffnen</small></a>\n"
+                f'<span class="card-title">Blatt {num}</span>{sub}</a>\n'
             )
         fach_html.append(
-            f'<section class="fach">'
-            f'<h2><span class="badge">{html.escape(name)}</span></h2>'
-            f'{f"<p class=\u0022beschr\u0022>{html.escape(beschr)}</p>" if beschr else ""}'
-            f'<div class="blatt-list">{eintraege}</div>'
-            f"</section>"
+            f'<section class="fach"><h2><span class="badge">{html.escape(name)}</span></h2>'
+            f'{f"<p class=\\u0022beschr\\u0022>{html.escape(beschr)}</p>" if beschr else ""}'
+            f'<div class="blatt-list">{eintraege}</div></section>'
         )
     faecher = "\n".join(fach_html)
-    pruefungen_html = _pruefungen_html(pruefungen)
+    pruf_html = _pruefungen_html(pruefungen)
     return f"""<!DOCTYPE html>
 <html lang="de-CH">
 <head>
@@ -141,30 +245,42 @@ def baue(blätter, pruefungen) -> str:
           background:var(--bg); color:var(--text); line-height:1.5; -webkit-text-size-adjust:100%; }}
   header {{ background:linear-gradient(135deg,#1e3a8a,#2a6df4); color:#fff; padding:2.4rem 1.2rem; text-align:center; }}
   header h1 {{ margin:0 0 .4rem; font-size:1.75rem; }}
-  header p {{ margin:0 auto; opacity:.94; font-size:1.05rem; max-width:540px; }}
-  main {{ max-width:780px; margin:0 auto; padding:1.4rem 1.2rem; }}
-  .fach {{ margin:1.8rem 0; }}
-  .fach > h2 {{ font-size:1.3rem; margin:0 0 .1rem; color:#23304d; }}
+  header p {{ margin:0 auto; opacity:.94; font-size:1.05rem; max-width:560px; }}
+  main {{ max-width:820px; margin:0 auto; padding:1.4rem 1.2rem; }}
+  .fach {{ margin:1.9rem 0; }}
+  .fach > h2 {{ font-size:1.25rem; margin:0 0 .1rem; color:#23304d; display:flex; align-items:center; gap:.5rem; }}
+  .badge {{ background:var(--akzent); color:#fff; font-size:.72rem; letter-spacing:.04em;
+           padding:.18rem .55rem; border-radius:999px; text-transform:uppercase; }}
+  .anz {{ color:#8a97ad; font-weight:600; font-size:.82rem; }}
   .beschr {{ color:#5b6b82; font-size:.94rem; margin:0 0 .9rem; }}
-  .blatt-list {{ display:grid; grid-template-columns:repeat(auto-fill,minmax(185px,1fr)); gap:.65rem; }}
-  a.blatt {{ display:block; background:var(--karte); border:1px solid #e2e8f2; border-radius:.75rem;
-             padding:.75rem .9rem; text-decoration:none; color:var(--text); font-weight:600;
+  .blatt-list {{ display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:.65rem; }}
+  a.blatt {{ display:block; background:var(--karte); border:1px solid #e2e8f2; border-radius:.8rem;
+             padding:.7rem .85rem; text-decoration:none; color:var(--text); font-weight:700;
              box-shadow:0 1px 2px rgb(0 0 0/4%); transition:transform .06s,box-shadow .15s,border-color .15s; }}
   a.blatt:hover, a.blatt:focus {{ transform:translateY(-2px); box-shadow:0 4px 12px rgb(18 52 120/12%); border-color:var(--akzent); }}
-  a.blatt small {{ display:block; font-weight:400; color:#62708a; font-size:.82rem; margin-top:.15rem; }}
-  .meta-title {{ margin:2.2rem 0 .2rem; font-size:1.2rem; color:#23304d; }}
-  .pruefung {{ margin-top:1rem; }}
+  .card-title {{ display:block; }}
+  a.blatt .card-sub {{ display:block; font-weight:400; color:#5b6b82; font-size:.78rem; line-height:1.35; margin-top:.22rem; }}
+  .meta-title {{ margin:2.4rem 0 .2rem; font-size:1.2rem; color:#23304d; }}
+  .pruef-list {{ display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:.65rem; }}
+  .pruef-card {{ background:var(--karte); border:1px solid #e2e8f2; border-radius:.8rem; padding:.7rem .85rem;
+                 box-shadow:0 1px 2px rgb(0 0 0/4%); display:flex; flex-direction:column; gap:.5rem; }}
+  .pruef-title {{ color:var(--text); font-weight:700; text-decoration:none; line-height:1.3; }}
+  .pruef-title:hover {{ color:var(--akzent); text-decoration:underline; }}
+  .pruef-actions {{ display:flex; gap:.4rem; }}
+  .pill {{ background:#eef3fc; color:#1c4ed8; border:1px solid #d6e2f5; border-radius:999px;
+          padding:.22rem .62rem; font-size:.78rem; font-weight:600; text-decoration:none; }}
+  .pill:hover {{ background:#e0eafe; }}
   footer {{ text-align:center; color:#71809a; font-size:.84rem; padding:1.8rem 1rem 2.6rem; }}
 </style>
 </head>
 <body>
 <header>
   <h1>Lernhelfer</h1>
-  <p>Vollständig gerechnete Übungsblätter von Mathe, Physik und Chemie — einfach antippen, PDF öffnet direkt.</p>
+  <p>Vollständig gerechnete Übungsblätter und Prüfungen von Mathe, Physik und Chemie — einfach antippen, PDF öffnet direkt.</p>
 </header>
 <main>
 {faecher}
-{pruefungen_html}
+{pruf_html}
 </main>
 <footer>Neu aufgetauchte Blätter landen automatisch hier.</footer>
 </body>
@@ -173,15 +289,14 @@ def baue(blätter, pruefungen) -> str:
 
 
 def main() -> int:
-    blätter = blatt_sammlung()
-    pruefungen = pruefung_pfade()
-    if not blätter and not pruefungen:
+    blaetter = blatt_sammlung()
+    pruefungen = pruefung_gruppen()
+    if not blaetter and not pruefungen:
         print("Warnung: keine PDFs/Prüfungen gefunden — Seite wird leer.", file=__import__("sys").stderr)
-    out = WURZEL / "index.html"
-    out.write_text(baue(blätter, pruefungen), encoding="utf-8")
-    print(f"index.html geschrieben: {len(blätter)} Fächer, "
-          f"{sum(len(v) for v in blätter.values())} Blätter, "
-          f"{sum(len(v) for v in pruefungen.values())} Prüfungen/Notebooks.")
+    (WURZEL / "index.html").write_text(baue(blaetter, pruefungen), encoding="utf-8")
+    print(f"index.html geschrieben: {len(blaetter)} Fächer-Blöcke, "
+          f"{sum(len(v) for v in blaetter.values())} Blätter, "
+          f"{sum(len(v) for v in pruefungen.values())} Prüfungs-/Notebook-Gruppen.")
     return 0
 
 
