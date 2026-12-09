@@ -96,7 +96,7 @@ def pruefung_titel(fach: str, pruefung_stem: str, tex_pfad: Path | None, notizbu
 
 
 def blatt_themen(fach: str, nummer: int) -> str:
-    """Sammelt die Themen eines Blatts aus den aufgaben/ `% titel:`-Metadaten."""
+    """Kurzfassung der Blatt-Themen (max. 2, auf Wortgrenze gekürzt) aus den `% titel:`-Metadaten."""
     base = AUFGABEN / fach / f"blatt{nummer:02d}"
     if not base.is_dir():
         return ""
@@ -107,19 +107,19 @@ def blatt_themen(fach: str, nummer: int) -> str:
         if not zeile.startswith("%"):
             continue
         wert = zeile.lstrip("%").strip()
-        # "Blatt 1, A1: Messgenauigkeit ..." -> nur das Thema
         wert = re.sub(r"^titel:\s*", "", wert, flags=re.I)
         wert = re.sub(r"^Blatt\s+\d+,\s*A\S*\s*:?\s*", "", wert, flags=re.I)
-        wert = re.sub(r"^A\d+\s*/\s*A\d+\s*:\s*", "", wert, flags=re.I)
-        wert = re.sub(r"^A\d+\s*:\s*", "", wert, flags=re.I)
-        wert = wert.strip().rstrip(",")
+        wert = re.sub(r"^A\d+\s*(?:/\s*A\d+\s*)?[:.]?\s*", "", wert, flags=re.I)
+        # kompakt: nach "/" oder ":" abschneiden ("Monoisotopische Elemente / A7: Isotope" -> erster Teil)
+        wert = re.split(r"[ /]", wert)[0].strip().rstrip(".,;")
+        # auf Wortgrenze kürzen
+        if len(wert) > 34:
+            wert = wert[:34].rsplit(" ", 1)[0].rstrip(" ,-") + "…"
         if wert and wert not in themen:
             themen.append(wert)
-        if len(themen) >= 6:
-            themen.append("…")
+        if len(themen) >= 2:
             break
-    sep = " · " if fach in ("physik",) else " · "
-    return sep.join(themen)
+    return " · ".join(themen)
 
 
 def pruefung_gruppen() -> dict[str, list[dict]]:
@@ -253,13 +253,13 @@ def baue(blaetter, pruefungen) -> str:
            padding:.18rem .55rem; border-radius:999px; text-transform:uppercase; }}
   .anz {{ color:#8a97ad; font-weight:600; font-size:.82rem; }}
   .beschr {{ color:#5b6b82; font-size:.94rem; margin:0 0 .9rem; }}
-  .blatt-list {{ display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:.65rem; }}
-  a.blatt {{ display:block; background:var(--karte); border:1px solid #e2e8f2; border-radius:.8rem;
-             padding:.7rem .85rem; text-decoration:none; color:var(--text); font-weight:700;
+  .blatt-list {{ display:grid; grid-template-columns:repeat(auto-fill,minmax(170px,1fr)); gap:.6rem; }}
+  a.blatt {{ display:block; background:var(--karte); border:1px solid #e2e8f2; border-radius:.7rem;
+             padding:.55rem .7rem; text-decoration:none; color:var(--text); font-weight:600;
              box-shadow:0 1px 2px rgb(0 0 0/4%); transition:transform .06s,box-shadow .15s,border-color .15s; }}
   a.blatt:hover, a.blatt:focus {{ transform:translateY(-2px); box-shadow:0 4px 12px rgb(18 52 120/12%); border-color:var(--akzent); }}
-  .card-title {{ display:block; }}
-  a.blatt .card-sub {{ display:block; font-weight:400; color:#5b6b82; font-size:.78rem; line-height:1.35; margin-top:.22rem; }}
+  .card-title {{ display:block; font-size:.96rem; }}
+  a.blatt .card-sub {{ display:block; font-weight:400; color:#5b6b82; font-size:.72rem; line-height:1.3; margin-top:.18rem; }}
   .meta-title {{ margin:2.4rem 0 .2rem; font-size:1.2rem; color:#23304d; }}
   .pruef-list {{ display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:.65rem; }}
   .pruef-card {{ background:var(--karte); border:1px solid #e2e8f2; border-radius:.8rem; padding:.7rem .85rem;
