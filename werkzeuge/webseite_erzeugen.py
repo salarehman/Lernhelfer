@@ -34,6 +34,28 @@ FACH_BESCHR = {
     "programmierung": "Probeprüfungen als Jupyter-Notebooks (Java-Stoff in Python)",
 }
 
+# Fach -> Icon-Schlüssel für die Sektions-Köpfe
+FACH_ICON = {
+    "mathe": "rechner",
+    "physik": "atom",
+    "chemie": "flasche",
+    "programmierung": "laptop",
+}
+
+# Cute Science-Icons (inline SVG, Pink-Palette) — keine externen Bilder nötig.
+_SVG = {
+    "flasche": """<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Laborflasche"><rect x="23" y="5" width="18" height="5" rx="2.5" fill="#ff8fab"/><rect x="26" y="8" width="12" height="14" rx="3" fill="#ffc2d1"/><path d="M24 22 h16 l6 24 a14 14 0 0 1 -28 0 z" fill="#ffd6e0" stroke="#fb6f92" stroke-width="2"/><path d="M26 40 h12 l4 8 a10 10 0 0 1 -20 0 z" fill="#fb6f92"/><circle cx="30" cy="34" r="1.6" fill="#fff"/><circle cx="35" cy="30" r="1.2" fill="#fff"/><circle cx="29" cy="46" r="1.8" fill="#5c2a3d"/><circle cx="35" cy="46" r="1.8" fill="#5c2a3d"/><path d="M29 51 q3 2.5 6 0" stroke="#5c2a3d" stroke-width="1.4" fill="none" stroke-linecap="round"/><circle cx="26" cy="49.5" r="2" fill="#ffb3c6"/><circle cx="38" cy="49.5" r="2" fill="#ffb3c6"/></svg>""",
+    "atom": """<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Atom"><ellipse cx="32" cy="32" rx="26" ry="10" fill="none" stroke="#ff8fab" stroke-width="2" transform="rotate(-30 32 32)"/><ellipse cx="32" cy="32" rx="26" ry="10" fill="none" stroke="#fb6f92" stroke-width="2" transform="rotate(30 32 32)"/><ellipse cx="32" cy="32" rx="26" ry="10" fill="none" stroke="#ffc2d1" stroke-width="2"/><circle cx="52" cy="20" r="3" fill="#fb6f92"/><circle cx="14" cy="44" r="3" fill="#ff8fab"/><circle cx="32" cy="22" r="3" fill="#ff5d8f"/><circle cx="32" cy="32" r="9" fill="#ffb3c6" stroke="#fb6f92" stroke-width="2"/><circle cx="29" cy="31" r="1.6" fill="#5c2a3d"/><circle cx="35" cy="31" r="1.6" fill="#5c2a3d"/><path d="M29 35 q3 2.2 6 0" stroke="#5c2a3d" stroke-width="1.3" fill="none" stroke-linecap="round"/><circle cx="26" cy="34" r="1.8" fill="#ffd6e0"/><circle cx="38" cy="34" r="1.8" fill="#ffd6e0"/></svg>""",
+    "dna": """<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="DNA"><path d="M20 6 q10 13 0 26 q-10 13 0 26" fill="none" stroke="#fb6f92" stroke-width="3"/><path d="M44 6 q-10 13 0 26 q10 13 0 26" fill="none" stroke="#ff8fab" stroke-width="3"/><g stroke="#ffc2d1" stroke-width="2"><line x1="24" y1="12" x2="40" y2="12"/><line x1="28" y1="22" x2="36" y2="22"/><line x1="30" y1="32" x2="34" y2="32"/><line x1="28" y1="42" x2="36" y2="42"/><line x1="24" y1="52" x2="40" y2="52"/></g><circle cx="50" cy="14" r="2" fill="#ff5d8f"/><circle cx="12" cy="50" r="2" fill="#ff5d8f"/></svg>""",
+    "planet": """<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Planet"><circle cx="32" cy="34" r="16" fill="#ffb3c6" stroke="#fb6f92" stroke-width="2"/><ellipse cx="32" cy="34" rx="26" ry="8" fill="none" stroke="#ff8fab" stroke-width="3" transform="rotate(-18 32 34)"/><circle cx="27" cy="33" r="1.8" fill="#5c2a3d"/><circle cx="37" cy="33" r="1.8" fill="#5c2a3d"/><path d="M28 39 q4 3 8 0" stroke="#5c2a3d" stroke-width="1.4" fill="none" stroke-linecap="round"/><circle cx="23" cy="37" r="2" fill="#ffd6e0"/><circle cx="41" cy="37" r="2" fill="#ffd6e0"/><path d="M10 12 l1.5 3 3 1.5 -3 1.5 -1.5 3 -1.5 -3 -3 -1.5 3 -1.5 z" fill="#ff8fab"/><path d="M52 8 l1.2 2.4 2.4 1.2 -2.4 1.2 -1.2 2.4 -1.2 -2.4 -2.4 -1.2 2.4 -1.2 z" fill="#ffc2d1"/><circle cx="54" cy="26" r="1.5" fill="#ff5d8f"/></svg>""",
+    "rechner": """<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Taschenrechner"><rect x="16" y="8" width="32" height="48" rx="6" fill="#ffc2d1" stroke="#fb6f92" stroke-width="2"/><rect x="20" y="13" width="24" height="12" rx="3" fill="#fff"/><path d="M32 22 c-2.5 -3 -6 -0.5 -6 2 c0 2.5 3 4.5 6 6.5 c3 -2 6 -4 6 -6.5 c0 -2.5 -3.5 -5 -6 -2 z" fill="#fb6f92"/><g fill="#ff8fab"><rect x="21" y="29" width="6" height="6" rx="1.5"/><rect x="29" y="29" width="6" height="6" rx="1.5"/><rect x="37" y="29" width="6" height="6" rx="1.5"/><rect x="21" y="37" width="6" height="6" rx="1.5"/><rect x="29" y="37" width="6" height="6" rx="1.5"/><rect x="37" y="37" width="6" height="6" rx="1.5"/><rect x="21" y="45" width="6" height="6" rx="1.5"/><rect x="29" y="45" width="6" height="6" rx="1.5"/><rect x="37" y="45" width="6" height="6" rx="1.5"/></g></svg>""",
+    "mikroskop": """<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Mikroskop"><rect x="10" y="52" width="44" height="6" rx="3" fill="#ff8fab"/><path d="M44 52 L44 20 Q44 12 36 12 L28 12" fill="none" stroke="#fb6f92" stroke-width="4" stroke-linecap="round"/><rect x="24" y="6" width="10" height="8" rx="3" fill="#ffc2d1" stroke="#fb6f92" stroke-width="2"/><rect x="26" y="12" width="6" height="14" fill="#ffb3c6"/><rect x="26" y="26" width="6" height="6" rx="1" fill="#ff8fab"/><rect x="18" y="34" width="22" height="4" rx="2" fill="#ff8fab"/><rect x="24" y="30" width="10" height="4" rx="1" fill="#fff" stroke="#ffc2d1"/><circle cx="29" cy="32" r="1.5" fill="#fb6f92"/><circle cx="14" cy="49" r="1.5" fill="#fff"/><circle cx="50" cy="46" r="1.5" fill="#fff"/></svg>""",
+    "laptop": """<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Laptop"><rect x="10" y="14" width="44" height="28" rx="4" fill="#ffc2d1" stroke="#fb6f92" stroke-width="2"/><rect x="14" y="18" width="36" height="20" rx="2" fill="#fff"/><g stroke="#fb6f92" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="23" x2="30" y2="23"/><line x1="18" y1="28" x2="40" y2="28"/><line x1="18" y1="33" x2="26" y2="33"/></g><path d="M32 30 c-1.2 -1.5 -3 -0.3 -3 1 c0 1.2 1.5 2.2 3 3.2 c1.5 -1 3 -2 3 -3.2 c0 -1.3 -1.8 -2.5 -3 -1 z" fill="#fb6f92"/><path d="M8 42 h48 l-4 6 h-40 z" fill="#ff8fab"/></svg>""",
+    "sparkle": """<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2 l2.2 7.8 L22 12 l-7.8 2.2 L12 22 l-2.2 -7.8 L2 12 l7.8 -2.2 Z" fill="#fff"/></svg>""",
+}
+
+HEADER_ICONS = ["flasche", "atom", "dna", "planet", "rechner", "mikroskop"]
+
 _META = re.compile(
     r"Universität|Universitaet|Basel|Arbeitszeit|Bearbeitungszeit|"
     r"Matrikelnummer|Name:|Punkte|Total:|Datum",
@@ -188,8 +210,10 @@ def _pruefungen_html(gruppen: dict[str, list[dict]]) -> str:
             )
         beschr = FACH_BESCHR.get(fach, "")
         beschr_html = f'<p class="beschr">{html.escape(beschr)}</p>' if beschr else ""
+        icon = _SVG.get(FACH_ICON.get(fach, "flasche"), "")
         secs.append(
-            f'<section class="fach pruefung"><h2><span class="badge">{html.escape(name)}</span>'
+            f'<section class="fach pruefung"><h2><span class="fach-icon">{icon}</span>'
+            f'<span class="badge">{html.escape(name)}</span>'
             f'<span class="anz">{len(karten)}</span></h2>{beschr_html}'
             f'<div class="pruef-list">{"".join(karten)}</div></section>'
         )
@@ -215,10 +239,12 @@ def blatt_sammlung() -> dict[str, dict[int, str]]:
 
 
 def baue(blaetter, pruefungen) -> str:
+    header_icons = "".join(_SVG[k] for k in HEADER_ICONS)
     fach_html = []
     for fach, subs in blaetter.items():
         name = FACH_NAME.get(fach, fach)
         beschr = FACH_BESCHR.get(fach, "")
+        icon = _SVG.get(FACH_ICON.get(fach, "flasche"), "")
         eintraege = ""
         for num in sorted(subs):
             href = html.escape(subs[num])
@@ -229,8 +255,9 @@ def baue(blaetter, pruefungen) -> str:
                 f'<span class="card-title">Blatt {num}</span>{sub}</a>\n'
             )
         fach_html.append(
-            f'<section class="fach"><h2><span class="badge">{html.escape(name)}</span></h2>'
-            f'{f"<p class=\\u0022beschr\\u0022>{html.escape(beschr)}</p>" if beschr else ""}'
+            f'<section class="fach"><h2><span class="fach-icon">{icon}</span>'
+            f'<span class="badge">{html.escape(name)}</span></h2>'
+            f'{f"<p class=\'beschr\'>{html.escape(beschr)}</p>" if beschr else ""}'
             f'<div class="blatt-list">{eintraege}</div></section>'
         )
     faecher = "\n".join(fach_html)
@@ -242,42 +269,57 @@ def baue(blaetter, pruefungen) -> str:
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lernhelfer — Mathe, Physik, Chemie</title>
 <style>
-  :root {{ --akzent:#2a6df4; --bg:#f4f6fb; --karte:#fff; --text:#1a2333; }}
-  * {{ box-sizing:border-box; }}
-  body {{ margin:0; font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;
-          background:var(--bg); color:var(--text); line-height:1.5; -webkit-text-size-adjust:100%; }}
-  header {{ background:linear-gradient(135deg,#1e3a8a,#2a6df4); color:#fff; padding:2.4rem 1.2rem; text-align:center; }}
-  header h1 {{ margin:0 0 .4rem; font-size:1.75rem; }}
-  header p {{ margin:0 auto; opacity:.94; font-size:1.05rem; max-width:560px; }}
-  main {{ max-width:820px; margin:0 auto; padding:1.4rem 1.2rem; }}
-  .fach {{ margin:1.9rem 0; }}
-  .fach > h2 {{ font-size:1.25rem; margin:0 0 .1rem; color:#23304d; display:flex; align-items:center; gap:.5rem; }}
-  .badge {{ background:var(--akzent); color:#fff; font-size:.72rem; letter-spacing:.04em;
-           padding:.18rem .55rem; border-radius:999px; text-transform:uppercase; }}
-  .anz {{ color:#8a97ad; font-weight:600; font-size:.82rem; }}
-  .beschr {{ color:#5b6b82; font-size:.94rem; margin:0 0 .9rem; }}
-  .blatt-list {{ display:grid; grid-template-columns:repeat(auto-fill,minmax(170px,1fr)); gap:.6rem; }}
-  a.blatt {{ display:block; background:var(--karte); border:1px solid #e2e8f2; border-radius:.7rem;
-             padding:.55rem .7rem; text-decoration:none; color:var(--text); font-weight:600;
-             box-shadow:0 1px 2px rgb(0 0 0/4%); transition:transform .06s,box-shadow .15s,border-color .15s; }}
-  a.blatt:hover, a.blatt:focus {{ transform:translateY(-2px); box-shadow:0 4px 12px rgb(18 52 120/12%); border-color:var(--akzent); }}
-  .card-title {{ display:block; font-size:.96rem; }}
-  a.blatt .card-sub {{ display:block; font-weight:400; color:#5b6b82; font-size:.72rem; line-height:1.3; margin-top:.18rem; }}
-  .meta-title {{ margin:2.4rem 0 .2rem; font-size:1.2rem; color:#23304d; }}
-  .pruef-list {{ display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:.65rem; }}
-  .pruef-card {{ background:var(--karte); border:1px solid #e2e8f2; border-radius:.8rem; padding:.7rem .85rem;
-                 box-shadow:0 1px 2px rgb(0 0 0/4%); display:flex; flex-direction:column; gap:.5rem; }}
-  .pruef-title {{ color:var(--text); font-weight:700; text-decoration:none; line-height:1.3; }}
-  .pruef-title:hover {{ color:var(--akzent); text-decoration:underline; }}
-  .pruef-actions {{ display:flex; gap:.4rem; }}
-  .pill {{ background:#eef3fc; color:#1c4ed8; border:1px solid #d6e2f5; border-radius:999px;
-          padding:.22rem .62rem; font-size:.78rem; font-weight:600; text-decoration:none; }}
-  .pill:hover {{ background:#e0eafe; }}
-  footer {{ text-align:center; color:#71809a; font-size:.84rem; padding:1.8rem 1rem 2.6rem; }}
+  :root {{ --akzent:#fb6f92; --akzent2:#ff8fab; --bg:#fff0f3; --karte:#fff; --text:#4a2b3a; --muted:#9d6b80; --rand:#ffd6e0; }}
+    * {{ box-sizing:border-box; }}
+    body {{ margin:0; font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;
+            background:var(--bg); color:var(--text); line-height:1.5; -webkit-text-size-adjust:100%; }}
+    header {{ background:linear-gradient(135deg,#ffb3c6,#fb6f92 55%,#ff8fab); color:#fff;
+             padding:2.6rem 1.2rem 2.2rem; text-align:center; position:relative; overflow:hidden; }}
+    header h1 {{ margin:0 0 .4rem; font-size:1.9rem; letter-spacing:.01em; }}
+    header p {{ margin:0 auto; opacity:.95; font-size:1.05rem; max-width:560px; }}
+    .icons {{ display:flex; justify-content:center; gap:1.1rem; margin:1.1rem 0 .3rem; flex-wrap:wrap; }}
+    .icons svg {{ width:50px; height:50px; filter:drop-shadow(0 3px 6px rgb(214 51 108/30%)); }}
+    .sparkle {{ position:absolute; width:26px; height:26px; opacity:.85; }}
+    .s1 {{ top:1.1rem; left:7%; }} .s2 {{ top:2.3rem; right:9%; width:18px; height:18px; }}
+    .s3 {{ bottom:1.3rem; left:15%; width:16px; height:16px; opacity:.65; }}
+    .s4 {{ bottom:1.9rem; right:15%; width:22px; height:22px; }}
+    main {{ max-width:820px; margin:0 auto; padding:1.4rem 1.2rem; }}
+    .fach {{ margin:1.9rem 0; }}
+    .fach > h2 {{ font-size:1.25rem; margin:0 0 .1rem; color:#6b2d4a; display:flex; align-items:center; gap:.55rem; }}
+    .fach-icon {{ display:inline-flex; }}
+    .fach-icon svg {{ width:30px; height:30px; }}
+    .badge {{ background:linear-gradient(135deg,#fb6f92,#ff8fab); color:#fff; font-size:.72rem; letter-spacing:.04em;
+             padding:.18rem .55rem; border-radius:999px; text-transform:uppercase;
+             box-shadow:0 2px 6px rgb(251 111 146/35%); }}
+    .anz {{ color:#c98aa3; font-weight:600; font-size:.82rem; }}
+    .beschr {{ color:var(--muted); font-size:.94rem; margin:0 0 .9rem; }}
+    .blatt-list {{ display:grid; grid-template-columns:repeat(auto-fill,minmax(170px,1fr)); gap:.6rem; }}
+    a.blatt {{ display:block; background:var(--karte); border:1px solid var(--rand); border-radius:1rem;
+               padding:.6rem .75rem; text-decoration:none; color:var(--text); font-weight:600;
+               box-shadow:0 2px 6px rgb(251 111 146/8%); transition:transform .06s,box-shadow .15s,border-color .15s; }}
+    a.blatt:hover, a.blatt:focus {{ transform:translateY(-2px); box-shadow:0 6px 16px rgb(251 111 146/22%); border-color:var(--akzent); }}
+    .card-title {{ display:block; font-size:.96rem; }}
+    a.blatt .card-sub {{ display:block; font-weight:400; color:var(--muted); font-size:.72rem; line-height:1.3; margin-top:.18rem; }}
+    .meta-title {{ margin:2.4rem 0 .2rem; font-size:1.2rem; color:#6b2d4a; }}
+    .pruef-list {{ display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:.65rem; }}
+    .pruef-card {{ background:var(--karte); border:1px solid var(--rand); border-radius:1rem; padding:.75rem .9rem;
+                   box-shadow:0 2px 6px rgb(251 111 146/8%); display:flex; flex-direction:column; gap:.5rem; }}
+    .pruef-title {{ color:var(--text); font-weight:700; text-decoration:none; line-height:1.3; }}
+    .pruef-title:hover {{ color:var(--akzent); text-decoration:underline; }}
+    .pruef-actions {{ display:flex; gap:.4rem; }}
+    .pill {{ background:#ffe5ec; color:#d6336c; border:1px solid #ffc2d1; border-radius:999px;
+            padding:.22rem .62rem; font-size:.78rem; font-weight:600; text-decoration:none; }}
+    .pill:hover {{ background:#ffd6e0; }}
+    footer {{ text-align:center; color:#c98aa3; font-size:.84rem; padding:1.8rem 1rem 2.6rem; }}
 </style>
 </head>
 <body>
 <header>
+  <svg class="sparkle s1" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2 l2.2 7.8 L22 12 l-7.8 2.2 L12 22 l-2.2 -7.8 L2 12 l7.8 -2.2 Z" fill="#fff"/></svg>
+  <svg class="sparkle s2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2 l2.2 7.8 L22 12 l-7.8 2.2 L12 22 l-2.2 -7.8 L2 12 l7.8 -2.2 Z" fill="#fff"/></svg>
+  <svg class="sparkle s3" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2 l2.2 7.8 L22 12 l-7.8 2.2 L12 22 l-2.2 -7.8 L2 12 l7.8 -2.2 Z" fill="#fff"/></svg>
+  <svg class="sparkle s4" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2 l2.2 7.8 L22 12 l-7.8 2.2 L12 22 l-2.2 -7.8 L2 12 l7.8 -2.2 Z" fill="#fff"/></svg>
+  <div class="icons">{header_icons}</div>
   <h1>Lernhelfer</h1>
   <p>Vollständig gerechnete Übungsblätter und Prüfungen von Mathe, Physik und Chemie — einfach antippen, PDF öffnet direkt.</p>
 </header>
