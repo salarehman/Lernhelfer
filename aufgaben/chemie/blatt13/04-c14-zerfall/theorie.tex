@@ -1,0 +1,45 @@
+% titel: C14-Zerfall
+% skript: Mortimer Kap. 16 (Reaktionskinetik)
+
+% Teil I: Werkzeuge, kein Lösungsweg.
+
+Der radioaktive Zerfall ist eine Reaktion erster Ordnung: Die
+Zerfallsrate ist proportional zur vorhandenen Menge. Darauf beruht die
+C14-Datierung, weil die Halbwertszeit des Kohlenstoff-14 bekannt und
+für archäologische Zeiträume passend ist.
+
+\begin{werkzeugkasten}[Werkzeuge]
+\textbf{Zerfallsgesetz erster Ordnung:}
+\begin{equation}
+  N(t)=N_0\,e^{-kt},\qquad
+  \ln\frac{N(t)}{N_0}=-kt .
+\end{equation}
+
+\textbf{Halbwertszeit:}
+\begin{equation}
+  t_{1/2}=\frac{\ln 2}{k}
+  \quad\Longleftrightarrow\quad
+  k=\frac{\ln 2}{t_{1/2}} .
+\end{equation}
+
+\textbf{Zerfallskonstante:} $k$ hat die Einheit einer inversen Zeit
+(hier $\mathrm{Jahre^{-1}}$); die Zeit bis zu einem Bruchteil $f$ der
+Anfangsmenge ist $t=\frac{\ln(1/f)}{k}$.
+\end{werkzeugkasten}
+
+\begin{werkzeugkasten}[Vorgehen in allgemeiner Form]
+Aus der Halbwertszeit die Zerfallskonstante berechnen, dann die
+Zerfallsgleichung nach der Zeit auflösen. Die Funktionsweise der
+Methode erklärt man über Produktion, Aufnahme und Stopp des
+C14-Austauschs beim Tod des Organismus.
+\end{werkzeugkasten}
+
+\begin{achtung}[Typische Fallen]
+\begin{itemize}
+  \item $k$ und $t_{1/2}$ müssen dieselbe Zeiteinheit haben; die
+        Halbwertszeit in Jahren ergibt $k$ in $\mathrm{Jahre^{-1}}$.
+  \item ``Auf 5\% gesunken'' heisst $N/N_0=0{,}05$, nicht $0{,}5$.
+  \item Die Methode funktioniert nur, solange der C14-Gehalt messbar
+        ist; nach etwa 10 Halbwertszeiten ist praktisch alles zerfallen.
+\end{itemize}
+\end{achtung}

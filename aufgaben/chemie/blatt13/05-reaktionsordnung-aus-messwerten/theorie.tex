@@ -1,0 +1,42 @@
+% titel: Reaktionsordnung aus Messwerten
+% skript: Mortimer Kap. 16 (Reaktionskinetik)
+
+% Teil I: Werkzeuge, kein Lösungsweg.
+
+Die Ordnung einer Reaktion sagt, wie die Geschwindigkeit von der
+Konzentration abhängt. Aus einer Messreihe $[A](t)$ erkennt man die
+Ordnung daran, welche Auftragung eine Gerade ergibt: erster Ordnung
+$\ln[A]$ gegen $t$, zweiter Ordnung $1/[A]$ gegen $t$.
+
+\begin{werkzeugkasten}[Werkzeuge]
+\textbf{Integrierte Geschwindigkeitsgesetze} für eine Reaktion
+$A\to$ Produkte:
+\begin{itemize}
+  \item \textbf{1. Ordnung:} $[A]=[A]_0e^{-kt}$, also
+        $\ln[A]=\ln[A]_0-kt$: Gerade mit Steigung $-k$.
+  \item \textbf{2. Ordnung:} $\frac{1}{[A]}=\frac{1}{[A]_0}+kt$:
+        Gerade mit Steigung $k$.
+\end{itemize}
+
+\textbf{Entscheidungskriterium:} Man trägt beide Grössen gegen $t$ auf;
+die Ordnung ist diejenige, deren Auftragung (näherungsweise) linear
+ist und deren Steigung über die ganze Messreihe konstant bleibt.
+\end{werkzeugkasten}
+
+\begin{werkzeugkasten}[Vorgehen in allgemeiner Form]
+Aus der Tabelle für jedes Zeitintervall die Differenzen
+$\Delta\ln[A]$ bzw. $\Delta(1/[A])$ bilden und durch $\Delta t$ teilen.
+Ist eine der beiden Grössen konstant, ist die Ordnung gefunden und die
+Konstante ist $k$. Die Einheit von $k$ hängt von der Ordnung ab.
+\end{werkzeugkasten}
+
+\begin{achtung}[Typische Fallen]
+\begin{itemize}
+  \item Die Anfangskonzentration ist in $\mathrm{mmol\,L^{-1}}$
+        angegeben; $k$ erbt diese Einheit, wenn man nicht umrechnet.
+  \item Nur eine Gerade über \emph{alle} Messpunkte entscheidet; ein
+        einzelnes Intervall kann zufällig linear aussehen.
+  \item Bei zweiter Ordnung ist die Steigung $+k$ (nicht $-k$), weil
+        $1/[A]$ wächst.
+\end{itemize}
+\end{achtung}

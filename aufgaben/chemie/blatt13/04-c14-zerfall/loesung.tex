@@ -1,0 +1,56 @@
+% titel: Blatt 13, A4: C14-Zerfall
+% Teil II: der durchgerechnete Weg.
+
+\subsection*{Gegeben und gesucht}
+Gegeben: Halbwertszeit des C14-Zerfalls $t_{1/2}=5800$ Jahre, Zielwert
+$N/N_0=0{,}05$.
+Gesucht: (a) die Zerfallskonstante $k$, (b) die Zeit bis auf 5\%
+Restgehalt, (c) die Begründung der Methode.
+
+\subsection*{Teil (a): Zerfallskonstante}
+\textbf{Ansatz:} Erste Ordnung, also $k=\ln 2/t_{1/2}$.
+\begin{equation}
+  k=\frac{\ln 2}{5800\ \mathrm a}
+   =1{,}20\cdot 10^{-4}\ \mathrm{a^{-1}} .
+\end{equation}
+
+\subsection*{Teil (b): Zeit bis 5\%}
+\textbf{Ansatz:} $\ln(N/N_0)=-kt$ nach $t$ auflösen:
+\begin{equation}
+  t=\frac{\ln(1/0{,}05)}{k}
+   =\frac{\ln 20}{1{,}20\cdot 10^{-4}\ \mathrm{a^{-1}}}
+   =2{,}51\cdot 10^{4}\ \mathrm a
+   \approx 25\,000\ \mathrm{Jahre} .
+\end{equation}
+
+\subsection*{Teil (c): Warum funktioniert die Methode?}
+\textbf{Erklärung:} In der Atmosphäre entsteht C14 durch kosmische
+Strahlung laufend neu und wird als $\mathrm{CO_2}$ von lebenden
+Organismen aufgenommen; solange ein Organismus lebt, bleibt sein
+C14-Gehalt im Gleichgewicht mit der Atmosphäre. Stirbt er, endet der
+Austausch, und der C14-Gehalt sinkt mit der bekannten Halbwertszeit.
+Aus dem gemessenen Restgehalt lässt sich die Zeit seit dem Tod
+berechnen. Die Halbwertszeit von 5800 Jahren passt zu Zeiträumen von
+einigen hundert bis etwa 50\,000 Jahren, danach ist zu wenig C14 übrig.
+
+\begin{ergebnis}
+(a) $k=1{,}20\cdot 10^{-4}\ \mathrm{a^{-1}}$.
+(b) Nach etwa $2{,}5\cdot 10^{4}$ Jahren (25\,000 Jahre) ist der
+C14-Gehalt auf 5\% gesunken.
+(c) Lebende Organismen halten C14 im Gleichgewicht mit der Atmosphäre;
+nach dem Tod zerfällt es mit bekannter Halbwertszeit, der Restgehalt
+gibt die Zeit seit dem Tod.
+\end{ergebnis}
+
+\begin{kontrolle}
+\textbf{Querprobe (b):} 5\% $\approx (1/2)^{4{,}32}$, also etwa 4{,}3
+Halbwertszeiten; $4{,}3\cdot 5800\approx 25\,000$ Jahre. Stimmt.
+\textbf{Einheiten:} $\ln(\text{Verhältnis})$ ist dimensionslos,
+$1/k$ in Jahren, passt.
+\end{kontrolle}
+
+\begin{merksatz}
+Erste Ordnung heisst $N=N_0e^{-kt}$; aus der Halbwertszeit folgt $k$,
+aus $k$ jede Restmenge. Die C14-Methode beruht auf dem Stopp des
+Austauschs beim Tod und der bekannten Halbwertszeit.
+\end{merksatz}

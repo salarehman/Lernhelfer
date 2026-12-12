@@ -1,0 +1,64 @@
+% titel: Blatt 13, A5: Reaktionsordnung aus Messwerten
+% Teil II: der durchgerechnete Weg.
+
+\subsection*{Gegeben und gesucht}
+Gegeben: Zerfall von $A$ mit $[A]_0=1{,}00\ \mathrm{mmol\,L^{-1}}$ und
+den Messwerten
+\begin{center}
+\begin{tabular}{l|cccccc}
+$t$ (s) & 0 & 200 & 400 & 600 & 800 & 1000\\
+\hline
+$[A]$ (mmol L$^{-1}$) & 1{,}00 & 0{,}481 & 0{,}316 & 0{,}236 & 0{,}188 & 0{,}156
+\end{tabular}
+\end{center}
+Gesucht: die Reaktionsordnung und die Geschwindigkeitskonstante $k$.
+
+\subsection*{Ansatz}
+\textbf{Warum so:} Man prüft, welche Auftragung linear ist. Für jede
+Zeitspanne $\Delta t=200\ \mathrm s$ berechnet man die Differenzen.
+
+\subsection*{Rechnung}
+\textbf{Test 1. Ordnung} ($\Delta\ln[A]/\Delta t$):
+\begin{align*}
+  \frac{\ln 0{,}481-\ln 1{,}00}{200}&=-3{,}66\cdot 10^{-3},\quad
+  \frac{\ln 0{,}316-\ln 0{,}481}{200}=-2{,}10\cdot 10^{-3},\\
+  \frac{\ln 0{,}236-\ln 0{,}316}{200}&=-1{,}46\cdot 10^{-3},\quad
+  \frac{\ln 0{,}188-\ln 0{,}236}{200}=-1{,}14\cdot 10^{-3}.
+\end{align*}
+Die Werte fallen stark ab, also \emph{keine} erste Ordnung.
+
+\textbf{Test 2. Ordnung} ($\Delta(1/[A])/\Delta t$):
+\begin{align*}
+  \frac{1/0{,}481-1/1{,}00}{200}&=5{,}40\cdot 10^{-3},\quad
+  \frac{1/0{,}316-1/0{,}481}{200}=5{,}43\cdot 10^{-3},\\
+  \frac{1/0{,}236-1/0{,}316}{200}&=5{,}36\cdot 10^{-3},\quad
+  \frac{1/0{,}188-1/0{,}236}{200}=5{,}41\cdot 10^{-3},\\
+  \frac{1/0{,}156-1/0{,}188}{200}&=5{,}46\cdot 10^{-3}.
+\end{align*}
+Die Werte sind konstant, also \textbf{zweite Ordnung} mit
+\begin{equation}
+  k=5{,}4\cdot 10^{-3}\ \mathrm{(mmol\,L^{-1})^{-1}\,s^{-1}}
+   =5{,}4\ \mathrm{L\,mol^{-1}\,s^{-1}} .
+\end{equation}
+
+\begin{ergebnis}
+Die Reaktion ist zweiter Ordnung mit
+$k\approx 5{,}4\cdot 10^{-3}\ \mathrm{(mmol\,L^{-1})^{-1}\,s^{-1}}
+=5{,}4\ \mathrm{L\,mol^{-1}\,s^{-1}}$.
+\end{ergebnis}
+
+\begin{kontrolle}
+\textbf{Querprobe:} Mit $k=5{,}4\cdot 10^{-3}$ und
+$[A]_0=1{,}00$ ergibt das integrierte Gesetz
+$1/[A]=1+5{,}4\cdot 10^{-3}t$; für $t=1000$ s:
+$1/[A]=6{,}4$, also $[A]=0{,}156$. Stimmt mit dem letzten Messwert
+überein.
+\textbf{Einheiten:} $1/(\mathrm{mmol\,L^{-1}\cdot s})$ umgerechnet in
+$\mathrm{L\,mol^{-1}\,s^{-1}}$: Faktor 1000, passt.
+\end{kontrolle}
+
+\begin{merksatz}
+Konstante Differenzen von $\ln[A]$ bedeuten erste Ordnung, konstante
+Differenzen von $1/[A]$ zweite Ordnung; die Steigung der linearen
+Auftragung ist $k$.
+\end{merksatz}

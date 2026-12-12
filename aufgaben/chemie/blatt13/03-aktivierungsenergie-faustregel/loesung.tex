@@ -1,0 +1,48 @@
+% titel: Blatt 13, A3: Aktivierungsenergie aus der Faustregel
+% Teil II: der durchgerechnete Weg.
+
+\subsection*{Gegeben und gesucht}
+Gegeben: die Faustregel ``Temperaturerhöhung um 10 K verdoppelt die
+Reaktionsgeschwindigkeit bei Zimmertemperatur'', also $k_2/k_1=2$ mit
+$T_1=298\ \mathrm K$ und $T_2=308\ \mathrm K$.
+Gesucht: die Aktivierungsenergie $E_a$.
+
+\subsection*{Ansatz}
+Die logarithmierte Arrhenius-Gleichung stellt $E_a$ und das
+Geschwindigkeitsverhältnis in Beziehung:
+\begin{equation}
+  \ln\frac{k_2}{k_1}
+  =\frac{E_a}{R}\left(\frac{1}{T_1}-\frac{1}{T_2}\right).
+\end{equation}
+
+\subsection*{Rechnung}
+\begin{align}
+  \frac{1}{T_1}-\frac{1}{T_2}
+  &=\frac{1}{298}-\frac{1}{308}
+   =\frac{10}{298\cdot 308}
+   =1{,}0895\cdot 10^{-4}\ \mathrm{K^{-1}},\\
+  E_a&=\frac{R\ln 2}{\frac{1}{T_1}-\frac{1}{T_2}}
+   =\frac{8{,}314\cdot 0{,}6931}{1{,}0895\cdot 10^{-4}}
+   =5{,}29\cdot 10^{4}\ \mathrm{J\,mol^{-1}}
+   \approx 53\ \mathrm{kJ\,mol^{-1}} .
+\end{align}
+
+\begin{ergebnis}
+Die Aktivierungsenergie solcher Reaktionen beträgt rund
+$E_a\approx 53\ \mathrm{kJ\,mol^{-1}}$.
+\end{ergebnis}
+
+\begin{kontrolle}
+\textbf{Einheiten:} $\frac{\mathrm{J\,mol^{-1}\,K^{-1}}\cdot 1}
+{\mathrm{K^{-1}}}=\mathrm{J\,mol^{-1}}$, passt.
+\textbf{Grössenordnung:} Typische Aktivierungsenergien liegen zwischen
+40 und 120 $\mathrm{kJ\,mol^{-1}}$; 53 ist plausibel für eine Reaktion,
+die sich pro 10 K verdoppelt.
+\end{kontrolle}
+
+\begin{merksatz}
+Die Faustregel ``Verdopplung pro 10 K'' entspricht einer
+Aktivierungsenergie von etwa 50 bis 60 $\mathrm{kJ\,mol^{-1}}$; die
+Arrhenius-Gleichung rechnet man in Kelvin und mit
+$\ln(k_2/k_1)$.
+\end{merksatz}

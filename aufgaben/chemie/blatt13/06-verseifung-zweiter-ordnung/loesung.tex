@@ -1,0 +1,54 @@
+% titel: Blatt 13, A6: Verseifung zweiter Ordnung
+% Teil II: der durchgerechnete Weg.
+
+\subsection*{Gegeben und gesucht}
+Gegeben: Verseifung von Essigsäureethylester mit Natronlauge, zweiter
+Ordnung, $k_2=2{,}38\ \mathrm{dm^3\,mol^{-1}\,min^{-1}}$ bei 283 K;
+je 1 L einer $0{,}1\ \mathrm{mol\,L^{-1}}$ Lösung von Ester und Lauge
+werden gemischt.
+Gesucht: die Zeit, bis 40\% des Esters verseift sind.
+
+\subsection*{Ansatz}
+\textbf{Warum so:} Ester und Lauge haben gleiche
+Anfangskonzentrationen, also gilt das einfache integrierte Gesetz
+zweiter Ordnung. Beim Mischen verdoppelt sich das Volumen:
+\begin{equation}
+  [A]_0=\frac{0{,}1\ \mathrm{mol\,L^{-1}}}{2}
+       =0{,}05\ \mathrm{mol\,L^{-1}} .
+\end{equation}
+Nach 40\% Umsatz ist
+\begin{equation}
+  [A]=0{,}6\cdot 0{,}05=0{,}03\ \mathrm{mol\,L^{-1}} .
+\end{equation}
+
+\subsection*{Rechnung}
+\begin{equation}
+  \frac{1}{[A]}-\frac{1}{[A]_0}=kt
+  \;\Rightarrow\;
+  t=\frac{1}{k}\left(\frac{1}{[A]}-\frac{1}{[A]_0}\right)
+\end{equation}
+\begin{equation}
+  t=\frac{1}{2{,}38}\left(\frac{1}{0{,}03}-\frac{1}{0{,}05}\right)
+   =\frac{33{,}33-20}{2{,}38}
+   =5{,}6\ \mathrm{min} .
+\end{equation}
+
+\begin{ergebnis}
+Nach etwa $t=5{,}6$ Minuten sind 40\% des Esters verseift.
+\end{ergebnis}
+
+\begin{kontrolle}
+\textbf{Einheiten:}
+$\frac{\mathrm{mol\,dm^{-3}\,min}}{\mathrm{dm^3\,mol^{-1}}}
+\cdot\frac{1}{\mathrm{mol\,dm^{-3}}}=\mathrm{min}$, passt.
+\textbf{Querprobe:} Halbwertszeit bei gleichen
+Anfangskonzentrationen: $t_{1/2}=1/(k[A]_0)=1/(2{,}38\cdot 0{,}05)
+=8{,}4\ \mathrm{min}$. 40\% Umsatz (60\% Rest) liegt vor der
+Halbwertszeit, also $t<8{,}4$ min; 5{,}6 min ist konsistent.
+\end{kontrolle}
+
+\begin{merksatz}
+Gleiche Anfangskonzentrationen machen die Kinetik zweiter Ordnung
+einfach: $1/[A]-1/[A]_0=kt$. Beim Mischen von Lösungen immer die
+Verdünnung einrechnen.
+\end{merksatz}

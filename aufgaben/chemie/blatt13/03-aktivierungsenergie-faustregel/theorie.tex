@@ -1,0 +1,46 @@
+% titel: Aktivierungsenergie aus der Faustregel
+% skript: Mortimer Kap. 16 (Reaktionskinetik)
+
+% Teil I: Werkzeuge, kein Lösungsweg.
+
+Die Arrhenius-Gleichung beschreibt, wie stark die
+Geschwindigkeitskonstante von der Temperatur abhängt. Die
+Aktivierungsenergie ist die Energiebarriere, die die Moleküle beim
+Zusammenstoss überwinden müssen; je höher sie ist, desto empfindlicher
+reagiert die Geschwindigkeit auf Temperaturänderungen.
+
+\begin{werkzeugkasten}[Werkzeuge]
+\textbf{Arrhenius-Gleichung:}
+\begin{equation}
+  k=A\,e^{-E_a/(RT)} .
+\end{equation}
+Für zwei Temperaturen $T_1<T_2$ gilt
+\begin{equation}
+  \ln\frac{k_2}{k_1}
+  =-\frac{E_a}{R}\left(\frac{1}{T_2}-\frac{1}{T_1}\right)
+  =\frac{E_a}{R}\left(\frac{1}{T_1}-\frac{1}{T_2}\right).
+\end{equation}
+
+\textbf{Gaskonstante:} $R=8{,}314\ \mathrm{J\,mol^{-1}\,K^{-1}}$.
+Temperaturen in Kelvin ($T[\mathrm K]=T[^\circ\mathrm C]+273{,}15$).
+\end{werkzeugkasten}
+
+\begin{werkzeugkasten}[Vorgehen in allgemeiner Form]
+Gegeben ist das Verhältnis der Geschwindigkeitskonstanten bei zwei
+Temperaturen; gesucht ist $E_a$. Man setzt $k_2/k_1$ und die beiden
+Temperaturen in die logarithmierte Arrhenius-Gleichung ein und löst
+nach $E_a$ auf. Die Faustregel ``Verdopplung pro 10 K'' liefert
+$k_2/k_1=2$ bei $T_2=T_1+10\ \mathrm K$.
+\end{werkzeugkasten}
+
+\begin{achtung}[Typische Fallen]
+\begin{itemize}
+  \item Temperaturen in Kelvin umrechnen; mit Celsius rechnet die
+        Arrhenius-Gleichung falsch.
+  \item Die Differenz $\frac{1}{T_1}-\frac{1}{T_2}$ ist positiv; ein
+        negatives $E_a$ ist ein sicheres Zeichen für einen
+        Vorzeichenfehler.
+  \item $E_a$ kommt in $\mathrm{J\,mol^{-1}}$ heraus; für die Antwort
+        in $\mathrm{kJ\,mol^{-1}}$ durch 1000 teilen.
+\end{itemize}
+\end{achtung}
