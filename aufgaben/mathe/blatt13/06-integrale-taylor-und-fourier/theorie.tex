@@ -1,0 +1,62 @@
+% titel: Integrale, Taylor- und Fourierentwicklung
+% skript: Mathematische Methoden I, HS26: Repetitionsblatt
+
+% Teil I: Werkzeuge, kein Lösungsweg.
+% Regel: keine Zahlen dieser Aufgabe, keine Schrittfolge, kein Ergebnis.
+
+Das bestimmte Integral summiert Flächen; partielle Integration und
+Partialbruchzerlegung sind die wichtigsten Rechenwerkzeuge. Die
+Taylorreihe entwickelt eine Funktion um einen Punkt in Potenzen, die
+Fourierreihe zerlegt eine periodische Funktion in Sinus- und
+Kosinusanteile.
+
+\begin{werkzeugkasten}[Werkzeuge]
+\textbf{Partielle Integration:}
+\begin{equation}
+  \int_a^b u\,v'\,\mathrm{d}x=\bigl[u v\bigr]_a^b-\int_a^b u'v\,\mathrm{d}x .
+\end{equation}
+
+\textbf{Partialbruchzerlegung:}
+\begin{equation}
+  \frac{1}{x(x-1)}=\frac{1}{x-1}-\frac{1}{x} .
+\end{equation}
+
+\textbf{Geometrische Reihe und gliedweise Integration:} Für $|x|<1$ ist
+\begin{equation}
+  \frac{1}{1-x}=\sum_{k=0}^{\infty}x^k
+  \quad\Rightarrow\quad
+  -\ln(1-x)=\sum_{k=1}^{\infty}\frac{x^k}{k} .
+\end{equation}
+
+\textbf{Fourierkoeffizienten} einer $2\pi$-periodischen Funktion $g$:
+\begin{equation}
+  a_k=\frac{1}{\pi}\int_{-\pi}^{\pi}g(x)\cos(kx)\,\mathrm{d}x,\qquad
+  b_k=\frac{1}{\pi}\int_{-\pi}^{\pi}g(x)\sin(kx)\,\mathrm{d}x .
+\end{equation}
+Für gerade Funktionen ($g(-x)=g(x)$) sind alle $b_k=0$.
+\end{werkzeugkasten}
+
+\begin{werkzeugkasten}[Vorgehen in allgemeiner Form]
+$x\sin x$ integriert man partiell (Ableiten von $x$); $\frac{x}{x^2+1}$
+mit der Substitution $u=x^2+1$; $\frac{1}{x(x-1)}$ per
+Partialbruchzerlegung; $\frac{1}{x^4}$ direkt als Potenz. Die Fläche
+zwischen zwei Graphen ist das Integral der Differenz
+``obere minus untere Funktion''. Fourierkoeffizienten nutzen die
+Symmetrie: Bei geradem $g$ integriert man nur über $[0,\pi]$ und
+verdoppelt.
+\end{werkzeugkasten}
+
+\begin{achtung}[Typische Fallen]
+\begin{itemize}
+  \item Bei $\int x\sin x\,\mathrm{d}x$ die Stammfunktion nicht
+        vergessen: $-\cos x$ nach der partiellen Integration ergibt
+        $+\sin x$; das Vorzeichen ist die häufigste Fehlerquelle.
+  \item $\int_2^4\frac{\mathrm{d}x}{x(x-1)}$: Die Partialbruchzerlegung
+        hat die Form $\frac{A}{x-1}+\frac{B}{x}$, nicht
+        $\frac{A}{x}+\frac{B}{x-1}$ mit gleichen Koeffizienten.
+  \item Bei der Fourierreihe von $\pi-|x|$ ist $a_0$ der
+        \emph{Mittelwert} über eine Periode, nicht der Wert bei $x=0$.
+  \item Gliedweise Integration der geometrischen Reihe verschiebt den
+        Summationsindex: aus $x^k$ wird $\frac{x^{k+1}}{k+1}$.
+\end{itemize}
+\end{achtung}

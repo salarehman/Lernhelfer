@@ -1,0 +1,60 @@
+% titel: Lineare Gleichungssysteme und Matrizen
+% skript: Mathematische Methoden I, HS26: Repetitionsblatt
+
+% Teil I: Werkzeuge, kein Lösungsweg.
+% Regel: keine Zahlen dieser Aufgabe, keine Schrittfolge, kein Ergebnis.
+
+Ein lineares Gleichungssystem hat entweder keine, genau eine oder
+unendlich viele Lösungen; die Determinante der Koeffizientenmatrix
+entscheidet, welcher Fall eintritt. Die inverse Matrix löst Systeme mit
+fester Koeffizientenmatrix und ist über die Adjunkte berechenbar.
+
+\begin{werkzeugkasten}[Werkzeuge]
+\textbf{Lösbarkeit:} Für ein System $Ax=b$ mit quadratischer Matrix $A$:
+\begin{itemize}
+  \item $\det A\neq 0$: genau eine Lösung $x=A^{-1}b$;
+  \item $\det A=0$: keine oder unendlich viele Lösungen, je nachdem ob
+        $b$ im Spaltenraum von $A$ liegt.
+\end{itemize}
+
+\textbf{Inverse einer $2\times2$-Matrix:}
+\begin{equation}
+  \begin{pmatrix}a&b\\c&d\end{pmatrix}^{-1}
+  =\frac{1}{ad-bc}\begin{pmatrix}d&-b\\-c&a\end{pmatrix}.
+\end{equation}
+
+\textbf{Inverse über die Adjunkte:}
+\begin{equation}
+  A^{-1}=\frac{1}{\det A}\,\operatorname{adj}(A),
+\end{equation}
+wobei $\operatorname{adj}(A)$ die transponierte Kofaktormatrix ist; der
+Kofaktor $C_{ij}=(-1)^{i+j}\det(\text{Untermatrix ohne Zeile }i\text{ und Spalte }j)$.
+
+\textbf{Determinante einer $3\times3$-Matrix} (Entwicklung nach der
+ersten Zeile):
+\begin{equation}
+  \det\begin{pmatrix}a&b&c\\d&e&f\\g&h&i\end{pmatrix}
+  =a(ei-fh)-b(di-fg)+c(dh-eg).
+\end{equation}
+\end{werkzeugkasten}
+
+\begin{werkzeugkasten}[Vorgehen in allgemeiner Form]
+Bei einem System mit Parameter ($a$, $b$ oder $t$ in der Matrix) berechnet
+man zuerst die Determinante: Sie ist null genau an den
+Parameterwerten, wo der Fall ``keine oder unendlich viele Lösungen''
+eintreten kann; dort prüft man die Konsistenz der Gleichungen einzeln.
+Die Inverse einer $3\times3$-Matrix rechnet man über die Kofaktoren und
+prüft mit $A\cdot A^{-1}=I$.
+\end{werkzeugkasten}
+
+\begin{achtung}[Typische Fallen]
+\begin{itemize}
+  \item $\det A=0$ bedeutet nicht automatisch ``keine Lösung''; es kann
+        auch unendlich viele geben. Erst die rechte Seite entscheidet.
+  \item Bei der Adjunkten nicht vergessen zu transponieren: Die
+        Kofaktormatrix wird \emph{zeilenweise} aufgestellt, die Adjunkte
+        ist ihre Transponierte.
+  \item Eine $2\times2$-Matrix mit $ad-bc=0$ hat keine Inverse; die
+        Formel durch null ist undefiniert.
+\end{itemize}
+\end{achtung}

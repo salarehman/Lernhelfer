@@ -1,0 +1,56 @@
+% titel: Induktion und Binomialkoeffizienten
+% skript: Mathematische Methoden I, HS26: Repetitionsblatt
+
+% Teil I: Werkzeuge, kein Lösungsweg.
+% Regel: keine Zahlen dieser Aufgabe, keine Schrittfolge, kein Ergebnis.
+
+Die vollständige Induktion beweist eine Aussage, die für alle natürlichen
+Zahlen gelten soll, in zwei Schritten: dem Induktionsanfang und dem
+Induktionsschritt. Die Kombinatorik liefert die Anzahl der Möglichkeiten,
+aus einer Menge eine Teilmenge fester Grösse zu wählen.
+
+\begin{werkzeugkasten}[Werkzeuge]
+\textbf{Vollständige Induktion:} Eine Aussage $A(n)$ für alle $n\ge n_0$
+beweist man, indem man
+\begin{itemize}
+  \item den \textbf{Induktionsanfang} $A(n_0)$ direkt nachrechnet und
+  \item den \textbf{Induktionsschritt} $A(n)\Rightarrow A(n+1)$ zeigt:
+        unter der Annahme, dass $A(n)$ gilt, folgt $A(n+1)$.
+\end{itemize}
+Der Schritt ist eine Implikation, kein Nachrechnen von $A(n+1)$ allein.
+
+\textbf{Binomialkoeffizient:}
+\begin{equation}
+  \binom{n}{k}=\frac{n!}{k!(n-k)!}
+\end{equation}
+zählt die $k$-elementigen Teilmengen einer $n$-elementigen Menge. Es gilt
+$\binom{n}{0}=1$ und $\binom{n}{n}=1$.
+
+\textbf{Summenformeln:}
+\begin{equation}
+  \sum_{k=1}^{n}k=\frac{n(n+1)}{2},\qquad
+  \sum_{k=1}^{n}k^2=\frac{n(n+1)(2n+1)}{6}.
+\end{equation}
+\end{werkzeugkasten}
+
+\begin{werkzeugkasten}[Vorgehen in allgemeiner Form]
+Bei einer Summenformel schreibt man die Summe als Summe bekannter
+Teilsummen (hier: $k(k+1)=k^2+k$) und fasst zusammen. Bei
+Zählaufgaben zählt man zuerst die \emph{ungünstigen} Fälle und zieht sie
+von der Gesamtzahl ab; bei Gleichungen in $\mathbb N$ führt eine
+Variablensubstitution auf die Sterne-und-Balken-Formel.
+\end{werkzeugkasten}
+
+\begin{achtung}[Typische Fallen]
+\begin{itemize}
+  \item Im Induktionsschritt muss die Induktionsvoraussetzung wirklich
+        verwendet werden; ein blosser Umformungsnachweis von $A(n+1)$
+        ist kein Induktionsbeweis.
+  \item Bei Zählaufgaben mit Bedingung ``mindestens eine'' ist der
+        Umweg über das Komplement meist kürzer als das direkte
+        Aufzählen der günstigen Fälle.
+  \item ``In $\mathbb N$'' mit $x,y,z\ge 1$ ist nicht dasselbe wie
+        ``nichtnegative ganze Zahlen''; die untere Grenze verschiebt
+        die Variablen.
+\end{itemize}
+\end{achtung}

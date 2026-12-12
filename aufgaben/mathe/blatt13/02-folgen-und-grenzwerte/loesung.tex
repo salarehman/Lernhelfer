@@ -1,0 +1,89 @@
+% titel: Blatt 13, A2: Folgen und Grenzwerte
+% Teil II: der durchgerechnete Weg.
+
+\subsection*{Gegeben und gesucht}
+Gegeben: eine Reihe $\sum_{k=2}^{\infty}(-1)^k\frac{5^{k-1}}{6^k}$, zwei
+Folgengrenzwerte, die Folge $b_n=\frac{n}{n+1}$, die alternierende Folge
+$c_n=(-1)^n\frac{n}{n+1}$ sowie die rekursive Folge $a_1=0$,
+$a_{n+1}=\sqrt{a_n+6}$.
+Gesucht: die Grenzwerte, ein $N$ zur $\varepsilon$-Definition, der
+Konvergenznachweis von $c_n$ sowie Grenzwert und Monotonie von $(a_n)$.
+
+\subsection*{Teil (a): Grenzwerte}
+\textbf{(i) Reihe.} \textbf{Warum so:} Der Summand ist eine Potenz von
+$-\frac{5}{6}$; damit ist die Reihe geometrisch.
+\begin{align}
+  \sum_{k=2}^{\infty}(-1)^k\frac{5^{k-1}}{6^k}
+  &=\frac{1}{5}\sum_{k=2}^{\infty}\left(-\frac{5}{6}\right)^k
+   =\frac{1}{5}\cdot\frac{\left(-\frac{5}{6}\right)^2}{1+\frac{5}{6}}\\
+  &=\frac{1}{5}\cdot\frac{\frac{25}{36}}{\frac{11}{6}}
+   =\frac{1}{5}\cdot\frac{25}{66}=\frac{5}{66}.
+\end{align}
+
+\textbf{(ii) Fakultätenquotient.} \textbf{Warum so:} $(n+1)!=(n+1)\cdot n!$
+ausklammern kürzt die Fakultäten weg.
+\begin{equation}
+  \frac{(n+1)!-n!}{(n+1)!+n!}
+  =\frac{n!\bigl((n+1)-1\bigr)}{n!\bigl((n+1)+1\bigr)}
+  =\frac{n}{n+2}\;\to\;1 .
+\end{equation}
+
+\textbf{(iii) Wurzeldifferenz.} \textbf{Warum so:} Erweitern mit der
+Summe der Wurzeln beseitigt die Differenz im Zähler.
+\begin{equation}
+  \sqrt{n^2+n+1}-n
+  =\frac{n+1}{\sqrt{n^2+n+1}+n}
+  =\frac{1+\frac{1}{n}}{\sqrt{1+\frac{1}{n}+\frac{1}{n^2}}+1}
+  \;\to\;\frac{1}{2} .
+\end{equation}
+
+\subsection*{Teil (b): $\varepsilon$-$N$ und Nichtkonvergenz von $c_n$}
+\textbf{Schlüsselgedanke:} $b_n=1-\frac{1}{n+1}$, also ist der Abstand zu
+$1$ gerade $\frac{1}{n+1}$.
+\begin{equation}
+  |b_n-1|=\frac{1}{n+1}<\frac{1}{1000}
+  \iff n+1>1000 \iff n>999 .
+\end{equation}
+Also leistet $N=999$ (jedes $N\ge 999$ tut es).
+
+Die Folge $c_n=(-1)^n b_n$ hat die Teilfolgen $c_{2m}=b_{2m}\to 1$ und
+$c_{2m+1}=-b_{2m+1}\to -1$. Zwei Teilfolgen mit verschiedenen Grenzwerten
+widersprechen der Konvergenz; $c_n$ konvergiert nicht.
+
+\subsection*{Teil (c): Rekursive Folge}
+\textbf{Rechnen:} $a_2=\sqrt{0+6}=\sqrt{6}\approx 2{,}45$,
+$a_3=\sqrt{\sqrt{6}+6}\approx 2{,}91$.
+
+\textbf{Beschränktheit per Induktion:} $a_1=0<3$. Gilt $0\le a_n<3$, so
+ist $a_{n+1}=\sqrt{a_n+6}\ge\sqrt{6}>0$ und
+$a_{n+1}<\sqrt{3+6}=3$. Also $0\le a_n<3$ für alle $n$.
+
+\textbf{Monotonie:} $a_{n+1}\ge a_n$ ist äquivalent zu
+$\sqrt{a_n+6}\ge a_n$, also (beide Seiten nichtnegativ) zu
+$a_n+6\ge a_n^2$, d.h. $(a_n-3)(a_n+2)\le 0$. Das gilt wegen
+$0\le a_n<3$. Die Folge wächst monoton und ist beschränkt, konvergiert
+also.
+
+\textbf{Grenzwert:} Mit $L=\lim a_n$ folgt aus $a_{n+1}=\sqrt{a_n+6}$
+durch Grenzübergang $L=\sqrt{L+6}$, also $L^2-L-6=0$, d.h.
+$L=3$ oder $L=-2$. Wegen $a_n\ge 0$ ist $L=3$.
+
+\begin{ergebnis}
+(a) (i) $\frac{5}{66}$, (ii) $1$, (iii) $\frac{1}{2}$. (b) $N=999$;
+$c_n$ konvergiert nicht. (c) $a_2=\sqrt{6}$, $a_3=\sqrt{\sqrt{6}+6}$,
+$(a_n)$ monoton wachsend, $0\le a_n<3$, Grenzwert $3$.
+\end{ergebnis}
+
+\begin{kontrolle}
+\textbf{Querprobe (a)(i):} Numerisch ist
+$\sum_{k=2}^{50}(-1)^k\frac{5^{k-1}}{6^k}\approx 0{,}0758\approx\frac{5}{66}$.
+\textbf{Grenzfall (c):} Startet man mit $a_1=3$, bleibt die Folge
+konstant bei $3$; der Grenzwert ist also ein Fixpunkt, wie berechnet.
+\end{kontrolle}
+
+\begin{merksatz}
+Geometrische Reihen, Ausklammern von Fakultäten und Erweitern von
+Wurzeldifferenzen führen Folgengrenzwerte auf bekannte Grundgrenzwerte
+zurück; rekursive Folgen brauchen Monotonie und Beschränktheit, bevor
+man den Fixpunkt löst.
+\end{merksatz}

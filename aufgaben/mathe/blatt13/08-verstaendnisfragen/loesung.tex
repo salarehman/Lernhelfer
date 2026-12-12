@@ -1,0 +1,68 @@
+% titel: Blatt 13, A8: Verständnisfragen
+% Teil II: der durchgerechnete Weg.
+
+\subsection*{Gegeben und gesucht}
+Gegeben: acht Wahr-falsch-Aussagen aus Analysis, komplexen Zahlen und
+Matrizenrechnung.
+Gesucht: die korrekte Bewertung mit Begründung.
+
+\subsection*{Frage 1 (Analysis)}
+\textbf{a) ``Jede monoton steigende Folge konvergiert.'' --- Falsch.}
+Gegenbeispiel: $a_n=n$ ist monoton wachsend, aber unbeschränkt und
+konvergiert nicht. Richtig ist der Satz von der monotonen Konvergenz:
+monoton wachsend \emph{und nach oben beschränkt} $\Rightarrow$
+konvergent.
+
+\textbf{b) ``Ist $f$ differenzierbar bei $x_0$, so ist $f$ stetig bei
+$x_0$.'' --- Richtig.} Differenzierbarkeit ist stärker als Stetigkeit:
+aus $f(x)=f(x_0)+f'(x_0)(x-x_0)+o(x-x_0)$ folgt sofort
+$f(x)\to f(x_0)$. Die Umkehrung (stetig $\Rightarrow$ differenzierbar)
+gilt nicht, z.B. $|x|$ in $0$.
+
+\textbf{c) ``Ist $f'(x_0)=0$, so hat $f$ bei $x_0$ ein lokales
+Extremum.'' --- Falsch.} Gegenbeispiel: $f(x)=x^3$ hat $f'(0)=0$, aber
+in $0$ einen Sattelpunkt (Vorzeichenwechsel von $f'$ fehlt). Die
+Bedingung ist notwendig für ein Extremum im Innern, nicht
+hinreichend.
+
+\textbf{d) ``Jede stetige Funktion $f:[a,b]\to\mathbb R$ hat eine
+Stammfunktion.'' --- Richtig.} Die Integralfunktion
+$F(x)=\int_a^x f(t)\,\mathrm{d}t$ ist differenzierbar mit
+$F'=f$ (Hauptsatz der Differential- und Integralrechnung).
+
+\subsection*{Frage 2 (Komplexe Zahlen und Matrizen)}
+\textbf{a) ``Für alle $z\in\mathbb C$ gilt $z\bar z=|z|^2$.'' ---
+Richtig.} Mit $z=x+iy$ ist $z\bar z=(x+iy)(x-iy)=x^2+y^2=|z|^2$.
+
+\textbf{b) ``Die Gleichung $z^3=1$ hat genau eine Lösung in
+$\mathbb C$.'' --- Falsch.} In $\mathbb C$ hat $z^n=1$ genau $n$
+Lösungen, die $n$-ten Einheitswurzeln; für $n=3$ sind das
+$1$, $e^{2\pi i/3}$, $e^{4\pi i/3}$.
+
+\textbf{c) ``Ein lineares Gleichungssystem mit 3 Gleichungen und 3
+Unbekannten hat immer genau eine Lösung.'' --- Falsch.} Ist die
+Koeffizientenmatrix singulär ($\det=0$), gibt es keine oder unendlich
+viele Lösungen; erst $\det\neq 0$ erzwingt die eindeutige Lösung.
+
+\textbf{d) ``Hat eine $n\times n$-Matrix eine Nullzeile, so ist ihre
+Determinante 0.'' --- Richtig.} Entwickelt man nach der Nullzeile,
+verschwinden alle Summanden; die Determinante ist null.
+
+\begin{ergebnis}
+Frage 1: a) falsch, b) richtig, c) falsch, d) richtig.
+Frage 2: a) richtig, b) falsch, c) falsch, d) richtig.
+\end{ergebnis}
+
+\begin{kontrolle}
+\textbf{Querprobe:} Die vier ``richtig''-Aussagen (1b, 1d, 2a, 2d) sind
+genau die Sätze, die ohne Zusatzvoraussetzung gelten; die vier
+``falsch''-Aussagen scheitern alle an einer fehlenden Voraussetzung
+(Beschränktheit, Vorzeichenwechsel, $n$ Lösungen, $\det\neq 0$).
+\end{kontrolle}
+
+\begin{merksatz}
+Wahr-falsch-Fragen in der Analysis scheitern fast immer an
+weggelassenen Voraussetzungen oder umgekehrten Implikationen; in
+$\mathbb C$ zählt man Lösungen mit Vielfachheit und Einheitswurzeln,
+bei Matrizen entscheidet die Determinante.
+\end{merksatz}

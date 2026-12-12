@@ -1,0 +1,94 @@
+% titel: Blatt 13, A3: Funktionen und Grenzwerte
+% Teil II: der durchgerechnete Weg.
+
+\subsection*{Gegeben und gesucht}
+Gegeben: die Funktionen $f_1(x)=x^3+x$, $f_2(x)=x|x|$, $f_3(x)=\cos x+x^2$,
+vier Grenzwerte sowie eine Bakterienkultur $N(t)=N_0e^{\lambda t}$ mit
+Verdopplungszeit 3 Stunden.
+Gesucht: Symmetrie, Monotonie und Grenzwerte der Funktionen, die vier
+Grenzwerte sowie $\lambda$ und die Zeit bis zur Verzehnfachung.
+
+\subsection*{Teil (a): Symmetrie und Monotonie}
+\textbf{Warum so:} Symmetrie prüft man durch Einsetzen von $-x$,
+Monotonie über das Vorzeichen der Ableitung.
+
+\textbf{(i) $f_1(x)=x^3+x$:} $f_1(-x)=-x^3-x=-f_1(x)$, also \textbf{ungerade}.
+$f_1'(x)=3x^2+1>0$ für alle $x$, also \textbf{streng monoton wachsend}.
+Grenzwerte: $x\to\infty$: $+\infty$; $x\to-\infty$: $-\infty$.
+
+\textbf{(ii) $f_2(x)=x|x|$:} $f_2(-x)=(-x)|-x|=-x|x|=-f_2(x)$, also
+\textbf{ungerade}. Für $x>0$ ist $f_2=x^2$ (wachsend), für $x<0$ ist
+$f_2=-x^2$ (wachsend); an $x=0$ schliessen beide Äste stetig an, also
+\textbf{streng monoton wachsend} auf ganz $\mathbb R$. Grenzwerte:
+$\pm\infty$ wie bei (i).
+
+\textbf{(iii) $f_3(x)=\cos x+x^2$:} $f_3(-x)=\cos(-x)+(-x)^2=\cos x+x^2$,
+also \textbf{gerade}. $f_3'(x)=-\sin x+2x$ wechselt das Vorzeichen
+(bei $x=0$ ist $f_3'=0$, für grosse $x$ dominiert $2x$), also
+\textbf{nicht monoton} auf $\mathbb R$. Grenzwerte: $x\to\pm\infty$:
+$+\infty$ (die $x^2$-Parabel dominiert das beschränkte $\cos x$).
+
+\subsection*{Teil (b): Grenzwerte}
+\textbf{(i)} \textbf{Warum so:} $e^{2x}$ wächst schneller als $x$ und
+$e^x$; Ausklammern von $e^{2x}$ macht das sichtbar.
+\begin{equation}
+  \frac{3e^{2x}-x}{e^x+5}
+  =\frac{e^{2x}\left(3-\frac{x}{e^{2x}}\right)}
+        {e^x\left(1+\frac{5}{e^x}\right)}
+  =e^x\cdot\frac{3-\frac{x}{e^{2x}}}{1+\frac{5}{e^x}}
+  \;\to\;\infty .
+\end{equation}
+
+\textbf{(ii)} \textbf{Warum so:} Der Zähler hat die Nullstelle $x=2$;
+Kürzen beseitigt die ``$\frac{0}{0}$''-Stelle.
+\begin{equation}
+  \frac{x^2-4}{x-2}=\frac{(x-2)(x+2)}{x-2}=x+2\;\to\;4 .
+\end{equation}
+
+\textbf{(iii)} \textbf{Warum so:} Logarithmengesetz fasst die Differenz
+zu einem Quotienten zusammen.
+\begin{equation}
+  \ln(x+1)-\ln(x)=\ln\!\left(1+\frac{1}{x}\right)\;\to\;\ln(1)=0 .
+\end{equation}
+
+\textbf{(iv)} \textbf{Warum so:} Der Zähler strebt gegen die endliche
+Zahl $e^{-8}\neq 0$, der Nenner gegen $0^+$; der Quotient wächst
+unbeschränkt.
+\begin{equation}
+  \lim_{x\searrow 1}\frac{e^{-(x+1)^3}}{(x-1)^4}=+\infty .
+\end{equation}
+
+\subsection*{Teil (c): Bakterienkultur}
+\textbf{Schlüsselgedanke:} ``Verdoppelt sich alle 3 Stunden'' heisst
+$N(3)=2N_0$, also $e^{3\lambda}=2$.
+\begin{equation}
+  \lambda=\frac{\ln 2}{3}\approx 0{,}231\ \mathrm{h}^{-1} .
+\end{equation}
+Verzehnfachung: $N(t)=10N_0 \iff e^{\lambda t}=10$, also
+\begin{equation}
+  t=\frac{\ln 10}{\lambda}=\frac{3\ln 10}{\ln 2}\approx 9{,}97\ \mathrm{h}.
+\end{equation}
+
+\begin{ergebnis}
+(a) $f_1$: ungerade, streng wachsend, $\pm\infty$; $f_2$: ungerade,
+streng wachsend, $\pm\infty$; $f_3$: gerade, nicht monoton, $+\infty$.
+(b) (i) $+\infty$, (ii) $4$, (iii) $0$, (iv) $+\infty$.
+(c) $\lambda=\frac{\ln 2}{3}\approx 0{,}231\ \mathrm{h}^{-1}$; nach
+$\approx 9{,}97$ Stunden (rund 10 Stunden).
+\end{ergebnis}
+
+\begin{kontrolle}
+\textbf{Querprobe (c):} Drei Verdopplungen dauern 9 Stunden und geben
+Faktor $2^3=8$; für Faktor 10 braucht es etwas mehr, also rund 10
+Stunden. Passt.
+\textbf{Grenzfall (b)(iv):} Für $x=1$ exakt wäre der Nenner $0$; von
+rechts ist er positiv, der Quotient $+\infty$, von links ebenfalls
+(gerade Potenz). Konsistent.
+\end{kontrolle}
+
+\begin{merksatz}
+Symmetrie und Monotonie liest man an $f(-x)$ und am Vorzeichen von
+$f'$ ab; Grenzwerte löst man durch Ausklammern des dominanten Terms
+oder Kürzen; Wachstumsraten hängen über $e^{\lambda T_2}=2$ mit der
+Verdopplungszeit zusammen.
+\end{merksatz}

@@ -1,0 +1,54 @@
+% titel: Verständnisfragen (Analysis, komplexe Zahlen, Matrizen)
+% skript: Mathematische Methoden I, HS26: Repetitionsblatt
+
+% Teil I: Werkzeuge, kein Lösungsweg.
+% Regel: keine Zahlen dieser Aufgabe, keine Schrittfolge, kein Ergebnis.
+
+Wahr-falsch-Fragen prüfen, ob die zentralen Sätze der Vorlesung in ihrer
+genauen Form sitzen: welche Voraussetzungen sie brauchen und welche
+Richtung die Implikation hat. Fast jede falsche Aussage entsteht durch
+Weglassen einer Voraussetzung oder durch Umkehren einer Implikation.
+
+\begin{werkzeugkasten}[Werkzeuge]
+\textbf{Analysis:}
+\begin{itemize}
+  \item Monoton wachsend \emph{und} nach oben beschränkt $\Rightarrow$
+        konvergent (Satz von der monotonen Konvergenz).
+  \item Differenzierbar bei $x_0$ $\Rightarrow$ stetig bei $x_0$; die
+        Umkehrung gilt nicht.
+  \item $f'(x_0)=0$ ist notwendig, aber nicht hinreichend für ein
+        lokales Extremum (Gegenbeispiel: $x^3$ in $0$).
+  \item Jede stetige Funktion auf einem Intervall hat eine
+        Stammfunktion (z.B. die Integralfunktion).
+\end{itemize}
+
+\textbf{Komplexe Zahlen und Matrizen:}
+\begin{itemize}
+  \item $z\bar z=|z|^2$ für alle $z\in\mathbb C$.
+  \item Die Gleichung $z^n=1$ hat in $\mathbb C$ genau $n$ Lösungen
+        (die $n$-ten Einheitswurzeln).
+  \item Ein $3\times3$-System kann keine, genau eine oder unendlich
+        viele Lösungen haben; die Determinante entscheidet.
+  \item Eine Nullzeile in einer quadratischen Matrix macht die
+        Determinante null (Entwicklung nach dieser Zeile).
+\end{itemize}
+\end{werkzeugkasten}
+
+\begin{werkzeugkasten}[Vorgehen in allgemeiner Form]
+Man prüft jede Aussage an ihrer genauen Formulierung: Fehlt eine
+Voraussetzung (Beschränktheit, Stetigkeit, $\det\neq 0$)? Ist die
+Richtung der Implikation vertauscht? Ein einziges Gegenbeispiel
+widerlegt eine All-Aussage.
+\end{werkzeugkasten}
+
+\begin{achtung}[Typische Fallen]
+\begin{itemize}
+  \item ``Monoton wachsend $\Rightarrow$ konvergent'' ist falsch:
+        $a_n=n$ wächst monoton, konvergiert aber nicht.
+  \item ``$f'(x_0)=0\Rightarrow$ Extremum'' ist falsch: $x^3$ hat in
+        $0$ einen Sattelpunkt.
+  \item ``$z^3=1$ hat genau eine Lösung'' ist falsch: in
+        $\mathbb C$ hat jede Potenzgleichung $z^n=1$ genau $n$
+        Lösungen.
+\end{itemize}
+\end{achtung}

@@ -1,0 +1,69 @@
+% titel: Blatt 13, A1: Induktion und Binomialkoeffizienten
+% Teil II: der durchgerechnete Weg.
+
+\subsection*{Gegeben und gesucht}
+Gegeben: die Summenformel $\sum_{k=1}^{n}k(k+1)=\frac{n(n+1)(n+2)}{3}$,
+eine Komitee-Zählaufgabe mit 6 Frauen und 5 Männern sowie die Gleichung
+$x+y+z=10$ in $\mathbb N$.
+Gesucht: (a) ein Induktionsbeweis, (b) die Zahl der 3er-Komitees mit
+mindestens einer Frau, (c) die Zahl der Lösungen.
+
+\subsection*{Teil (a): Induktionsbeweis}
+\textbf{Warum so:} Die Aussage hängt von $n$ ab und hat die Form einer
+Summenformel; dafür ist die vollständige Induktion das Standardwerkzeug.
+Der Schlüssel ist, im Induktionsschritt die Induktionsvoraussetzung für
+$n$ einzusetzen und dann nur noch algebraisch zu vereinfachen.
+
+\textbf{Induktionsanfang} ($n=1$): Die linke Seite ist $1\cdot 2=2$, die
+rechte Seite $\frac{1\cdot 2\cdot 3}{3}=2$. Stimmt.
+
+\textbf{Induktionsschritt} ($n\to n+1$): Angenommen, die Formel gilt für
+$n$. Dann ist
+\begin{align}
+  \sum_{k=1}^{n+1}k(k+1)
+  &=\sum_{k=1}^{n}k(k+1)+(n+1)(n+2)\\
+  &=\frac{n(n+1)(n+2)}{3}+(n+1)(n+2)\\
+  &=(n+1)(n+2)\left(\frac{n}{3}+1\right)
+   =\frac{(n+1)(n+2)(n+3)}{3}.
+\end{align}
+Das ist genau die Formel für $n+1$. Damit ist sie für alle $n\ge 1$
+bewiesen.
+
+\subsection*{Teil (b): Komitees mit mindestens einer Frau}
+\textbf{Schlüsselgedanke:} ``Mindestens eine Frau'' ist das Komplement von
+``keine Frau''. Die Gesamtzahl der 3er-Komitees aus $6+5=11$ Personen ist
+$\binom{11}{3}$; die Komitees ohne Frauen wählt man nur aus den 5 Männern:
+$\binom{5}{3}$.
+\begin{equation}
+  \binom{11}{3}-\binom{5}{3}=165-10=155 .
+\end{equation}
+
+\subsection*{Teil (c): Lösungen von $x+y+z=10$ in $\mathbb N$}
+\textbf{Schlüsselgedanke:} Mit $x,y,z\ge 1$ setzt man
+$x'=x-1$, $y'=y-1$, $z'=z-1$; dann ist $x'+y'+z'=7$ mit
+$x',y',z'\ge 0$. Die Anzahl der nichtnegativen Lösungen von
+$x'+y'+z'=7$ ist die Zahl der Verteilungen von 7 ununterscheidbaren
+Balken auf 3 Fächer:
+\begin{equation}
+  \binom{7+3-1}{3-1}=\binom{9}{2}=36 .
+\end{equation}
+
+\begin{ergebnis}
+(a) Die Formel ist per Induktion bewiesen. (b) Es gibt $155$ Komitees mit
+mindestens einer Frau. (c) Die Gleichung hat $36$ Lösungen in
+$\mathbb N$.
+\end{ergebnis}
+
+\begin{kontrolle}
+\textbf{Querprobe (b):} Direkt zählen: genau 1 Frau: $\binom{6}{1}\binom{5}{2}=60$,
+genau 2 Frauen: $\binom{6}{2}\binom{5}{1}=75$, genau 3 Frauen:
+$\binom{6}{3}=20$; Summe $60+75+20=155$. Stimmt.
+\textbf{Grenzfall (c):} Für $x'+y'+z'=1$ gäbe es $\binom{3}{2}=3$
+Lösungen, was offensichtlich stimmt; die Formel skaliert also richtig.
+\end{kontrolle}
+
+\begin{merksatz}
+Induktion beweist Summenformeln in zwei Schritten; Zählaufgaben mit
+``mindestens'' löst man über das Komplement, Gleichungen in
+$\mathbb N$ über die Substitution auf nichtnegative Variablen.
+\end{merksatz}

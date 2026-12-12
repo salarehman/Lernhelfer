@@ -1,0 +1,54 @@
+% titel: Funktionen und Grenzwerte
+% skript: Mathematische Methoden I, HS26: Repetitionsblatt
+
+% Teil I: Werkzeuge, kein Lösungsweg.
+% Regel: keine Zahlen dieser Aufgabe, keine Schrittfolge, kein Ergebnis.
+
+Symmetrie und Monotonie beschreiben das globale Verhalten einer Funktion;
+Grenzwerte an Stellen und im Unendlichen ihr lokales. Beides zusammen
+ergibt ein vollständiges Bild des Graphen, ohne ihn zu zeichnen.
+
+\begin{werkzeugkasten}[Werkzeuge]
+\textbf{Gerade und ungerade Funktionen:} $f$ heisst gerade, wenn
+$f(-x)=f(x)$ für alle $x$ (Graph symmetrisch zur $y$-Achse), und
+ungerade, wenn $f(-x)=-f(x)$ (Graph punktsymmetrisch zum Ursprung).
+
+\textbf{Monotonie:} $f$ ist streng monoton wachsend, wenn aus
+$x_1<x_2$ stets $f(x_1)<f(x_2)$ folgt. Für differenzierbare Funktionen
+gilt: $f'(x)>0$ auf einem Intervall $\Rightarrow$ streng monoton
+wachsend dort.
+
+\textbf{Grenzwertregeln:} Summen, Produkte und Quotienten von
+konvergenten Funktionen konvergieren komponentenweise; für
+$x\to\infty$ dominiert die exponentiell wachsende Funktion jede
+Potenz, und $\ln(x+1)-\ln(x)=\ln\!\left(1+\frac{1}{x}\right)$.
+
+\textbf{Exponentialfunktion:}
+\begin{equation}
+  N(t)=N_0 e^{\lambda t}
+\end{equation}
+beschreibt Wachstum mit konstanter relativer Zuwachsrate $\lambda$;
+Verdopplungszeit $T_2$ und $\lambda$ hängen über
+$e^{\lambda T_2}=2$ zusammen.
+\end{werkzeugkasten}
+
+\begin{werkzeugkasten}[Vorgehen in allgemeiner Form]
+Symmetrie prüft man durch Einsetzen von $-x$; Monotonie über das
+Vorzeichen der Ableitung. Grenzwerte vom Typ ``$\frac{\infty}{\infty}$''
+löst man durch Ausklammern des dominanten Terms; ``$\frac{0}{0}$'' durch
+Kürzen oder Logarithmengesetze. Bei Wachstumsaufgaben stellt man die
+gegebene Verdopplungszeit nach $\lambda$ um und löst dann die
+Zielgleichung.
+\end{werkzeugkasten}
+
+\begin{achtung}[Typische Fallen]
+\begin{itemize}
+  \item $x|x|$ ist ungerade, obwohl $|x|$ gerade ist: das Produkt einer
+        ungeraden und einer geraden Funktion ist ungerade.
+  \item ``$f'(x_0)=0$'' allein sagt nichts über Monotonie; erst das
+        Vorzeichen von $f'$ auf Intervallen entscheidet.
+  \item Bei $x\to\infty$ mit $e^{2x}$ im Zähler nicht einfach ``durch
+        $e^x$ kürzen'' und den Restterm vergessen; der dominante Term
+        entscheidet, aber sauber ausklammern.
+\end{itemize}
+\end{achtung}

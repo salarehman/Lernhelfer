@@ -1,0 +1,93 @@
+% titel: Blatt 13, A5: Ableitungen und Newton-Verfahren
+% Teil II: der durchgerechnete Weg.
+
+\subsection*{Gegeben und gesucht}
+Gegeben: $f(x)=x^2e^x$, $g(x)=\sqrt{x+3}$ mit $x_0=1$, der Grenzwert
+$\lim_{x\to 0}\frac{1-\cos x}{x^2}$, $h(x)=x^3+x-1$ mit Startwert
+$x_0=1$ sowie ein Python-Code mit einer hellblauen Zeile.
+Gesucht: Kurvendiskussion von $f$, Tangentengleichung und
+Achsenabschnitt, der Grenzwert, ein Newton-Schritt und die fehlende
+Code-Zeile.
+
+\subsection*{Teil (a): Kurvendiskussion von $f(x)=x^2e^x$}
+\textbf{Warum so:} $e^x$ ist nie null, also kommen Nullstellen nur vom
+Faktor $x^2$. Ableitungen mit der Produktregel:
+\begin{align}
+  f'(x)&=e^x(x^2+2x)=x(x+2)e^x,\\
+  f''(x)&=e^x(x^2+4x+2).
+\end{align}
+
+\textbf{Nullstellen:} $f(x)=0\iff x=0$ (doppelte Nullstelle; der Graph
+berührt die $x$-Achse).
+
+\textbf{Extrema:} $f'(x)=0\iff x=0$ oder $x=-2$. Vorzeichen von $f'$:
+für $x<-2$ ist $x(x+2)>0$ (wachsend), für $-2<x<0$ negativ (fallend),
+für $x>0$ positiv (wachsend). Also: \textbf{lokales Maximum} bei
+$x=-2$ mit $f(-2)=4e^{-2}\approx 0{,}54$, \textbf{lokales Minimum} bei
+$x=0$ mit $f(0)=0$.
+
+\textbf{Wendepunkte:} $f''(x)=0\iff x^2+4x+2=0$, also
+$x=-2\pm\sqrt{2}$, d.h. $x\approx -3{,}41$ und $x\approx -0{,}59$.
+$f''$ wechselt dort das Vorzeichen, beide sind Wendepunkte.
+
+\textbf{Grenzwert:} $\lim_{x\to-\infty}x^2e^x=0$ (die Exponentialfunktion
+dominiert jede Potenz).
+
+\subsection*{Teil (b): Tangente an $g(x)=\sqrt{x+3}$}
+\textbf{Schlüsselgedanke:} $g'(x)=\frac{1}{2\sqrt{x+3}}$; an der Stelle
+$x_0=1$ ist $g(1)=2$ und $g'(1)=\frac{1}{4}$.
+\begin{equation}
+  y=2+\frac{1}{4}(x-1)=\frac{1}{4}x+\frac{7}{4} .
+\end{equation}
+Schnitt mit der $x$-Achse ($y=0$):
+\begin{equation}
+  0=\frac{1}{4}x+\frac{7}{4}\;\Rightarrow\;x=-7 .
+\end{equation}
+
+\subsection*{Teil (c): Grenzwert}
+\textbf{Warum so:} Mit $1-\cos x=2\sin^2(x/2)$ und
+$\frac{\sin u}{u}\to 1$:
+\begin{equation}
+  \frac{1-\cos x}{x^2}
+  =\frac{2\sin^2(x/2)}{x^2}
+  =\frac{1}{2}\left(\frac{\sin(x/2)}{x/2}\right)^2
+  \;\to\;\frac{1}{2} .
+\end{equation}
+
+\subsection*{Teil (d): Newton-Schritt und Python-Code}
+\textbf{Rechnung:} $h(1)=1+1-1=1$, $h'(1)=3+1=4$, also
+\begin{equation}
+  x_1=x_0-\frac{h(x_0)}{h'(x_0)}=1-\frac{1}{4}=\frac{3}{4} .
+\end{equation}
+
+\textbf{Code-Zeile:} Die Schleife druckt vor dem Update, also zeigt sie
+den Startwert plus 10 Newton-Schritte an. Die hellblaue Zeile ist die
+Update-Formel:
+\begin{verbatim}
+x = x - (x**3 + x - 1)/(3*x**2 + 1)
+\end{verbatim}
+
+\begin{ergebnis}
+(a) Nullstelle $x=0$ (doppelt); Maximum bei $x=-2$ mit
+$f=4e^{-2}$; Minimum bei $x=0$ mit $f=0$; Wendepunkte bei
+$x=-2\pm\sqrt{2}$; $\lim_{x\to-\infty}f=0$.
+(b) $y=\frac{1}{4}x+\frac{7}{4}$, Achsenschnitt bei $x=-7$.
+(c) $\frac{1}{2}$. (d) $x_1=\frac{3}{4}$; Code-Zeile
+\texttt{x = x - (x**3 + x - 1)/(3*x**2 + 1)}.
+\end{ergebnis}
+
+\begin{kontrolle}
+\textbf{Querprobe (b):} Die Tangente bei $x_0=1$ hat Steigung
+$\frac{1}{4}$; die Gerade durch $(1,2)$ mit Steigung $\frac{1}{4}$
+schneidet die Achse bei $x=1-2\cdot 4=-7$. Stimmt.
+\textbf{Grenzfall (a):} Für $x\to+\infty$ wächst $x^2e^x$ unbeschränkt;
+für $x\to-\infty$ gewinnt $e^x$, der Graph nähert sich der Achse von
+oben. Konsistent mit dem Minimum $0$ bei $x=0$.
+\end{kontrolle}
+
+\begin{merksatz}
+Die Nullstellen von $f'$ und $f''$ mit Vorzeichenwechsel liefern
+Extrema und Wendepunkte; das Newton-Verfahren ist die Iteration
+$x\mapsto x-f(x)/f'(x)$, und im Code steht genau diese Zeile in der
+Schleife.
+\end{merksatz}

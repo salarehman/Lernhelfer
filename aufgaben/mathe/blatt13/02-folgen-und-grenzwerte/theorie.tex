@@ -1,0 +1,53 @@
+% titel: Folgen und Grenzwerte
+% skript: Mathematische Methoden I, HS26: Repetitionsblatt
+
+% Teil I: Werkzeuge, kein Lösungsweg.
+% Regel: keine Zahlen dieser Aufgabe, keine Schrittfolge, kein Ergebnis.
+
+Eine Folge konvergiert gegen $L$, wenn sich ihre Glieder ab einem Index
+beliebig nahe an $L$ ansammeln. Grenzwerte von Folgen berechnet man durch
+Umformen auf bekannte Grundgrenzwerte; die Konvergenz einer Folge beweist
+man mit der $\varepsilon$-$N$-Definition oder mit Monotonie und
+Beschränktheit.
+
+\begin{werkzeugkasten}[Werkzeuge]
+\textbf{Definition der Konvergenz:} $(a_n)$ konvergiert gegen $L$, wenn
+es zu jedem $\varepsilon>0$ ein $N\in\mathbb N$ gibt mit
+$|a_n-L|<\varepsilon$ für alle $n>N$.
+
+\textbf{Geometrische Reihe:}
+\begin{equation}
+  \sum_{k=0}^{\infty}q^k=\frac{1}{1-q}\quad\text{für }|q|<1 .
+\end{equation}
+
+\textbf{Monotonie und Beschränktheit:} Eine monoton wachsende, nach oben
+beschränkte Folge konvergiert; ihr Grenzwert ist die kleinste obere
+Schranke. Eine Folge konvergiert genau dann, wenn jede Teilfolge gegen
+denselben Grenzwert konvergiert.
+
+\textbf{Standardtrick für Wurzeldifferenzen:}
+\begin{equation}
+  \sqrt{a}-\sqrt{b}=\frac{a-b}{\sqrt{a}+\sqrt{b}} .
+\end{equation}
+\end{werkzeugkasten}
+
+\begin{werkzeugkasten}[Vorgehen in allgemeiner Form]
+Bei Quotienten aus Fakultäten klammert man die grösste Fakultät aus; bei
+Wurzeldifferenzen erweitert man mit der Summe der Wurzeln; bei
+rekursiv definierten Folgen zeigt man zuerst Beschränktheit und
+Monotonie, dann löst man die Fixpunktgleichung $L=f(L)$.
+\end{werkzeugkasten}
+
+\begin{achtung}[Typische Fallen]
+\begin{itemize}
+  \item Eine alternierende Folge wie $(-1)^n b_n$ mit $b_n\to 1$
+        konvergiert \emph{nicht}, auch wenn $|b_n-1|\to 0$ gilt: die
+        Teilfolgen mit geradem und ungeradem Index haben verschiedene
+        Grenzwerte.
+  \item Beim $\varepsilon$-$N$-Beweis muss $N$ von $\varepsilon$
+        abhängen; ein festes $N$ beweist nichts.
+  \item Bei $a_{n+1}=\sqrt{a_n+6}$ ist die Fixpunktgleichung nur
+        notwendig; die Existenz des Grenzwerts muss vorher durch
+        Monotonie und Beschränktheit gesichert sein.
+\end{itemize}
+\end{achtung}

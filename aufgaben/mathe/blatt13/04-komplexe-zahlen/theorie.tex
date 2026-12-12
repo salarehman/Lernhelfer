@@ -1,0 +1,57 @@
+% titel: Komplexe Zahlen
+% skript: Mathematische Methoden I, HS26: Repetitionsblatt
+
+% Teil I: Werkzeuge, kein Lösungsweg.
+% Regel: keine Zahlen dieser Aufgabe, keine Schrittfolge, kein Ergebnis.
+
+Komplexe Zahlen lassen sich als Punkte der Ebene lesen: Der Realteil ist
+die $x$-Koordinate, der Imaginärteil die $y$-Koordinate. Die
+Polardarstellung nutzt Abstand vom Ursprung und Winkel; Beträge und
+Argumente machen geometrische Fragen zu Rechnungen.
+
+\begin{werkzeugkasten}[Werkzeuge]
+\textbf{Kartesische und Polardarstellung:}
+\begin{equation}
+  z=x+iy=r(\cos\varphi+i\sin\varphi),\qquad
+  r=|z|=\sqrt{x^2+y^2},\qquad
+  \tan\varphi=\frac{y}{x}.
+\end{equation}
+Der Winkel $\varphi$ ist nur bis auf Vielfache von $2\pi$ bestimmt; man
+wählt ihn passend zum Quadranten.
+
+\textbf{Betrag:}
+\begin{equation}
+  |z|^2=z\bar z,\qquad |z-w|=\text{Abstand der Punkte }z\text{ und }w .
+\end{equation}
+
+\textbf{Quadratische Gleichung:} Für $z^2+pz+q=0$ gilt die
+Mitternachtsformel auch in $\mathbb C$; die Wurzel einer negativen Zahl
+ist ein Vielfaches von $i$.
+
+\textbf{Additionstheorem rückwärts:}
+\begin{equation}
+  A\cos(t+\varphi)=A\cos\varphi\cdot\cos t-A\sin\varphi\cdot\sin t .
+\end{equation}
+Koeffizientenvergleich mit $a\cos t+b\sin t$ liefert $A=\sqrt{a^2+b^2}$
+und $\tan\varphi=-b/a$ (quadrantenrichtig).
+\end{werkzeugkasten}
+
+\begin{werkzeugkasten}[Vorgehen in allgemeiner Form]
+Polarkoordinaten: Betrag aus $x,y$, Winkel aus dem Quadranten.
+Gleichungen: Mitternachtsformel oder Umformen auf $|z-a|=|z-b|$, was
+geometrisch die Mittelsenkrechte der beiden Punkte $a$ und $b$ ist.
+Trigonometrische Identitäten: Koeffizientenvergleich im
+Additionstheorem.
+\end{werkzeugkasten}
+
+\begin{achtung}[Typische Fallen]
+\begin{itemize}
+  \item $\tan\varphi=y/x$ allein bestimmt $\varphi$ nicht eindeutig:
+        $1-i$ und $-1+i$ haben denselben Tangens, aber verschiedene
+        Winkel. Immer den Quadranten prüfen.
+  \item Der Winkel wird oft im Intervall $[0,2\pi)$ oder $(-\pi,\pi]$
+        verlangt; die Angabe ``$-\pi/4$ statt $7\pi/4$'' ist dann falsch.
+  \item $|z-i|=|z+1|$ ist eine \emph{Gerade} (Mittelsenkrechte), kein
+        Kreis; erst $|z-a|=r$ mit festem $r$ ist ein Kreis.
+\end{itemize}
+\end{achtung}

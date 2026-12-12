@@ -1,0 +1,77 @@
+% titel: Blatt 13, A4: Komplexe Zahlen
+% Teil II: der durchgerechnete Weg.
+
+\subsection*{Gegeben und gesucht}
+Gegeben: die Zahlen $-2i$, $1-i$, $-\sqrt{3}+i$, die Gleichung
+$z^2+2z+5=0$, die Betragsgleichung $|z-i|=|z+1|$ sowie die Identität
+$\cos t+\sin t=A\cos(t+\varphi)$.
+Gesucht: Polarkoordinaten, alle Lösungen, die Lösungsmenge der
+Betragsgleichung sowie $A$ und $\varphi$.
+
+\subsection*{Teil (a): Polarkoordinaten}
+\textbf{Warum so:} Betrag und Winkel liest man aus $x$ und $y$ ab; der
+Quadrant entscheidet über den Winkel.
+
+\textbf{$-2i$:} $x=0$, $y=-2$, also $r=2$ und $\varphi=\frac{3\pi}{2}$
+(negative imaginäre Achse).
+
+\textbf{$1-i$:} $r=\sqrt{1^2+(-1)^2}=\sqrt{2}$; $x>0$, $y<0$ (vierter
+Quadrant), $\varphi=-\frac{\pi}{4}$, im Intervall $[0,2\pi)$ also
+$\varphi=\frac{7\pi}{4}$.
+
+\textbf{$-\sqrt{3}+i$:} $r=\sqrt{3+1}=2$; $x<0$, $y>0$ (zweiter
+Quadrant), $\cos\varphi=-\frac{\sqrt{3}}{2}$, $\sin\varphi=\frac{1}{2}$,
+also $\varphi=\frac{5\pi}{6}$.
+
+\subsection*{Teil (b): Quadratische Gleichung}
+\textbf{Schlüsselgedanke:} Die Mitternachtsformel gilt unverändert; die
+Diskriminante ist negativ, die Wurzel wird zu $\pm 2i$.
+\begin{equation}
+  z=\frac{-2\pm\sqrt{4-20}}{2}=\frac{-2\pm\sqrt{-16}}{2}
+   =\frac{-2\pm 4i}{2}=-1\pm 2i .
+\end{equation}
+
+\subsection*{Teil (c): Betragsgleichung}
+\textbf{Warum so:} $|z-i|$ ist der Abstand von $z$ zum Punkt $i$,
+$|z+1|$ der Abstand zum Punkt $-1$. Gleichheit bedeutet: $z$ liegt auf
+der Mittelsenkrechten der Strecke zwischen $i$ und $-1$. Mit
+$z=x+iy$:
+\begin{equation}
+  x^2+(y-1)^2=(x+1)^2+y^2
+  \iff -2y+1=2x+1
+  \iff y=-x .
+\end{equation}
+Die Lösungsmenge ist die Gerade $y=-x$ (Winkelhalbierende des zweiten
+und vierten Quadranten).
+
+\subsection*{Teil (d): $A$ und $\varphi$}
+\textbf{Warum so:} Koeffizientenvergleich im Additionstheorem:
+$\cos t+\sin t=A\cos\varphi\cdot\cos t-A\sin\varphi\cdot\sin t$ liefert
+$A\cos\varphi=1$ und $A\sin\varphi=-1$.
+\begin{equation}
+  A=\sqrt{1^2+1^2}=\sqrt{2},\qquad
+  \tan\varphi=\frac{-1}{1}=-1 .
+\end{equation}
+Wegen $\cos\varphi>0$, $\sin\varphi<0$ (vierter Quadrant) ist
+$\varphi=\frac{7\pi}{4}$.
+
+\begin{ergebnis}
+(a) $-2i$: $r=2$, $\varphi=\frac{3\pi}{2}$; $1-i$: $r=\sqrt{2}$,
+$\varphi=\frac{7\pi}{4}$; $-\sqrt{3}+i$: $r=2$, $\varphi=\frac{5\pi}{6}$.
+(b) $z=-1\pm 2i$. (c) Gerade $y=-x$. (d) $A=\sqrt{2}$,
+$\varphi=\frac{7\pi}{4}$.
+\end{ergebnis}
+
+\begin{kontrolle}
+\textbf{Querprobe (d):} $\sqrt{2}\cos\!\left(t+\frac{7\pi}{4}\right)
+=\sqrt{2}\cos\!\left(t-\frac{\pi}{4}\right)
+=\sqrt{2}\cdot\frac{\sqrt{2}}{2}(\cos t+\sin t)=\cos t+\sin t$. Stimmt.
+\textbf{Probe (b):} $(-1+2i)^2+2(-1+2i)+5=(-3-4i)+(-2+4i)+5=0$. Stimmt.
+\end{kontrolle}
+
+\begin{merksatz}
+Polarkoordinaten brauchen den Quadranten; Betragsgleichungen
+$|z-a|=|z-b|$ sind Mittelsenkrechten; jede Linearkombination von
+$\cos t$ und $\sin t$ ist eine phasenverschobene Kosinusfunktion mit
+Amplitude $\sqrt{a^2+b^2}$.
+\end{merksatz}

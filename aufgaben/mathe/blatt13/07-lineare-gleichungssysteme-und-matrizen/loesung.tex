@@ -1,0 +1,100 @@
+% titel: Blatt 13, A7: Lineare Gleichungssysteme und Matrizen
+% Teil II: der durchgerechnete Weg.
+
+\subsection*{Gegeben und gesucht}
+Gegeben: ein $3\times3$-System, ein System mit Parametern $a,b$, die
+Matrix $A_t=\begin{pmatrix}1&t\\t&4\end{pmatrix}$ sowie
+$B=\begin{pmatrix}2&0&1\\1&3&0\\0&1&4\end{pmatrix}$.
+Gesucht: die Lösungsmenge, die Parameterfälle, die Inverse von $A_t$
+sowie Determinante und Inverse von $B$.
+
+\subsection*{Teil (a): Lösungsmenge}
+\textbf{Warum so:} Subtrahieren der ersten Gleichung eliminiert $x_3$
+bzw. $x_1$ und reduziert das System auf zwei Gleichungen.
+\begin{align}
+  (2)-(1):\quad &x_1-2x_2=-3,\\
+  (3)-(1):\quad &x_2-2x_3=-4 .
+\end{align}
+Aus $x_1=2x_2-3$ und $x_3=\frac{x_2+4}{2}$ in (1):
+\begin{equation}
+  (2x_2-3)+x_2+\frac{x_2+4}{2}=6
+  \;\Rightarrow\;7x_2=14\;\Rightarrow\;x_2=2 .
+\end{equation}
+Damit $x_1=1$ und $x_3=3$. Die Lösungsmenge ist
+\begin{equation}
+  \mathbb L=\{(1,2,3)\} .
+\end{equation}
+
+\subsection*{Teil (b): Parameterfälle}
+\textbf{Schlüsselgedanke:} Die Determinante der Koeffizientenmatrix
+$\begin{pmatrix}1&2\\2&a\end{pmatrix}$ ist $a-4$. Für $a\neq 4$ gibt es
+genau eine Lösung. Für $a=4$ wird die zweite Gleichung zu
+$2x_1+4x_2=b$, also $x_1+2x_2=\frac{b}{2}$; sie ist mit der ersten
+($x_1+2x_2=1$) konsistent genau dann, wenn $\frac{b}{2}=1$, d.h.
+$b=2$.
+\begin{itemize}
+  \item $a\neq 4$: genau eine Lösung;
+  \item $a=4$, $b=2$: unendlich viele Lösungen;
+  \item $a=4$, $b\neq 2$: keine Lösung.
+\end{itemize}
+
+\subsection*{Teil (c): Inverse von $A_t$}
+\textbf{Warum so:} $\det A_t=1\cdot 4-t\cdot t=4-t^2$; die Inverse
+existiert genau dann, wenn die Determinante nicht verschwindet.
+\begin{equation}
+  A_t^{-1}=\frac{1}{4-t^2}
+  \begin{pmatrix}4&-t\\-t&1\end{pmatrix}
+  \qquad(t\neq\pm 2) .
+\end{equation}
+
+\subsection*{Teil (d): Determinante und Inverse von $B$}
+\textbf{Determinante} (Entwicklung nach der ersten Zeile):
+\begin{equation}
+  \det B=2\cdot(3\cdot 4-0\cdot 1)-0+1\cdot(1\cdot 1-3\cdot 0)
+  =24+1=25 .
+\end{equation}
+$\det B\neq 0$, also existiert $B^{-1}$.
+
+\textbf{Kofaktoren:}
+\begin{align}
+  C_{11}&=\det\begin{pmatrix}3&0\\1&4\end{pmatrix}=12,&
+  C_{12}&=-\det\begin{pmatrix}1&0\\0&4\end{pmatrix}=-4,&
+  C_{13}&=\det\begin{pmatrix}1&3\\0&1\end{pmatrix}=1,\\
+  C_{21}&=-\det\begin{pmatrix}0&1\\1&4\end{pmatrix}=1,&
+  C_{22}&=\det\begin{pmatrix}2&1\\0&4\end{pmatrix}=8,&
+  C_{23}&=-\det\begin{pmatrix}2&0\\0&1\end{pmatrix}=-2,\\
+  C_{31}&=\det\begin{pmatrix}0&1\\3&0\end{pmatrix}=-3,&
+  C_{32}&=-\det\begin{pmatrix}2&1\\1&0\end{pmatrix}=1,&
+  C_{33}&=\det\begin{pmatrix}2&0\\1&3\end{pmatrix}=6 .
+\end{align}
+Die Adjunkte ist die Transponierte der Kofaktormatrix:
+\begin{equation}
+  B^{-1}=\frac{1}{25}
+  \begin{pmatrix}12&1&-3\\-4&8&1\\1&-2&6\end{pmatrix}.
+\end{equation}
+
+\begin{ergebnis}
+(a) $\mathbb L=\{(1,2,3)\}$.
+(b) $a\neq 4$: genau eine; $a=4,b=2$: unendlich viele; $a=4,b\neq 2$:
+keine.
+(c) $A_t^{-1}=\frac{1}{4-t^2}\begin{pmatrix}4&-t\\-t&1\end{pmatrix}$
+für $t\neq\pm 2$.
+(d) $\det B=25$;
+$B^{-1}=\frac{1}{25}\begin{pmatrix}12&1&-3\\-4&8&1\\1&-2&6\end{pmatrix}$.
+\end{ergebnis}
+
+\begin{kontrolle}
+\textbf{Probe (d):} $B\cdot B^{-1}$ rechnen: erste Zeile mal erste
+Spalte: $\frac{1}{25}(2\cdot 12+0+1\cdot 1)=\frac{25}{25}=1$; erste
+Zeile mal zweite Spalte: $\frac{1}{25}(2\cdot 1+0+1\cdot(-2))=0$; die
+übrigen Einträge analog, es ergibt sich $I_3$. Stimmt.
+\textbf{Probe (a):} $(1,2,3)$ in (1): $1+2+3=6$; in (2):
+$2-2+3=3$; in (3): $1+4-3=2$. Stimmt.
+\end{kontrolle}
+
+\begin{merksatz}
+Die Determinante entscheidet über die Lösungsstruktur eines Systems;
+bei Parameterwerten mit $\det=0$ prüft man die Konsistenz der
+Gleichungen. Die Inverse rechnet man über Kofaktoren, transponiert
+zur Adjunkten, und prüft mit $A\cdot A^{-1}=I$.
+\end{merksatz}

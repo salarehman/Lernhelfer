@@ -1,0 +1,59 @@
+% titel: Ableitungen und Newton-Verfahren
+% skript: Mathematische Methoden I, HS26: Repetitionsblatt
+
+% Teil I: Werkzeuge, kein Lösungsweg.
+% Regel: keine Zahlen dieser Aufgabe, keine Schrittfolge, kein Ergebnis.
+
+Die Ableitung misst die momentane Änderungsrate; ihre Nullstellen
+lokalisieren Extrema und Wendepunkte. Das Newton-Verfahren findet
+Nullstellen einer Funktion iterativ, indem es die Tangente an den
+aktuellen Näherungspunkt legt und deren Nullstelle als nächste Näherung
+nimmt.
+
+\begin{werkzeugkasten}[Werkzeuge]
+\textbf{Kurvendiskussion:} Nullstellen aus $f(x)=0$; lokale Extrema aus
+$f'(x)=0$ mit Vorzeichenwechsel von $f'$; Wendepunkte aus
+$f''(x)=0$ mit Vorzeichenwechsel von $f''$.
+
+\textbf{Tangente an $g$ im Punkt $x_0$:}
+\begin{equation}
+  y=g(x_0)+g'(x_0)(x-x_0) .
+\end{equation}
+
+\textbf{Newton-Verfahren:}
+\begin{equation}
+  x_{n+1}=x_n-\frac{f(x_n)}{f'(x_n)} .
+\end{equation}
+Konvergiert quadratisch, wenn der Startwert nahe genug an einer
+einfachen Nullstelle liegt.
+
+\textbf{Wichtige Grenzwerte:}
+\begin{equation}
+  \lim_{x\to 0}\frac{\sin x}{x}=1,\qquad
+  \lim_{x\to 0}\frac{1-\cos x}{x^2}=\frac{1}{2} .
+\end{equation}
+\end{werkzeugkasten}
+
+\begin{werkzeugkasten}[Vorgehen in allgemeiner Form]
+Bei $f(x)=x^2e^x$ liefert die Produktregel $f'=e^x(x^2+2x)$; die
+Nullstellen von $f'$ sind die Kandidaten für Extrema, die von $f''$ für
+Wendepunkte. Grenzwerte vom Typ ``$\frac{0}{0}$'' löst man mit
+$\frac{1-\cos x}{x^2}=\frac{2\sin^2(x/2)}{x^2}$ oder mit der Regel von
+l'H\^opital.
+Beim Newton-Code steht in der Schleife genau die Update-Formel; die
+Anzahl der ausgegebenen Werte hängt davon ab, ob vor oder nach dem
+Update gedruckt wird.
+\end{werkzeugkasten}
+
+\begin{achtung}[Typische Fallen]
+\begin{itemize}
+  \item $f'(x_0)=0$ allein ist kein Extremum-Kriterium; erst der
+        Vorzeichenwechsel von $f'$ entscheidet (bei $x^3$ in $0$ liegt
+        ein Sattelpunkt vor).
+  \item Bei $x^2e^x$ ist $x=0$ eine \emph{doppelte} Nullstelle; der
+        Graph berührt dort die Achse, ohne sie zu kreuzen.
+  \item Im Newton-Code muss die Update-Zeile den \emph{neuen} Wert
+        derselben Variablen zuweisen; ein Druck vor dem Update zeigt
+        den Startwert mit an.
+\end{itemize}
+\end{achtung}
