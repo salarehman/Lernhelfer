@@ -273,7 +273,7 @@ def _prufung_termine() -> list[dict]:
 
 
 def timer_html() -> str:
-    """Kleinen Countdown im Footer: nächste Prüfung + alle anderen."""
+    """Kleine Liste der Prüfungen im Footer (ohne großen Countdown)."""
     termine = _prufung_termine()
     li = "".join(
         f'<li data-label="{html.escape(e["fach"] + " · " + e["titel"] + " — " + e["datum"] + ", " + e["uhr"], quote=True)}" data-ts="{e["ts"]}">'
@@ -284,9 +284,7 @@ def timer_html() -> str:
     )
     return (
         '<div class="timer" id="timer">'
-        '<div class="timer-kopf">Countdown bis zur nächsten Prüfung</div>'
-        '<div class="timer-zeit" id="timer-zeit">–</div>'
-        '<div class="timer-sub" id="timer-sub"></div>'
+        '<div class="timer-kopf">Prüfungen HS 2026</div>'
         f'<ul class="timer-liste" id="timer-liste">{li}</ul>'
         '</div>'
         '<script>'
@@ -298,27 +296,13 @@ def timer_html() -> str:
 def _timer_js() -> str:
     return r"""
 (function () {
-  var zeit = document.getElementById("timer-zeit");
-  var sub = document.getElementById("timer-sub");
   var liste = document.getElementById("timer-liste");
-  if (!zeit || !sub || !liste) return;
+  if (!liste) return;
   var items = Array.prototype.slice.call(liste.children);
   function ts(el) { return parseFloat(el.getAttribute("data-ts")) * 1000; }
-  var naechste = items.slice().sort(function (a, b) { return ts(a) - ts(b); })[0];
-  if (!naechste) return;
-
-  function pad(n) { return (n < 10 ? "0" : "") + n; }
 
   function tick() {
     var jetzt = Date.now();
-    var rest = Math.max(0, Math.ceil((ts(naechste) - jetzt) / 1000));
-    var t = Math.floor(rest / 86400);
-    var h = Math.floor(rest % 86400 / 3600);
-    var m = Math.floor(rest % 3600 / 60);
-    var s = rest % 60;
-    zeit.textContent = (t > 0 ? t + " T " : "") + pad(h) + ":" + pad(m) + ":" + pad(s);
-    sub.textContent = naechste.getAttribute("data-label") || "";
-
     items.forEach(function (el) {
       var r = Math.max(0, Math.ceil((ts(el) - jetzt) / 1000));
       var d = Math.floor(r / 86400);
@@ -327,7 +311,7 @@ def _timer_js() -> str:
   }
 
   tick();
-  setInterval(tick, 1000);
+  setInterval(tick, 3600000);
 })();
 """
 
@@ -408,9 +392,6 @@ def baue(blaetter, pruefungen) -> str:
                  border:1px solid var(--rand); border-radius:1rem; padding:.9rem 1rem 1rem; }}
     .timer-kopf {{ font-size:.7rem; letter-spacing:.08em; text-transform:uppercase;
                   color:#c98aa3; font-weight:700; }}
-    .timer-zeit {{ font-size:1.7rem; font-weight:700; color:#6b2d4a; margin:.15rem 0 .1rem;
-                  font-variant-numeric:tabular-nums; }}
-    .timer-sub {{ font-size:.86rem; color:var(--text); }}
     .timer-liste {{ list-style:none; margin:.6rem 0 0; padding:.5rem 0 0; border-top:1px dashed var(--rand);
                   display:grid; gap:.2rem; }}
     .timer-liste li {{ display:flex; gap:.5rem; font-size:.78rem; color:var(--muted); line-height:1.35; }}
