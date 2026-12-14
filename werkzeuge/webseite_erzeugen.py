@@ -243,15 +243,11 @@ def blatt_sammlung() -> dict[str, dict[int, str]]:
 
 # Prüfungstermine Herbstsemester 2026 — Philosophisch-Naturwissenschaftliche
 # Fakultät, „Examenstermine HS 2026 (Stand 04.12.2026)“. Nur die Fächer
-# Chemie, GdP, Physik und Mathematik; die beiden Mathematik-I-Termine
-# (10548/10551) sind derselbe Prüfungstermin und werden zusammengefasst.
-# Zeiten sind Ortszeit Basel (Europe/Zurich).
+# Chemie, GdP, Physik und Mathematik. Zeiten sind Ortszeit Basel (Europe/Zurich).
 EXAMEN = [
-    ("Physik", "Introduction to Physics I", "2027-01-06", "09:00"),
     ("GdP", "Grundlagen der Programmierung", "2027-01-07", "08:15"),
     ("Physik", "Einführung in die Physik I: Mechanik und Thermodynamik", "2027-01-11", "09:00"),
     ("Chemie", "Grundlagen der organischen Chemie", "2027-01-12", "09:00"),
-    ("Mathematik", "Mathematik I für Naturwissenschaften", "2027-01-14", "09:00"),
     ("Chemie", "Einführung in die Chemie", "2027-01-19", "09:00"),
     ("Mathematik", "Mathematische Methoden I", "2027-01-21", "09:00"),
 ]
