@@ -13,8 +13,11 @@ Aufruf (Repo-Wurzel): python3 werkzeuge/webseite_erzeugen.py   # überschreibt i
 from __future__ import annotations
 
 import html
+import json
 import re
+from datetime import date, datetime
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 WURZEL = Path(__file__).resolve().parent.parent
 OUT = WURZEL / "out"
@@ -238,6 +241,101 @@ def blatt_sammlung() -> dict[str, dict[int, str]]:
     return erg
 
 
+# Prüfungstermine Herbstsemester 2026 — Philosophisch-Naturwissenschaftliche
+# Fakultät, „Examenstermine HS 2026 (Stand 04.12.2026)“. Nur die Fächer
+# Chemie, GdP, Physik und Mathematik; die beiden Mathematik-I-Termine
+# (10548/10551) sind derselbe Prüfungstermin und werden zusammengefasst.
+# Zeiten sind Ortszeit Basel (Europe/Zurich).
+EXAMEN = [
+    ("Physik", "Introduction to Physics I", "2027-01-06", "09:00"),
+    ("GdP", "Grundlagen der Programmierung", "2027-01-07", "08:15"),
+    ("Physik", "Einführung in die Physik I: Mechanik und Thermodynamik", "2027-01-11", "09:00"),
+    ("Chemie", "Grundlagen der organischen Chemie", "2027-01-12", "09:00"),
+    ("Mathematik", "Mathematik I für Naturwissenschaften", "2027-01-14", "09:00"),
+    ("Chemie", "Einführung in die Chemie", "2027-01-19", "09:00"),
+    ("Mathematik", "Mathematische Methoden I", "2027-01-21", "09:00"),
+]
+
+_PRUFZEIT_ZONE = ZoneInfo("Europe/Zurich")
+
+
+def _prufung_termine() -> list[dict]:
+    """Prüfungen mit Timestamp und deutschem Datum, nach Termin sortiert."""
+    out = []
+    for fach, titel, tag, uhr in EXAMEN:
+        d = date.fromisoformat(tag)
+        hh, mm = (int(x) for x in uhr.split(":"))
+        wann = datetime(d.year, d.month, d.day, hh, mm, tzinfo=_PRUFZEIT_ZONE)
+        out.append({
+            "fach": fach,
+            "titel": titel,
+            "ts": int(wann.timestamp()),
+            "datum": f"{d.day:02d}.{d.month:02d}.{d.year}",
+            "uhr": uhr,
+        })
+    return sorted(out, key=lambda e: e["ts"])
+
+
+def timer_html() -> str:
+    """Kleinen Countdown im Footer: nächste Prüfung + alle anderen."""
+    termine = _prufung_termine()
+    li = "".join(
+        f'<li data-label="{html.escape(e["fach"] + " · " + e["titel"] + " — " + e["datum"] + ", " + e["uhr"], quote=True)}" data-ts="{e["ts"]}">'
+        f'<span class="timer-fach">{html.escape(e["fach"])}</span>'
+        f'<span class="timer-titel">{html.escape(e["titel"])}</span>'
+        f'<span class="timer-rest">–</span></li>'
+        for e in termine
+    )
+    return (
+        '<div class="timer" id="timer">'
+        '<div class="timer-kopf">Countdown bis zur nächsten Prüfung</div>'
+        '<div class="timer-zeit" id="timer-zeit">–</div>'
+        '<div class="timer-sub" id="timer-sub"></div>'
+        f'<ul class="timer-liste" id="timer-liste">{li}</ul>'
+        '</div>'
+        '<script>'
+        + _timer_js()
+        + '</script>'
+    )
+
+
+def _timer_js() -> str:
+    return r"""
+(function () {
+  var zeit = document.getElementById("timer-zeit");
+  var sub = document.getElementById("timer-sub");
+  var liste = document.getElementById("timer-liste");
+  if (!zeit || !sub || !liste) return;
+  var items = Array.prototype.slice.call(liste.children);
+  function ts(el) { return parseFloat(el.getAttribute("data-ts")) * 1000; }
+  var naechste = items.slice().sort(function (a, b) { return ts(a) - ts(b); })[0];
+  if (!naechste) return;
+
+  function pad(n) { return (n < 10 ? "0" : "") + n; }
+
+  function tick() {
+    var jetzt = Date.now();
+    var rest = Math.max(0, Math.ceil((ts(naechste) - jetzt) / 1000));
+    var t = Math.floor(rest / 86400);
+    var h = Math.floor(rest % 86400 / 3600);
+    var m = Math.floor(rest % 3600 / 60);
+    var s = rest % 60;
+    zeit.textContent = (t > 0 ? t + " T " : "") + pad(h) + ":" + pad(m) + ":" + pad(s);
+    sub.textContent = naechste.getAttribute("data-label") || "";
+
+    items.forEach(function (el) {
+      var r = Math.max(0, Math.ceil((ts(el) - jetzt) / 1000));
+      var d = Math.floor(r / 86400);
+      el.querySelector(".timer-rest").textContent = d > 0 ? d + " T" : "heute";
+    });
+  }
+
+  tick();
+  setInterval(tick, 1000);
+})();
+"""
+
+
 def baue(blaetter, pruefungen) -> str:
     header_icons = "".join(_SVG[k] for k in HEADER_ICONS)
     fach_html = []
@@ -310,6 +408,20 @@ def baue(blaetter, pruefungen) -> str:
     .pill {{ background:#ffe5ec; color:#d6336c; border:1px solid #ffc2d1; border-radius:999px;
             padding:.22rem .62rem; font-size:.78rem; font-weight:600; text-decoration:none; }}
     .pill:hover {{ background:#ffd6e0; }}
+    .timer {{ max-width:640px; margin:0 auto 1rem; background:rgba(255,255,255,.78);
+                 border:1px solid var(--rand); border-radius:1rem; padding:.9rem 1rem 1rem; }}
+    .timer-kopf {{ font-size:.7rem; letter-spacing:.08em; text-transform:uppercase;
+                  color:#c98aa3; font-weight:700; }}
+    .timer-zeit {{ font-size:1.7rem; font-weight:700; color:#6b2d4a; margin:.15rem 0 .1rem;
+                  font-variant-numeric:tabular-nums; }}
+    .timer-sub {{ font-size:.86rem; color:var(--text); }}
+    .timer-liste {{ list-style:none; margin:.6rem 0 0; padding:.5rem 0 0; border-top:1px dashed var(--rand);
+                  display:grid; gap:.2rem; }}
+    .timer-liste li {{ display:flex; gap:.5rem; font-size:.78rem; color:var(--muted); line-height:1.35; }}
+    .timer-fach {{ color:#6b2d4a; font-weight:700; min-width:4.6rem; flex:0 0 auto; }}
+    .timer-titel {{ flex:1 1 auto; }}
+    .timer-rest {{ color:#c98aa3; font-weight:600; white-space:nowrap; font-variant-numeric:tabular-nums; }}
+    .timer-foot {{ text-align:center; color:#c98aa3; font-size:.8rem; }}
     footer {{ text-align:center; color:#c98aa3; font-size:.84rem; padding:1.8rem 1rem 2.6rem; }}
 </style>
 </head>
@@ -327,7 +439,10 @@ def baue(blaetter, pruefungen) -> str:
 {faecher}
 {pruf_html}
 </main>
-<footer>Neu aufgetauchte Blätter landen automatisch hier.</footer>
+<footer>
+  {timer_html()}
+  <div class="timer-foot">Neu aufgetauchte Blätter landen automatisch hier.</div>
+</footer>
 </body>
 </html>
 """
